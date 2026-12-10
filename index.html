@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diario del mercado</title>
-<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, mapa de calor, calendario económico, noticias explicadas y una lección diaria, además de un diario de operaciones simuladas, calculadoras de riesgo y de interés compuesto, proyecciones del mercado, un simulador de estrategia y una calculadora de libertad financiera, un glosario, una ruta de estudio por libros y un repaso semanal con cuestionario. Se ve como una terminal de trading en azul profundo.">
+<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, mapa de calor, calendario económico, noticias explicadas y una lección diaria, además de un diario de operaciones simuladas, calculadoras de riesgo y de interés compuesto, proyecciones del mercado, un simulador de estrategia y una calculadora de libertad financiera, un laboratorio con resultados de herramientas de escaneo y simulación, un glosario, una ruta de estudio por libros y un repaso semanal con cuestionario. Se ve como una terminal de trading en azul profundo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus
 .err{color:var(--pink);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .stat{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat small{display:block;color:var(--mute);font-size:13px}.stat b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.mw620{min-width:620px}.mw520{min-width:520px}.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
 .tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;background:var(--s1);white-space:nowrap}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -160,6 +160,11 @@ textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus
 @media(max-width:600px){.book summary{grid-template-columns:auto minmax(0,1fr);padding:14px}.bp{grid-column:1/-1;justify-items:stretch}.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rgrid b{font-size:17px}.caps{padding:0 12px 14px}}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .pcard{display:flex;flex-direction:column;gap:6px}.pcard small{color:var(--sky);font-weight:600}.pcard b{font-size:clamp(22px,2.2vw,28px);font-weight:600;line-height:1.2}.pcard p{color:#dbe7f3}.pcard .src{margin-top:auto;color:var(--mute)}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:10px}.lcard header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lcard header b{font-size:22px}.lcard .cat{font-size:13px;color:var(--sky);text-align:right}
+.labgrid>.lcard:not(.panel){background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tmbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#ffffff12}
+.tmleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}.tmleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.tmleg b{color:var(--ink)}
 /* archive */
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .arch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);min-height:44px}
@@ -177,7 +182,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <header class="top"><div class="shell">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
+    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#laboratorio">Laboratorio</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
   </nav>
   <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
 </div></header>
@@ -264,6 +269,10 @@ footer ul{padding-left:18px;margin:8px 0 16px}
     </form><div id="gout" aria-live="polite" style="margin-top:18px"></div></div>
     <div><p class="figcap">Proyección de tu capital hasta la meta</p><div class="fig" style="min-height:380px"><svg id="gsvg" role="img" aria-label="Proyección hacia la meta"></svg></div></div></div></section>
 </div></main>
+<main id="v-laboratorio" class="view" hidden><div class="shell">
+  <div class="vhead hd"><div><p class="eyebrow">Laboratorio</p><h1>Lo que encontraron tus skills de trading</h1><p class="lede">Resultados de las herramientas que corren en tu computadora: el escáner de patrones, la máquina del tiempo, los resultados de empresas, las noticias de tus acciones y las operaciones que declaran los congresistas. Todo con datos públicos y sin órdenes reales.</p><p class="eyebrow" id="labdate" style="margin-top:12px"></p></div></div>
+  <div id="labbody"></div>
+</div></main>
 <div id="toast" role="status" hidden></div>
 <footer><div class="shell" id="foot"></div></footer>
 <script>
@@ -301,6 +310,8 @@ proyecciones:[
 {tema:"Nvidia: próximo trimestre",dato:"$130,000 millones ±3%",detalle:"Guía de ingresos de la propia empresa; el trimestre anterior facturó $115,840 millones, 103% más que un año antes.",fuente:{n:"24/7 Wall St.",u:"https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/"}}],
 fuentes:[{n:"Yahoo Finance: Stock Market News for Dec 10, 2026",u:"https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-10-132300641.html"},{n:"24/7 Wall St.: Stock Market Today",u:"https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/"},{n:"Eurasia Business News: Nscale Pause Rattles AI Trade",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"},{n:"CBS News: inflación de noviembre",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"},{n:"TheStreet: calendario de resultados",u:"https://pro.thestreet.com/earnings/week/2026-12-07"}]}
 ];
+
+const LAB=/*@@LAB@@*/null/*@@FIN_LAB@@*/;
 </script>
 <script>
 {
@@ -808,6 +819,31 @@ function initProj(){const sf=$('sform'),S=store.get('ddm.sim.v1',{cap:10000,pct:
   const gf=$('gform'),G=store.get('ddm.goal.v1',{ing:2000,ret:4,ah:1000,ap:300,r:6});Object.entries(G).forEach(([k,v])=>{if(gf.elements[k]&&v!=null&&!Number.isNaN(v))gf.elements[k].value=v});
   gf.addEventListener('input',renderGoal);gf.addEventListener('submit',e=>e.preventDefault())}
 
+/* ---------- lab (results from the trading skills on Michael's PC) ---------- */
+function renderLab(){const L=LAB,box=$('labbody');
+  if(!L){box.innerHTML=`<div class="panel"><h3>Todavía no hay resultados</h3><p style="margin-top:8px">Esta sección se llena con lo que producen tus skills de trading en tu computadora. Escribe en el proyecto, por ejemplo: <b>“Actualiza el laboratorio de la página”</b>, y se cargarán aquí el escáner, la máquina del tiempo, los resultados de empresas, las noticias y las operaciones del Congreso.</p></div>`;$('labdate').textContent='';return}
+  $('labdate').textContent='Resultados del '+fdate(L.fecha)+(L.hora?' a las '+L.hora:'')+(L.nota?' · '+L.nota:'');
+  const sc=L.scanner||{},tm=L.tm||[],nw=L.news||[],pe=L.pelosi||[],er=L.earnings||[];
+  box.innerHTML=`
+  <section class="sec" style="padding-top:12px"><div class="hd"><div><h2>Escáner de patrones</h2><p style="margin-top:6px">${esc(sc.universo||'')}</p></div><p>Qué gráficos cumplen hoy alguna regla técnica. No es una recomendación: es una lista para estudiar.</p></div>
+    <div class="panel">${(sc.reglas||[]).length?`<div class="chips" style="margin-top:0">${sc.reglas.map(r=>`<span class="chip" style="cursor:default">${esc(r)}</span>`).join('')}</div>`:''}
+    ${(sc.hits||[]).length?`<div class="labgrid">${sc.hits.map(h=>`<article class="lcard"><header><b>${esc(h.sym)}</b><span class="cat">${esc(h.regla)}</span></header><p>${esc(h.detalle||'')}</p>${okSym(h.tv||h.sym)?`<button type="button" class="btn sm" data-sym="${esc(h.tv||h.sym)}">Ver en el gráfico</button>`:''}</article>`).join('')}</div>`:`<p class="note">${esc(sc.vacio||'Ninguna acción revisada cumplió las reglas del escáner en esta corrida.')}</p>`}</div></section>
+  <section class="sec" style="padding-top:0"><div class="hd"><h2>Máquina del tiempo</h2><p>Miles de sesiones simuladas con el comportamiento real reciente de cada acción: ¿qué llega primero, el objetivo o el stop?</p></div>
+    ${tm.length?`<div class="labgrid">${tm.map(t=>{const pt=+t.pTarget||0,ps=+t.pStop||0,po=Math.max(0,100-pt-ps);return `<article class="panel lcard"><header><b>${esc(t.sym)}</b><span class="cat">${esc(t.setup||'')}</span></header>
+      <p class="note">Entrada ${esc(t.entrada)} · Stop ${esc(t.stop)} · Objetivo ${esc(t.obj)}</p>
+      <div class="tmbar" role="img" aria-label="Objetivo ${pt}%, stop ${ps}%, abierta ${po.toFixed(1)}%"><span class="upbg" style="width:${pt}%"></span><span class="dnbg" style="width:${ps}%"></span><span class="apbg" style="width:${po}%"></span></div>
+      <div class="tmleg"><span><i class="upbg"></i>Objetivo primero <b>${pt}%</b></span><span><i class="dnbg"></i>Stop primero <b>${ps}%</b></span><span><i class="apbg"></i>Abierta al cierre <b>${po.toFixed(1)}%</b></span></div>
+      ${t.hist?`<p class="note">En el pasado, la misma regla se activó ${esc(t.hist.n)} veces: ${esc(t.hist.target)} llegaron al objetivo, ${esc(t.hist.stop)} al stop y ${esc(t.hist.none)} a ninguno.</p>`:''}
+      ${t.veredicto?`<div class="ex"><span class="k">Veredicto. </span>${esc(t.veredicto)}</div>`:''}
+      ${okSym(t.tv||t.sym)?`<button type="button" class="btn sm" data-sym="${esc(t.tv||t.sym)}">Ver en el gráfico</button>`:''}</article>`}).join('')}</div>`:'<p class="note">Sin simulaciones en esta corrida.</p>'}</section>
+  <section class="sec" style="padding-top:0"><div class="hd"><h2>Resultados de empresas</h2><p>Lo que reportaron las empresas comparado con el mismo trimestre del año anterior. Para leer como Peter Lynch: ¿la historia mejora o empeora?</p></div>
+    ${er.length?`<div class="tblw"><table class="tbl mw620"><thead><tr><th>Acción</th><th>Periodo</th><th>Ingresos</th><th>Margen</th><th>Ganancia por acción</th><th>Lectura</th></tr></thead><tbody>${er.map(e=>`<tr><td data-l="Acción"><b>${esc(e.sym)}</b></td><td data-l="Periodo">${esc(e.periodo||'')}</td><td data-l="Ingresos">${esc(e.ingresos||'')}</td><td data-l="Margen">${esc(e.margen||'')}</td><td data-l="Ganancia por acción">${esc(e.eps||'')}</td><td data-l="Lectura">${esc(e.nota||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Sin resultados de empresas en esta corrida.</p>'}</section>
+  <section class="sec" style="padding-top:0"><div class="two"><div class="panel"><h3 style="margin-bottom:10px">Noticias de tus acciones</h3>
+    ${nw.length?`<ul class="ag">${nw.map(n=>`<li><time>${esc(n.hora||'')}</time><div><b>${esc(n.sym)}</b> · ${n.url?`<a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a>`:esc(n.titulo)}${(n.tags||[]).length?`<p>${n.tags.map(esc).join(' · ')}</p>`:''}</div></li>`).join('')}</ul>`:'<p class="note">Sin noticias en esta corrida.</p>'}</div>
+    <div class="panel"><h3 style="margin-bottom:10px">Operaciones declaradas por congresistas</h3><p class="note" style="margin-bottom:8px">Divulgaciones públicas de la Cámara de Representantes de EE. UU. Se publican con semanas de retraso: son información, no una señal.</p>
+    ${pe.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Congresista</th><th>Acción</th><th>Tipo</th><th>Monto</th><th>Fecha</th></tr></thead><tbody>${pe.map(p=>`<tr><td data-l="Congresista">${esc(p.quien)}</td><td data-l="Acción"><b>${esc(p.sym)}</b></td><td data-l="Tipo">${esc(p.tipo)}</td><td data-l="Monto">${esc(p.monto)}</td><td data-l="Fecha">${esc(p.fecha)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Sin divulgaciones nuevas en esta corrida.</p>'}</div></div></section>`;
+}
+
 /* events */
 const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav();window.scrollTo({top:0})}};
 document.addEventListener('click',e=>{
@@ -821,12 +857,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.rng;if(id&&st[id]){clearInterval(timer);st[id].upto=+e.target.value;redraw(id)}});
 document.getElementById('dsel').addEventListener('change',e=>show(e.target.value));
-const VIEWS={practica:'v-practica',estudio:'v-estudio',repaso:'v-repaso',proyecciones:'v-proyecciones'};
+const VIEWS={practica:'v-practica',estudio:'v-estudio',repaso:'v-repaso',proyecciones:'v-proyecciones',laboratorio:'v-laboratorio'};
 const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^d-(\d{4}-\d{2}-\d{2})$/),view=VIEWS[h]?h:'hoy';
   document.getElementById('app').hidden=view!=='hoy';Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==view});
   if(m||!current){render(m&&m[1]);watchNav()}
   if(view==='repaso')renderRepaso();
-  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp();if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}}
+  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp();if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}if(view==='laboratorio')renderLab()}
   else if(m)window.scrollTo({top:0});else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
 initTools();initProj();window.addEventListener('hashchange',fromHash);fromHash();
 tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).map(i=>({proName:wsym(i.s),title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
