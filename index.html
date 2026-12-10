@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diario del mercado</title>
+<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, un mapa de calor del S&P 500, un calendario económico, las noticias del día explicadas con ejemplos, una agenda y una lección interactiva con un ejercicio. Se ve como una terminal de trading en azul profundo, con un archivo de ediciones anteriores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm professional trading desk that teaches; data first, explanation beside it.
+   IDEA: an atlas plate of the market: one deep-sea ground, live charts as the map, notes in the margins.
+   PICTURE: the live TradingView chart, large, with a watchlist rail; annotated lesson chart below.
+   COLOUR and TYPE: deep sea #0a2540 in both themes, sky #8fd3ff, white, signal pink #ff5c8a; Hanken Grotesk 300 large + 400/600/800.
+   LAYOUT: sticky section nav, headline + figures, live chart with rail, heatmap, news grid, agenda + calendar, lesson, archive. */
+:root{color-scheme:dark;--bg:#0a2540;--s1:#0e2c4d;--s2:#12365e;--line:#21497a;--ink:#f4f8fc;--mute:#a3bbd4;--sky:#8fd3ff;--pink:#ff5c8a;--r:14px;--sh:0 1px 0 #ffffff0d inset,0 12px 32px -18px #00000099}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#173f6c 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.shell{max-width:1440px;margin:0 auto;padding-inline:max(3.5vw,16px)}
+section.sec{padding-block:clamp(28px,4vw,56px)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h1{font-weight:300;font-size:clamp(32px,4.2vw,52px);letter-spacing:-.01em}
+h2{font-weight:600;font-size:clamp(24px,2.4vw,32px)}h3{font-weight:600;font-size:19px;line-height:1.3}
+p{margin:0}a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:20px}
+.hd p{color:var(--mute);max-width:60ch}
+.note{color:var(--mute);font-size:14px}
+.up{color:var(--sky)}.dn{color:var(--pink)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#0a2540e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .shell{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{font-weight:800;font-size:19px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--s2)}
+.dsel{flex:none;min-height:44px;font:600 15px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.tape{border-bottom:1px solid var(--line);min-height:46px;background:#081d33}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.eyebrow{color:var(--sky);font-weight:600;font-size:15px;margin-bottom:12px}
+.lede{font-size:18px;color:#dbe7f3;margin-top:16px;max-width:66ch}
+.panel{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(16px,2vw,24px)}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kp button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:14px 16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);transition:border-color .2s,transform .2s;min-height:92px}
+.kp button:hover{border-color:var(--sky);transform:translateY(-2px)}.kp button:focus-visible{outline:3px solid var(--sky)}
+.kp small{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kp b{font-size:clamp(20px,2vw,26px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kp i{font-style:normal;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.mainfig{margin-top:22px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.figcap{font-weight:600;margin-bottom:8px}
+/* live */
+.live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.chartbox{height:clamp(440px,68vh,720px);padding:0;overflow:hidden}
+.wl{display:flex;flex-direction:column;gap:14px;max-height:clamp(440px,68vh,720px);overflow:auto}
+.wl h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.wl .g{display:grid;gap:6px}
+.sym{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid transparent;background:var(--s1)}
+.sym span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sym small{color:var(--mute);font-size:13px;flex:none}
+.sym:hover{border-color:var(--line)}.sym[aria-pressed=true]{border-color:var(--sky);background:#8fd3ff1a}
+.sym:focus-visible{outline:3px solid var(--sky)}
+.widget{height:100%;width:100%}
+.fb{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.fb b{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--sky);color:var(--sky);background:transparent;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--sky);color:var(--bg)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.heat{height:clamp(420px,60vh,600px);padding:0;overflow:hidden}
+/* news */
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--bg);font-weight:800;flex:none}
+.card header{display:flex;gap:12px;align-items:start}
+.card p{max-width:72ch}.k{font-weight:600;color:var(--ink)}
+.ex{border-left:3px solid var(--sky);padding:10px 14px;background:#8fd3ff12;border-radius:0 10px 10px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.src{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--s1)}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:14px}
+.br>span{line-height:1.25}
+.br .t{position:relative;height:16px;border-radius:4px;background:#ffffff10}.br .t span{position:absolute;top:0;bottom:0;border-radius:4px;transform-origin:var(--o,left)}
+.br .t .z{position:absolute;top:-3px;bottom:-3px;left:50%;border-left:1px solid var(--mute)}.br b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* agenda */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ag li:last-child{border-bottom:0}
+.ag time{font-weight:800;font-size:18px;color:var(--sky);line-height:1.3}
+.ag p{color:var(--mute);margin-top:2px}.ag .btn{margin-top:8px}
+.cal{min-height:560px;padding:0;overflow:hidden}
+/* lesson */
+.lesson .panel{padding:clamp(18px,2.6vw,32px)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px)}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.ctl input{flex:1 1 180px;accent-color:var(--sky);min-height:44px}
+.qz{margin-top:24px;display:grid;gap:10px}.qz .op{display:grid;gap:8px}
+.qz .op button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--s1);min-height:44px}
+.qz .op button:hover{border-color:var(--sky)}.qz .op button:focus-visible{outline:3px solid var(--sky)}
+.qz .op button.ok{border-color:var(--sky);background:#8fd3ff26}.qz .op button.no{border-color:var(--pink);background:#ff5c8a26}
+.keys{margin:0;padding-left:22px;display:grid;gap:8px}.keys a{color:var(--ink);text-decoration:none}.keys a:hover{color:var(--sky);text-decoration:underline}.keys li::marker{color:var(--sky);font-weight:800}
+/* archive */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.arch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);min-height:44px}
+.arch button:hover,.arch button[aria-current=true]{border-color:var(--sky)}.arch button:focus-visible{outline:3px solid var(--sky)}
+.arch small{color:var(--mute)}.arch b{font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:14px}
+footer ul{padding-left:18px;margin:8px 0 16px}
+@media(max-width:1100px){.live{grid-template-columns:minmax(0,1fr)}.wl{max-height:none;flex-direction:row;overflow-x:auto;gap:18px}.wl section{flex:none}.wl .g{grid-auto-flow:column;grid-auto-columns:max-content}}
+@media(max-width:960px){.hero,.lgrid,.two{grid-template-columns:minmax(0,1fr)}.news{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .shell{flex-wrap:wrap;gap:6px 12px;padding-block:8px}.nav{order:3;flex-basis:100%}.kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kp button{padding:12px}.ag li{grid-template-columns:minmax(0,1fr);gap:2px}.br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.4em}.fig{min-height:250px}.chartbox{height:520px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}.br .t span{animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:dash 1.4s ease-out forwards}@keyframes dash{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#resumen">Resumen</a><a href="#graficos">Gráficos en vivo</a><a href="#mapa">Mapa del mercado</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#archivo">Archivo</a>
+  </nav>
+  <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
+</div></header>
+<div class="tape" id="tape"></div>
+<main id="app"><p class="shell sec">Cargando la edición…</p></main>
+<footer><div class="shell" id="foot"></div></footer>
+<script>
+const DAYS=[ /*@@NUEVO_DIA@@*/
+{fecha:"2026-12-10",
+titulo:"La Fed sube tasas, la inflación se enfría y el entusiasmo por la IA tropieza",
+resumen:"La Reserva Federal subió su tasa de interés por segunda vez en 2026 y anticipa más alzas en 2027. Hoy el dato de inflación (CPI) salió en línea con lo esperado: 3.7% anual. Pero antes de la apertura los futuros del Nasdaq caían más de 1% porque Nscale, un constructor de centros de datos respaldado por Nvidia, pausó un proyecto por falta de financiamiento.",
+cifras:[{n:"S&P 500",v:"7,258",c:"+0.01%",s:"SP:SPX"},{n:"Dow Jones",v:"50,735",c:"−0.01%",s:"TVC:DJI"},{n:"Nasdaq",v:"24,063",c:"+0.16%",s:"NASDAQ:IXIC"},{n:"VIX (miedo)",v:"20.73",c:"−5%",s:"TVC:VIX"},{n:"Bono 10 años",v:"4.94%",c:"",s:"TVC:US10Y"},{n:"Petróleo Brent",v:"$89.7",c:"mín. 2 semanas",s:"TVC:UKOIL"},{n:"Oro",v:"$3,770",c:"−1.6%",s:"TVC:GOLD"},{n:"Bitcoin",v:"$48,800",c:"−17% sem.",s:"BITSTAMP:BTCUSD"}],
+cifrasNota:"Índices y VIX: cierre del miércoles 9 de diciembre. Bono, oro y bitcoin: primera hora del jueves 10.",
+grafico:{tipo:"linea",titulo:"La curva de rendimientos de EE. UU. tras la Fed (9 dic)",etiquetas:["2 años","10 años","30 años"],series:[{n:"Rendimiento %",v:[4.775,4.936,5.311]}],fmt:"%",nota:"Fuente: Eurasia Business News con datos de mercado. Cuanto más largo el plazo, más interés pide el mercado: la curva tiene pendiente positiva."},
+noticias:[
+{titulo:"La Fed sube la tasa a 4.00%–4.25%",texto:"El miércoles la Reserva Federal subió su tasa de referencia 0.25 puntos, por unanimidad. Es la segunda subida de 2026. Su presidente, Kevin Warsh, dijo que la inflación sigue demasiado alta, aunque no está empeorando. Las proyecciones apuntan a dos alzas más en 2027.",porque:"Cuando el dinero cuesta más, las empresas que dependen de crédito o que valen mucho por sus ganancias futuras (tecnológicas de crecimiento) suelen sufrir más. Por eso el mercado mira cada palabra de la Fed.",ejemplo:"Imagina una empresa que ganará $100 dentro de 10 años. Si puedes obtener 5% seguro en un bono, esos $100 futuros valen hoy unos $61. Con 3% valdrían $74. Tasas más altas = valor presente más bajo. Es la idea de valor del dinero en el tiempo de Van Horne.",tv:[{n:"Bono a 10 años",s:"TVC:US10Y"},{n:"Bono a 2 años",s:"TVC:US02Y"}],fuente:{n:"Yahoo Finance / Zacks",u:"https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-10-132300641.html"}},
+{titulo:"Inflación de noviembre: 3.7% anual, como se esperaba",texto:"Los precios bajaron 0.1% frente a octubre, sobre todo porque la gasolina cayó casi 9%. En 12 meses la inflación es 3.7%, justo lo que esperaban los economistas. La inflación subyacente (sin comida ni energía) subió a 2.9% anual.",porque:"Un dato en línea con lo esperado evita sorpresas. Pero la Fed mira la subyacente, que sigue lejos de su meta de 2%. Algunos analistas creen que octubre fue el pico de la inflación anual.",ejemplo:"Los salarios suben 3% al año y los precios 3.7%: en términos reales el trabajador pierde unos 0.7 puntos de poder de compra. Por eso un ahorro que rinde menos que la inflación, en realidad, se encoge.",barras:{titulo:"Inflación frente a la meta de la Fed",items:[{n:"CPI general",v:3.7},{n:"CPI subyacente",v:2.9},{n:"Salarios",v:3.0},{n:"Meta de la Fed",v:2.0}],fmt:"%"},tv:[{n:"Dólar (DXY)",s:"TVC:DXY"}],fuente:{n:"CBS News",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"}},
+{titulo:"Nscale pausa un centro de datos y golpea a la IA",texto:"Nscale, respaldada por Nvidia, detuvo la construcción de su campus en Virginia Occidental por un retraso en el financiamiento. El proyecto iba a dar capacidad de cómputo a Anthropic. Los futuros del Nasdaq 100 caían entre 1.1% y 1.3% antes de la apertura, e Intel y Micron bajaban.",porque:"El mercado ha subido mucho gracias a la apuesta por la inteligencia artificial. Si el dinero para construir esa infraestructura se encarece o se retrasa, los inversionistas dudan de las ganancias futuras de todo el sector. Nvidia ya cae cerca de 26% en un mes.",ejemplo:"Peter Lynch diría: antes de comprar una acción, explica en dos frases por qué ganará dinero. Si tu historia depende de que otros consigan financiamiento barato, la historia es más frágil de lo que parece.",tv:[{n:"Nvidia",s:"NASDAQ:NVDA"},{n:"Nasdaq 100",s:"NASDAQ:NDX"},{n:"Micron",s:"NASDAQ:MU"}],fuente:{n:"Eurasia Business News",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"}},
+{titulo:"Oro, plata y bitcoin: mucha volatilidad",texto:"El oro subió casi 2% el miércoles y el jueves temprano cedía 1.6%. La plata pasó de +4.2% a −3.6%. Bitcoin rebotaba 2.5% en 24 horas, pero sigue 17% abajo en la semana.",porque:"Movimientos tan bruscos en activos considerados refugio muestran nerviosismo: los inversionistas están reacomodándose tras la Fed.",ejemplo:"Con $1,000 en bitcoin el lunes tendrías hoy unos $830. Antes de arriesgar, pregúntate si podrías aguantar esa caída sin vender por pánico.",barras:{titulo:"Cambio reciente",items:[{n:"Oro (jueves)",v:-1.6},{n:"Plata (jueves)",v:-3.6},{n:"Bitcoin (24 h)",v:2.5},{n:"Bitcoin (semana)",v:-17}],fmt:"%",signo:true},tv:[{n:"Oro",s:"TVC:GOLD"},{n:"Plata",s:"TVC:SILVER"},{n:"Bitcoin",s:"BITSTAMP:BTCUSD"}],fuente:{n:"Eurasia Business News",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"}},
+{titulo:"Venta de viviendas usadas en su nivel más bajo desde 2010",texto:"Las ventas de casas usadas cayeron 6.2% en noviembre, a un ritmo anual de 3.49 millones, el menor desde julio de 2010.",porque:"Con hipotecas caras, menos gente compra casa. La vivienda mueve muchos otros sectores (muebles, materiales, bancos), así que es una señal de enfriamiento de la economía.",ejemplo:"Un sector que depende de crédito (vivienda, autos) es de los primeros en sentir las subidas de tasas. Observa cómo reaccionan las constructoras en los próximos días.",tv:[{n:"Constructoras (ITB)",s:"AMEX:ITB"}],fuente:{n:"Yahoo Finance / Zacks",u:"https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-10-132300641.html"}}
+],
+agenda:[
+{hora:"9:30 AM",evento:"Inflación CPI de noviembre",nota:"Ya publicado: 3.7% anual, en línea con lo esperado."},
+{hora:"Antes 10:30",evento:"Resultados de Ciena (CIEN)",s:"NYSE:CIEN",nota:"Empresa de equipos de redes; estimado de ganancias por acción: $2.08."},
+{hora:"10:30 AM",evento:"Abre la bolsa de Nueva York",s:"SP:SPX",nota:"Se espera una apertura nerviosa por el tropiezo del sector de IA."},
+{hora:"Durante el día",evento:"Jensen Huang (Nvidia) ante el Congreso",s:"NASDAQ:NVDA",nota:"Sesión cerrada con el Comité de Inteligencia de la Cámara; podría tocar el negocio en China."},
+{hora:"Tras 5:00 PM",evento:"Resultados de Costco (COST)",s:"NASDAQ:COST",nota:"Fecha estimada. Estimado: $4.95 por acción e ingresos de $74,900 millones."}
+],
+agendaNota:"Horas de Santo Domingo (la bolsa abre a las 9:30 AM de Nueva York, que en invierno son las 10:30 AM aquí).",
+leccion:{concepto:"Soporte que se convierte en resistencia",libro:"John J. Murphy, Análisis técnico de los mercados financieros",texto:"Un soporte es un nivel de precio donde los compradores aparecen y frenan las caídas. Una resistencia es donde aparecen los vendedores. Murphy explica que cuando un soporte se rompe con claridad, suele convertirse en resistencia: quienes compraron allí y perdieron dinero aprovechan para vender cuando el precio vuelve a ese nivel y salir sin pérdidas.",ejemplo:"Las acciones ligadas a la IA cayeron con fuerza este mes. Cuando un precio así rebota, mira si se detiene justo en el nivel que antes era su piso. Eso es el cambio de papel que describe Murphy. En el gráfico: el precio respeta $100 tres veces, lo rompe, baja a $90 y al rebotar se frena otra vez en $100.",
+grafico:{tipo:"linea",titulo:"Ejemplo: el piso de $100 se vuelve techo",etiquetas:[],series:[{n:"Precio",v:[104,108,113,117,119,116,111,106,101,100.5,104,109,113,110,105,101,100.2,103,107,104,100.8,99,95,92,90,91.5,94,97,99.5,100,98,95,93,91,89]}],lineas:[{y:100,n:"Soporte → resistencia $100"},{y:119.5,n:"Resistencia $119"}],marcas:[{i:9,n:"Rebota"},{i:16,n:"Rebota"},{i:21,n:"Rompe"},{i:29,n:"Frena"}],fmt:"$",nota:"Ejemplo ilustrativo con precios inventados, no son datos de una acción real."},
+pregunta:{q:"Una acción tuvo soporte en $50 durante meses. Esta semana cayó a $44 y ahora rebota hacia $50. Según Murphy, ¿qué es más probable que pase en $50?",opciones:["Que lo atraviese sin problema, porque ya lo conoce","Que encuentre vendedores y le cueste pasar, porque el soporte roto se volvió resistencia","Nada: los niveles anteriores dejan de importar cuando se rompen"],correcta:1,explica:"Quienes compraron cerca de $50 y vieron la caída quieren salir sin perder. Cuando el precio vuelve allí, venden. Esa oferta frena el rebote: el viejo piso ahora es techo. Si el precio lo supera con fuerza y volumen, la señal se anula."}},
+fuentes:[{n:"Yahoo Finance: Stock Market News for Dec 10, 2026",u:"https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-10-132300641.html"},{n:"24/7 Wall St.: Stock Market Today",u:"https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/"},{n:"Eurasia Business News: Nscale Pause Rattles AI Trade",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"},{n:"CBS News: inflación de noviembre",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"},{n:"TheStreet: calendario de resultados",u:"https://pro.thestreet.com/earnings/week/2026-12-07"}]}
+];
+</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'#';
+const okSym=s=>/^[A-Z0-9_.!]+:[A-Z0-9_.!]+$/.test(String(s||''));
+const tvUrl=s=>okSym(s)?'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(s):'https://www.tradingview.com/markets/';
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fdate=(f,short)=>{const [y,m,d]=f.split('-').map(Number);const dt=new Date(y,m-1,d);return short?`${DIA[dt.getDay()]} ${d} de ${MES[m-1]}`:`${DIA[dt.getDay()]} ${d} de ${MES[m-1]} de ${y}`};
+const days=[...DAYS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const cls=c=>/^[−-]/.test(c)?'dn':/^\+/.test(c)?'up':'';
+const fmtv=(v,f)=>f==='$'?'$'+v:f==='%'?v+'%':String(v);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GROUPS=[{t:"Índices",i:[{n:"S&P 500",s:"SP:SPX"},{n:"Nasdaq 100",s:"NASDAQ:NDX"},{n:"Dow Jones",s:"TVC:DJI"},{n:"Russell 2000",s:"TVC:RUT"},{n:"VIX, el miedo",s:"TVC:VIX"}]},{t:"Tasas y dólar",i:[{n:"Bono 10 años",s:"TVC:US10Y"},{n:"Bono 2 años",s:"TVC:US02Y"},{n:"Dólar (DXY)",s:"TVC:DXY"}]},{t:"Materias primas y cripto",i:[{n:"Petróleo Brent",s:"TVC:UKOIL"},{n:"Oro",s:"TVC:GOLD"},{n:"Plata",s:"TVC:SILVER"},{n:"Bitcoin",s:"BITSTAMP:BTCUSD"}]}];
+let sym='SP:SPX',current=null,timer=null;const charts=[],st={},ros=[];
+/* ---------- TradingView widgets (official embed scripts), with a fallback ---------- */
+let tvBlocked=false;
+function tvWidget(el,name,cfg){
+  if(!el)return;el.innerHTML='';
+  if(tvBlocked){fallback(el,name);return}
+  const c=document.createElement('div');c.className='tradingview-widget-container widget';
+  const w=document.createElement('div');w.className='tradingview-widget-container__widget widget';c.appendChild(w);
+  const s=document.createElement('script');s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;s.async=true;s.text=JSON.stringify(cfg);
+  s.onerror=()=>{tvBlocked=true;fallback(el,name)};c.appendChild(s);el.appendChild(c);
+  setTimeout(()=>{if(!el.querySelector('iframe')&&el.contains(c)){tvBlocked=true;fallback(el,name)}},9000);
+}
+function fallback(el,name){
+  if(name==='ticker-tape'){el.style.display='none';return}
+  const what={'advanced-chart':'El gráfico en vivo','stock-heatmap':'El mapa del mercado','events':'El calendario económico'}[name]||'Este gráfico';
+  const link=name==='advanced-chart'?tvUrl(sym):name==='stock-heatmap'?'https://www.tradingview.com/heatmap/stock/':'https://www.tradingview.com/economic-calendar/';
+  el.innerHTML=`<div class="fb"><div><b>${what} de TradingView no se puede mostrar aquí</b><p>Esta vista bloquea el contenido de otros sitios. Abre la página desde su dirección web para verlo integrado, o ábrelo en TradingView.</p><p style="margin-top:14px"><a class="btn" href="${link}" target="_blank" rel="noopener">Abrir en TradingView ↗</a></p></div></div>`;
+}
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazy.unobserve(e.target);e.target._load&&e.target._load()}}),{rootMargin:'300px'});
+function loadChart(){tvWidget(document.getElementById('tvchart'),'advanced-chart',{autosize:true,symbol:sym,interval:"D",timezone:"America/Santo_Domingo",theme:"dark",style:"1",locale:"es",backgroundColor:"#0e2c4d",gridColor:"rgba(143,211,255,0.08)",withdateranges:true,allow_symbol_change:true,hide_side_toolbar:false,details:false,calendar:false,studies:["STD;SMA","STD;RSI"],support_host:"https://www.tradingview.com"})}
+function setSym(s,scroll){if(!okSym(s))return;sym=s;document.querySelectorAll('.sym').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sym===s));const n=document.getElementById('symname');if(n)n.textContent=s;loadChart();if(scroll)document.getElementById('graficos').scrollIntoView()}
+/* ---------- our own charts ---------- */
+function chartBox(g,id,ctl){charts.push({g,id});st[id]={upto:g.series[0].v.length,hover:-1,drawn:false};const n=g.series[0].v.length;
+  return `<p class="figcap">${esc(g.titulo)}</p><div class="fig"><svg id="${id}" role="img" aria-label="${esc(g.titulo)}"></svg></div>${ctl&&n>6?`<div class="ctl"><button type="button" class="btn" data-play="${id}">▶ Reproducir paso a paso</button><input type="range" id="rng-${id}" data-rng="${id}" min="2" max="${n}" value="${n}" aria-label="Avanzar el gráfico"></div>`:''}${g.nota?`<p class="note" style="margin-top:8px">${esc(g.nota)}</p>`:''}`}
+function drawLine(s,g,id){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const narrow=W<520,S=st[id];
+  const all=g.series[0].v,n=all.length,up=Math.max(2,Math.min(S.upto,n)),v=all.slice(0,up),hl=(g.lineas||[]).map(l=>l.y);
+  let lo=Math.min(...all,...hl),hi=Math.max(...all,...hl);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
+  const L=narrow?44:56,R=narrow?12:24,T=28,B=g.etiquetas.length?34:16;
+  const x=i=>n===1?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),y=val=>T+(hi-val)*(H-T-B)/(hi-lo);let o=`<defs><linearGradient id="gf-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient></defs>`;
+  for(let k=0;k<=4;k++){const val=lo+(hi-lo)*k/4;o+=`<line x1="${L}" x2="${W-R}" y1="${y(val)}" y2="${y(val)}" stroke="#ffffff" opacity=".08"/>`;if(!narrow||k%2===0)o+=`<text x="${L-8}" y="${y(val)+4}" text-anchor="end" font-size="12" fill="#a3bbd4">${esc(fmtv(+val.toFixed(g.fmt==='%'?2:0),g.fmt))}</text>`}
+  (g.lineas||[]).forEach(l=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(l.y)}" y2="${y(l.y)}" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(l.y)-7}" text-anchor="end" font-size="12" font-weight="600" fill="#ff5c8a">${esc(narrow?fmtv(l.y,g.fmt):l.n)}</text>`});
+  const P=v.map((val,i)=>[x(i),y(val)]),pts=P.map(p=>p.join(',')).join(' ');let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  const anim=!S.drawn&&!reduce;S.drawn=true;
+  o+=`<polygon points="${x(0)},${H-B} ${pts} ${x(up-1)},${H-B}" fill="url(#gf-${id})"/><polyline class="${anim?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts}" fill="none" stroke="#8fd3ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(n<=6)v.forEach((val,i)=>{o+=`<circle cx="${x(i)}" cy="${y(val)}" r="5.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><text x="${x(i)}" y="${y(val)-14}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="14" font-weight="800" fill="#f4f8fc">${esc(fmtv(val,g.fmt))}</text>`});
+  g.etiquetas.forEach((t,i)=>{o+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="#a3bbd4">${esc(t)}</text>`});
+  (g.marcas||[]).filter(m=>m.i<up).forEach(m=>{const below=all[m.i]<=(hl[0]??Infinity)+0.5;const yy=y(all[m.i]);o+=`<circle cx="${x(m.i)}" cy="${yy}" r="5.5" fill="#0a2540" stroke="#ff5c8a" stroke-width="2.6"/>`;if(!narrow||m.n==='Rompe'||m.n==='Frena')o+=`<text x="${x(m.i)}" y="${below?yy+24:yy-14}" text-anchor="middle" font-size="12" font-weight="800" fill="#f4f8fc">${esc(m.n)}</text>`});
+  const h=S.hover;
+  if(h>=0&&h<up){const lab=(g.etiquetas[h]||('Día '+(h+1)))+': '+fmtv(all[h],g.fmt);const tw=lab.length*7.4+18,tx=Math.min(Math.max(x(h)-tw/2,L),W-R-tw),ty=Math.max(y(all[h])-46,2);
+    o+=`<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#ffffff" opacity=".3"/><circle cx="${x(h)}" cy="${y(all[h])}" r="6.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><rect x="${tx}" y="${ty}" width="${tw}" height="28" rx="6" fill="#f4f8fc"/><text x="${tx+9}" y="${ty+19}" font-size="13" font-weight="600" fill="#0a2540">${esc(lab)}</text>`}
+  s.innerHTML=o;
+  s.onpointermove=e=>{const r=s.getBoundingClientRect();const i=Math.round((e.clientX-r.left-L)/((W-L-R)/Math.max(n-1,1)));const ni=Math.max(0,Math.min(up-1,i));if(ni!==S.hover){S.hover=ni;drawLine(s,g,id)}};
+  s.onpointerleave=()=>{S.hover=-1;drawLine(s,g,id)};
+}
+const redraw=id=>{const c=charts.find(c=>c.id===id),s=document.getElementById(id);if(c&&s)drawLine(s,c.g,id)};
+function bars(b){const max=Math.max(...b.items.map(i=>Math.abs(i.v)))||1;
+  return `<div class="bars" role="img" aria-label="${esc(b.titulo)}"><p class="figcap" style="margin:0 0 4px">${esc(b.titulo)}</p>${b.items.map(i=>{const w=Math.abs(i.v)/max*(b.signo?50:100);const pos=b.signo?(i.v<0?`right:50%;width:${w}%;--o:right`:`left:50%;width:${w}%`):`left:0;width:${w}%`;const col=i.v<0?'var(--pink)':'var(--sky)';return `<div class="br"><span title="${esc(i.n)}">${esc(i.n)}</span><div class="t">${b.signo?'<i class="z"></i>':''}<span style="${pos};background:${col}"></span></div><b class="${b.signo?(i.v<0?'dn':'up'):''}">${b.signo&&i.v>0?'+':''}${esc(fmtv(i.v,b.fmt))}</b></div>`}).join('')}</div>`}
+function countUp(){if(reduce)return;document.querySelectorAll('.kp b[data-v]').forEach(el=>{const t=el.dataset.v,m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const dec=(m[2].split('.')[1]||'').length,end=parseFloat(m[2].replace(/,/g,'')),t0=performance.now();
+  const f=now=>{const p=Math.min(1,(now-t0)/900),e=1-(1-p)**3;el.textContent=m[1]+(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const symBtns=(a,label)=>(a||[]).filter(t=>okSym(t.s)).map(t=>`<button type="button" class="btn sm" data-sym="${esc(t.s)}">${label?esc(label)+' ':''}${esc(t.n)}</button>`).join('');
+/* ---------- render ---------- */
+function render(f){
+  const d=days.find(x=>x.fecha===f)||days[0];current=d;charts.length=0;clearInterval(timer);
+  document.getElementById('dsel').innerHTML=days.map(x=>`<option value="${esc(x.fecha)}"${x.fecha===d.fecha?' selected':''}>${esc(fdate(x.fecha,true))}</option>`).join('');
+  const l=d.leccion||{},q=l.pregunta;
+  const seen=new Set(GROUPS.flatMap(g=>g.i.map(i=>i.s))),today=[];
+  (d.noticias||[]).forEach(n=>(n.tv||[]).forEach(t=>{if(okSym(t.s)&&!seen.has(t.s)){seen.add(t.s);today.push(t)}}));
+  (d.agenda||[]).forEach(a=>{if(okSym(a.s)&&!seen.has(a.s)){seen.add(a.s);today.push({n:a.s.split(':')[1],s:a.s})}});
+  const groups=today.length?[{t:"De las noticias de hoy",i:today},...GROUPS]:GROUPS;
+  document.getElementById('app').innerHTML=`
+  <section class="sec" id="resumen"><div class="shell hero">
+    <div class="rv"><p class="eyebrow">Edición del ${esc(fdate(d.fecha))}</p><h1>${esc(d.titulo)}</h1><p class="lede">${esc(d.resumen)}</p>
+      ${d.grafico?`<div class="panel mainfig">${chartBox(d.grafico,'gmain')}</div>`:''}</div>
+    <div class="rv"><div class="panel"><div class="hd" style="margin-bottom:14px"><h3>Las cifras de hoy</h3><p class="note">Toca una cifra para verla en el gráfico en vivo</p></div>
+      <div class="kp">${(d.cifras||[]).map(c=>`<button type="button" ${okSym(c.s)?`data-sym="${esc(c.s)}"`:'disabled'}><small>${esc(c.n)}</small><b data-v="${esc(c.v)}">${esc(c.v)}</b>${c.c?`<i class="${cls(c.c)}">${esc(c.c)}</i>`:'<i>&nbsp;</i>'}</button>`).join('')}</div>
+      ${d.cifrasNota?`<p class="note" style="margin-top:12px">${esc(d.cifrasNota)}</p>`:''}</div>
+      <div class="panel" style="margin-top:16px"><h3 style="margin-bottom:10px">Claves del día</h3><ol class="keys">${(d.noticias||[]).map((n,i)=>`<li><a href="#n-${i}">${esc(n.titulo)}</a></li>`).join('')}</ol></div></div>
+  </div></section>
+  <section class="sec" id="graficos" style="padding-top:0"><div class="shell">
+    <div class="hd rv"><div><h2>Gráficos en vivo</h2><p style="margin-top:6px">Mostrando <b id="symname">${esc(sym)}</b>. Cambia la temporalidad, agrega indicadores, haz zoom o busca otro activo desde la barra del gráfico.</p></div></div>
+    <div class="live rv"><div class="panel chartbox" id="tvchart"></div>
+      <aside class="panel wl" aria-label="Lista de activos">${groups.map(g=>`<section><h4>${esc(g.t)}</h4><div class="g">${g.i.map(i=>`<button type="button" class="sym" data-sym="${esc(i.s)}" aria-pressed="${i.s===sym}"><span>${esc(i.n)}</span><small>${esc(i.s.split(':')[1])}</small></button>`).join('')}</div></section>`).join('')}</aside></div>
+  </div></section>
+  <section class="sec" id="mapa" style="padding-top:0"><div class="shell">
+    <div class="hd rv"><div><h2>Mapa del mercado: S&amp;P 500 por sectores</h2><p style="margin-top:6px">Cada cuadro es una empresa; el tamaño es su valor en bolsa y el color, cuánto se movió hoy. Útil para ver de un vistazo qué sectores mandan.</p></div></div>
+    <div class="panel heat rv" id="tvheat"></div>
+  </div></section>
+  <section class="sec" id="noticias" style="padding-top:0"><div class="shell">
+    <div class="hd rv"><h2>Las noticias, explicadas</h2><p>Qué pasó, por qué importa y un ejemplo con números.</p></div>
+    <div class="news">${(d.noticias||[]).map((n,i)=>`<article class="panel card rv" id="n-${i}"><header><span class="n">${i+1}</span><h3>${esc(n.titulo)}</h3></header><p>${esc(n.texto)}</p><p><span class="k">Por qué importa. </span>${esc(n.porque)}</p>
+      ${n.ejemplo?`<div class="ex"><span class="k">Ejemplo práctico. </span>${esc(n.ejemplo)}</div>`:''}
+      ${n.barras?bars(n.barras):''}${n.grafico?chartBox(n.grafico,'gn'+i):''}
+      <div class="acts">${symBtns(n.tv,'Ver')}</div>
+      ${n.fuente?`<p class="src">Fuente: <a href="${safeUrl(n.fuente.u)}" target="_blank" rel="noopener">${esc(n.fuente.n)}</a></p>`:''}</article>`).join('')}</div>
+  </div></section>
+  <section class="sec" id="agenda" style="padding-top:0"><div class="shell">
+    <div class="hd rv"><h2>Agenda del día</h2>${d.agendaNota?`<p>${esc(d.agendaNota)}</p>`:''}</div>
+    <div class="two"><div class="panel rv"><h3 style="margin-bottom:6px">Lo que vigilamos hoy</h3><ul class="ag">${(d.agenda||[]).map(a=>`<li><time>${esc(a.hora)}</time><div><b>${esc(a.evento)}</b>${a.nota?`<p>${esc(a.nota)}</p>`:''}${okSym(a.s)?`<button type="button" class="btn sm" data-sym="${esc(a.s)}">Ver ${esc(a.s.split(':')[1])} en el gráfico</button>`:''}</div></li>`).join('')}</ul></div>
+    <div class="panel cal rv" id="tvcal"></div></div>
+  </div></section>
+  ${l.concepto?`<section class="sec lesson" id="leccion" style="padding-top:0"><div class="shell"><div class="panel lgrid rv">
+    <div><span class="tag">Lección del día</span><h2>${esc(l.concepto)}</h2><p class="note" style="margin-top:8px">${esc(l.libro)}</p><p style="margin-top:14px">${esc(l.texto)}</p><div class="ex" style="margin-top:16px"><span class="k">Aplicado a hoy. </span>${esc(l.ejemplo)}</div>
+    ${q?`<div class="qz"><h3>Ponte a prueba</h3><p>${esc(q.q)}</p><div class="op">${q.opciones.map((o,i)=>`<button type="button" data-q="${i}">${esc(o)}</button>`).join('')}</div><p id="qx" hidden></p></div>`:''}</div>
+    <div>${l.grafico?chartBox(l.grafico,'glec',true):''}</div></div></div></section>`:''}
+  <section class="sec" id="archivo" style="padding-top:0"><div class="shell">
+    <div class="hd rv"><h2>Archivo y conceptos estudiados</h2><p>Abre cualquier edición anterior para repasar sus noticias y su lección.</p></div>
+    <div class="arch">${days.map(x=>`<button type="button" data-f="${esc(x.fecha)}" aria-current="${x.fecha===d.fecha}"><small>${esc(fdate(x.fecha,true))}</small><b>${esc(x.leccion&&x.leccion.concepto||x.titulo)}</b></button>`).join('')}</div>
+  </div></section>`;
+  document.getElementById('foot').innerHTML=`<b style="color:var(--ink)">Fuentes de esta edición</b><ul>${(d.fuentes||[]).map(s=>`<li><a href="${safeUrl(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a></li>`).join('')}</ul><p>Material educativo. No es asesoría financiera ni una recomendación de comprar o vender. Gráficos en vivo y datos de mercado por TradingView.</p>`;
+  ros.forEach(r=>r.disconnect());ros.length=0;
+  charts.forEach(c=>{const s=document.getElementById(c.id);if(!s)return;const ro=new ResizeObserver(()=>drawLine(s,c.g,c.id));ro.observe(s);ros.push(ro)});
+  const ch=document.getElementById('tvchart');ch._load=loadChart;lazy.observe(ch);
+  const hm=document.getElementById('tvheat');hm._load=()=>tvWidget(hm,'stock-heatmap',{exchanges:[],dataSource:"SPX500",grouping:"sector",blockSize:"market_cap_basic",blockColor:"change",locale:"es",symbolUrl:"",colorTheme:"dark",hasTopBar:true,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:"100%",height:"100%"});lazy.observe(hm);
+  const cal=document.getElementById('tvcal');cal._load=()=>tvWidget(cal,'events',{colorTheme:"dark",isTransparent:true,width:"100%",height:"100%",locale:"es",importanceFilter:"0,1",countryFilter:"us"});lazy.observe(cal);
+  reveal();countUp();
+}
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function reveal(){document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el))}
+/* nav highlight */
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+const watchNav=()=>document.querySelectorAll('main section[id]').forEach(s=>navObs.observe(s));
+/* events */
+const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav()}};
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sym]');if(sb){setSym(sb.dataset.sym,!sb.classList.contains('sym'));return}
+  const b=e.target.closest('button[data-f]');if(b){show(b.dataset.f);window.scrollTo({top:0});return}
+  const p=e.target.closest('button[data-play]');if(p){const id=p.dataset.play,c=charts.find(c=>c.id===id);if(!c)return;clearInterval(timer);const n=c.g.series[0].v.length,r=document.getElementById('rng-'+id);st[id].upto=2;st[id].hover=-1;
+    timer=setInterval(()=>{st[id].upto++;if(r)r.value=st[id].upto;redraw(id);if(st[id].upto>=n)clearInterval(timer)},reduce?20:160);return}
+  const qb=e.target.closest('button[data-q]');if(qb&&current&&current.leccion&&current.leccion.pregunta){const q=current.leccion.pregunta,i=+qb.dataset.q;
+    qb.parentElement.querySelectorAll('button').forEach((x,j)=>{x.classList.toggle('ok',j===q.correcta);x.classList.toggle('no',x===qb&&i!==q.correcta)});
+    const ex=document.getElementById('qx');ex.hidden=false;ex.textContent=(i===q.correcta?'¡Correcto! ':'No exactamente. ')+q.explica}
+});
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.rng;if(id&&st[id]){clearInterval(timer);st[id].upto=+e.target.value;redraw(id)}});
+document.getElementById('dsel').addEventListener('change',e=>show(e.target.value));
+const fromHash=()=>{const m=location.hash.match(/^#d-(\d{4}-\d{2}-\d{2})$/);if(m||!current){render(m&&m[1]);watchNav();if(m)window.scrollTo({top:0})}};
+window.addEventListener('hashchange',fromHash);fromHash();
+tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).map(i=>({proName:i.s,title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
+}
+</script>
+</body>
+</html>
