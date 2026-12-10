@@ -249,7 +249,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <header class="top"><div class="shell">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#analisis">Recomendados</a><a href="#laboratorio">Laboratorio</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
+    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#analisis">Recomendados</a><a href="#laboratorio">Laboratorio</a><a href="#repaso">Repaso semanal</a>
   </nav>
   <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
 </div></header>
@@ -515,10 +515,7 @@ function render(f){
     <div><span class="tag">Lección del día</span><h2>${esc(l.concepto)}</h2><p class="note" style="margin-top:8px">${esc(l.libro)}</p><p style="margin-top:14px">${esc(l.texto)}</p><div class="ex" style="margin-top:16px"><span class="k">Aplicado a hoy. </span>${esc(l.ejemplo)}</div>
     ${q?`<div class="qz"><h3>Ponte a prueba</h3><p>${esc(q.q)}</p><div class="op">${q.opciones.map((o,i)=>`<button type="button" data-q="${i}">${esc(o)}</button>`).join('')}</div><p id="qx" hidden></p></div>`:''}</div>
     <div>${l.grafico?chartBox(l.grafico,'glec',true):''}</div></div></div></section>`:''}
-  <section class="sec" id="archivo" style="padding-top:0"><div class="shell">
-    <div class="hd rv"><h2>Archivo y conceptos estudiados</h2><p>Abre cualquier edición anterior para repasar sus noticias y su lección.</p></div>
-    <div class="arch">${days.map(x=>`<button type="button" data-f="${esc(x.fecha)}" aria-current="${x.fecha===d.fecha}"><small>${esc(fdate(x.fecha,true))}</small><b>${esc(x.leccion&&x.leccion.concepto||x.titulo)}</b></button>`).join('')}</div>
-  </div></section>`;
+`;
   document.getElementById('foot').innerHTML=`<b style="color:var(--ink)">Fuentes de esta edición</b><ul>${(d.fuentes||[]).map(s=>`<li><a href="${safeUrl(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a></li>`).join('')}</ul><p>Material educativo. No es asesoría financiera ni una recomendación de comprar o vender. Gráficos en vivo y datos de mercado por TradingView.</p>`;
   ros.forEach(r=>r.disconnect());ros.length=0;
   charts.forEach(c=>{const s=document.getElementById(c.id);if(!s)return;const ro=new ResizeObserver(()=>drawLine(s,c.g,c.id));ro.observe(s);ros.push(ro)});
