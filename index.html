@@ -90,7 +90,7 @@ p{margin:0}a{color:var(--sky)}
 .ag li:last-child{border-bottom:0}
 .ag time{font-weight:800;font-size:18px;color:var(--sky);line-height:1.3}
 .ag p{color:var(--mute);margin-top:2px}.ag .btn{margin-top:8px}
-.cal{min-height:560px;padding:0;overflow:hidden}
+.calwrap{padding:0;overflow:hidden;display:flex;flex-direction:column}.calhd{padding:18px 20px 14px;border-bottom:1px solid var(--line)}.calhd p{color:#dbe7f3;font-size:15px;margin-top:6px}.calgl{margin-top:10px}.calgl summary{cursor:pointer;color:var(--sky);font-weight:600;min-height:32px}.calgl dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 12px;margin:8px 0 0;font-size:14px}.calgl dt{font-weight:600}.calgl dd{margin:0;color:var(--mute)}.cal{min-height:520px;flex:1}@media(max-width:600px){.calgl dl{grid-template-columns:minmax(0,1fr)}.calgl dd{margin-bottom:6px}}
 /* lesson */
 .lesson .panel{padding:clamp(18px,2.6vw,32px)}
 .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px)}
@@ -407,7 +407,21 @@ function render(f){
   <section class="sec" id="agenda" style="padding-top:0"><div class="shell">
     <div class="hd rv"><h2>Agenda del día</h2>${d.agendaNota?`<p>${esc(d.agendaNota)}</p>`:''}</div>
     <div class="two"><div class="panel rv"><h3 style="margin-bottom:6px">Lo que vigilamos hoy</h3><ul class="ag">${(d.agenda||[]).map(a=>`<li><time>${esc(a.hora)}</time><div><b>${esc(a.evento)}</b>${a.nota?`<p>${esc(a.nota)}</p>`:''}${okSym(a.s)?`<button type="button" class="btn sm" data-sym="${esc(a.s)}">Ver ${esc(a.s.split(':').pop())} en el gráfico</button>`:''}</div></li>`).join('')}</ul></div>
-    <div class="panel cal rv" id="tvcal"></div></div>
+    <div class="panel calwrap rv"><div class="calhd"><h3>Calendario económico de EE. UU.: próximos datos importantes</h3>
+      <p>Cada fila es un dato oficial que se publicará en la fecha y la hora indicadas (en tu hora local). Las barras azules indican su importancia: más barras, más puede mover el mercado. <b>Anterior</b> es el valor del último informe; cuando sale el dato aparecen también el <b>Pronóstico</b> (lo que esperaban los economistas) y el <b>Actual</b>. Si el Actual se aleja mucho del Pronóstico, suele haber movimientos fuertes.</p>
+      <details class="calgl"><summary>¿Qué significa cada dato?</summary><dl>
+        <dt>Retail Sales MM</dt><dd>Ventas minoristas, cambio mensual: cuánto gastan los consumidores en tiendas.</dd>
+        <dt>S&amp;P Global PMI Flash</dt><dd>Encuesta a gerentes de compras. Por encima de 50, la actividad crece; por debajo, se contrae.</dd>
+        <dt>Building Permits</dt><dd>Permisos de construcción de viviendas: anticipan la actividad del sector inmobiliario.</dd>
+        <dt>Initial Jobless Claims</dt><dd>Solicitudes iniciales de subsidio por desempleo de la semana. Si suben, el empleo se debilita.</dd>
+        <dt>Nonfarm Payrolls</dt><dd>Empleos creados fuera del sector agrícola en el mes: el dato de empleo más seguido.</dd>
+        <dt>CPI / Core CPI</dt><dd>Inflación al consumidor, general y subyacente (sin comida ni energía).</dd>
+        <dt>PCE</dt><dd>Inflación del gasto de consumo: la medida que más mira la Fed.</dd>
+        <dt>GDP</dt><dd>PIB: el crecimiento de toda la economía. “Final” es la última revisión del trimestre.</dd>
+        <dt>GDP Cons Spending</dt><dd>La parte del PIB que corresponde al consumo de los hogares.</dd>
+        <dt>Fed Interest Rate Decision</dt><dd>Decisión de tasas de la Reserva Federal.</dd>
+        <dt>MM / YY</dt><dd>MM = cambio frente al mes anterior; YY = cambio frente al mismo mes del año anterior.</dd>
+      </dl></details></div><div class="cal" id="tvcal"></div></div></div>
   </div></section>
   ${l.concepto?`<section class="sec lesson" id="leccion" style="padding-top:0"><div class="shell"><div class="panel lgrid rv">
     <div><span class="tag">Lección del día</span><h2>${esc(l.concepto)}</h2><p class="note" style="margin-top:8px">${esc(l.libro)}</p><p style="margin-top:14px">${esc(l.texto)}</p><div class="ex" style="margin-top:16px"><span class="k">Aplicado a hoy. </span>${esc(l.ejemplo)}</div>
