@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diario del mercado</title>
-<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, un mapa de calor del S&P 500, un calendario económico, las noticias del día explicadas con ejemplos, una agenda y una lección interactiva con un ejercicio. Se ve como una terminal de trading en azul profundo, con un archivo de ediciones anteriores.">
+<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, mapa de calor, calendario económico, noticias explicadas y una lección diaria, además de un diario de operaciones simuladas, calculadoras de riesgo y de interés compuesto, un glosario, una ruta de estudio por libros y un repaso semanal con cuestionario. Se ve como una terminal de trading en azul profundo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ p{margin:0}a{color:var(--sky)}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;white-space:nowrap}
 .nav a:hover,.nav a.on{color:var(--ink);background:var(--s2)}
-.dsel{flex:none;min-height:44px;font:600 15px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.dsel{flex:none;width:auto;min-height:44px;font:600 15px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .tape{border-bottom:1px solid var(--line);min-height:46px;background:#081d33}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
@@ -102,6 +102,62 @@ p{margin:0}a{color:var(--sky)}
 .qz .op button:hover{border-color:var(--sky)}.qz .op button:focus-visible{outline:3px solid var(--sky)}
 .qz .op button.ok{border-color:var(--sky);background:#8fd3ff26}.qz .op button.no{border-color:var(--pink);background:#ff5c8a26}
 .keys{margin:0;padding-left:22px;display:grid;gap:8px}.keys a{color:var(--ink);text-decoration:none}.keys a:hover{color:var(--sky);text-decoration:underline}.keys li::marker{color:var(--sky);font-weight:800}
+/* tools */
+.vhead{padding-top:clamp(28px,4vw,56px)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.fgrid label,.fl{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+.fgrid .wide{grid-column:1/-1}
+input,select,textarea{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:#081d33;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky)}
+.frow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.btn.solid{background:var(--sky);color:var(--bg)}.btn.solid:hover{filter:brightness(1.08)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--pink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat small{display:block;color:var(--mute);font-size:13px}.stat b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
+.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;background:var(--s1);white-space:nowrap}
+.tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.why td{border-top:0;padding-top:0;color:var(--ink);font-size:14px}
+.tbl .empty{text-align:center;color:var(--mute);padding:28px}
+.closeit{display:inline-flex;gap:6px;align-items:center}.closeit input{width:96px;min-height:38px;padding:6px 8px}
+.acts2{white-space:nowrap;text-align:right}.ib{background:none;border:0;color:var(--sky);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer;padding:8px 6px;min-height:38px}.ib:hover{text-decoration:underline}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.big small{display:block;color:var(--mute);font-weight:600}.big b{font-size:clamp(36px,4.6vw,56px);font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.rgrid div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rgrid small{display:block;color:var(--mute);font-size:13px}.rgrid b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ladder{position:relative;height:14px;border-radius:7px;background:#ffffff12;margin:34px 4px 40px}
+.ladder .seg{position:absolute;top:0;bottom:0;border-radius:7px}.dnbg{background:var(--pink)}.upbg{background:var(--sky)}.apbg{background:#a3bbd4}
+.ladder .tick{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+.ladder .tick i{position:absolute;top:24px;transform:translateX(-50%);font-style:normal;font-size:13px;white-space:nowrap;color:var(--mute)}
+.ladder .tick.e i{top:auto;bottom:24px;color:var(--ink);font-weight:600}
+.ladder .tick:first-of-type i{transform:none}.ladder .tick:last-of-type i{transform:translateX(-100%)}
+.rr{margin-bottom:14px}.warn{background:#ff5c8a1f;border:1px solid var(--pink);border-radius:10px;padding:10px 14px;margin:10px 0}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 6px;background:#ffffff12}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky)}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.term{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.term b{font-size:17px}.term .cat{float:right;font-size:12px;color:var(--sky);margin-left:8px}.term p{margin-top:6px;color:#dbe7f3;clear:both}
+.book{padding:0;margin-bottom:12px}.book summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,200px);gap:14px;align-items:center;padding:16px 20px}
+.book summary::-webkit-details-marker{display:none}.book summary:focus-visible{outline:3px solid var(--sky)}
+.bn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--s1);border:1px solid var(--sky);font-weight:800;color:var(--sky)}
+.bt b{display:block;font-size:18px;font-weight:600}.bt small{color:var(--mute)}
+.bp{display:grid;gap:4px;justify-items:end}.bp small{color:var(--mute)}
+.meter{display:block;width:100%;height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.meter span{display:block;height:100%;background:var(--sky);transition:width .4s}
+.meter.big{height:12px;margin-bottom:8px}
+.caps{margin:0;padding:0 20px 18px;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px}
+.caps label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--s1);border:1px solid transparent;cursor:pointer}
+.caps label:hover{border-color:var(--line)}.caps input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--sky)}
+.caps input:checked+span b{text-decoration:line-through;text-decoration-color:var(--sky);opacity:.75}
+.rdays{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dayl{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;width:100%;padding:12px 16px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}.dayl:hover{border-color:var(--sky)}.dayl:focus-visible{outline:3px solid var(--sky)}.dayl small{color:var(--sky);font-weight:600}
+.rquiz{display:grid;gap:12px}.rquiz .qz{margin:0}.rquiz .op button[disabled]{cursor:default}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px #0008;display:flex;gap:12px;align-items:center;max-width:min(92vw,560px);font-weight:600}
+#toast .btn{border-color:var(--bg);color:var(--bg)}#toast[hidden]{display:none}
+@media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tblw{border:0;overflow:visible}.tbl{min-width:0}.tbl thead{display:none}.tbl tbody,.tbl tr{display:block}.tbl tr:not(.why){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:12px 14px;margin-top:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}.tbl td{border:0;padding:2px 0;text-align:left!important;white-space:normal}.tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}.tbl td[data-l=""]::before{display:none}.tbl td.acts2,.tbl td:has(.closeit),.tbl .empty{grid-column:1/-1}.tbl td b{overflow-wrap:anywhere}.tbl tr.why td{padding:6px 14px 0}.stat b{font-size:18px}}
+@media(max-width:600px){.book summary{grid-template-columns:auto minmax(0,1fr);padding:14px}.bp{grid-column:1/-1;justify-items:stretch}.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rgrid b{font-size:17px}.caps{padding:0 12px 14px}}
 /* archive */
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .arch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);min-height:44px}
@@ -119,12 +175,70 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <header class="top"><div class="shell">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#resumen">Resumen</a><a href="#graficos">Gráficos en vivo</a><a href="#mapa">Mapa del mercado</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#archivo">Archivo</a>
+    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
   </nav>
   <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
 </div></header>
 <div class="tape" id="tape"></div>
 <main id="app"><p class="shell sec">Cargando la edición…</p></main>
+<main id="v-practica" class="view" hidden><div class="shell">
+  <div class="vhead hd"><div><p class="eyebrow">Práctica</p><h1>Entrena sin arriesgar dinero real</h1><p class="lede">Planifica cada operación con la calculadora de riesgo, regístrala en tu diario y mide tus resultados. Así practicaba Oliver Velez: primero sobrevivir, después ganar.</p></div></div>
+  <section class="sec" id="diario" style="padding-top:12px"><div class="hd"><h2>Diario de operaciones simuladas</h2><p>Se guarda en este navegador. Haz copias de seguridad abajo.</p></div>
+    <div class="panel"><div class="stats" id="jstats"></div>
+      <form id="jform" class="fgrid" autocomplete="off" novalidate>
+        <label>Activo<input name="sym" placeholder="NVDA o NASDAQ:NVDA" maxlength="30" style="text-transform:uppercase"></label>
+        <label>Lado<select name="lado"><option value="largo">Compra (largo)</option><option value="corto">Venta en corto</option></select></label>
+        <label>Fecha<input name="fecha" type="date"></label>
+        <label>Precio de entrada<input name="entrada" type="number" step="any" inputmode="decimal" placeholder="100.00"></label>
+        <label>Stop loss<input name="stop" type="number" step="any" inputmode="decimal" placeholder="95.00"></label>
+        <label>Objetivo (opcional)<input name="obj" type="number" step="any" inputmode="decimal" placeholder="110.00"></label>
+        <label>Cantidad de acciones<input name="cant" type="number" step="any" inputmode="decimal" placeholder="20"></label>
+        <label>Tipo de entrada<select name="setup"><option>Ruptura de resistencia</option><option>Rebote en soporte</option><option>Cruce de medias móviles</option><option>Retroceso en tendencia</option><option>Patrón de velas</option><option>Noticia o resultados</option><option>Otro</option></select></label>
+        <label class="wide">Motivo de la operación<textarea name="motivo" maxlength="400" placeholder="¿Por qué entras aquí? ¿Qué te haría salir?"></textarea></label>
+        <div class="wide frow"><button class="btn solid" id="jsave" type="submit">Guardar operación</button><span class="err" id="jerr" role="alert"></span></div>
+      </form>
+      <div class="tblw" style="margin-top:18px"><table class="tbl"><thead><tr><th>Fecha</th><th>Activo</th><th>Lado</th><th class="r">Entrada</th><th class="r">Stop</th><th class="r">Objetivo</th><th class="r">Cant.</th><th class="r">Salida</th><th class="r">Resultado</th><th class="r">R</th><th></th></tr></thead><tbody id="jbody"></tbody></table></div>
+      <div id="jeq" style="margin-top:18px"></div>
+    </div></section>
+  <section class="sec" id="riesgo" style="padding-top:0"><div class="hd"><h2>Calculadora de riesgo y tamaño de posición</h2><p>La regla de Murphy y Velez: decide cuánto perder antes de entrar.</p></div>
+    <div class="panel calc"><form id="rform" class="fgrid" novalidate>
+      <label>Capital de la cuenta ($)<input name="cap" type="number" step="any" inputmode="decimal"></label>
+      <label>Riesgo por operación (%)<input name="pct" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Lado<select name="lado"><option value="largo">Compra (largo)</option><option value="corto">Venta en corto</option></select></label>
+      <label>Precio de entrada<input name="ent" type="number" step="any" inputmode="decimal"></label>
+      <label>Stop loss<input name="stp" type="number" step="any" inputmode="decimal"></label>
+      <label>Objetivo<input name="obj" type="number" step="any" inputmode="decimal"></label>
+      <p class="note wide">Muchos operadores arriesgan entre 0.5% y 2% de su cuenta por operación. Con 1%, necesitarías 100 pérdidas seguidas para perderlo todo.</p>
+    </form><div id="rout" aria-live="polite"></div></div></section>
+  <section class="sec" id="interes" style="padding-top:0"><div class="hd"><h2>Interés compuesto: el camino a la libertad financiera</h2><p>La idea central del capítulo 4 de La psicología del dinero: el tiempo hace el trabajo pesado.</p></div>
+    <div class="panel calc"><div><form id="cform" class="fgrid" novalidate>
+      <label>Monto inicial ($)<input name="ini" type="number" step="any" inputmode="decimal"></label>
+      <label>Aporte mensual ($)<input name="mes" type="number" step="any" inputmode="decimal"></label>
+      <label>Rendimiento anual (%)<input name="tasa" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Años<input name="anos" type="number" step="1" min="1" max="60" inputmode="numeric"></label>
+      <label>Inflación anual (%)<input name="inf" type="number" step="0.1" inputmode="decimal"></label>
+    </form>
+    <div class="chips" aria-label="Escenarios"><span class="note" style="align-self:center">Escenarios:</span><button type="button" class="chip" data-preset="4">Conservador 4%</button><button type="button" class="chip" data-preset="7">Moderado 7%</button><button type="button" class="chip" data-preset="10">Agresivo 10%</button></div>
+    <p class="note">Rendimientos hipotéticos para comparar escenarios. La bolsa no da un rendimiento fijo: hay años de fuertes caídas.</p>
+    <div id="cout" aria-live="polite" style="margin-top:16px"></div></div>
+    <div><p class="figcap">Crecimiento año por año: total (azul) frente a lo aportado (rosa)</p><div class="fig" style="min-height:380px"><svg id="csvg" role="img" aria-label="Crecimiento del ahorro"></svg></div></div></div></section>
+  <section class="sec" style="padding-top:0"><details class="panel" id="bk"><summary style="cursor:pointer;font-weight:600">Copia de seguridad de tus datos (diario, ruta de estudio y calculadoras)</summary>
+    <p class="note" style="margin:10px 0">Tus datos viven en este navegador. Copia el texto y guárdalo en una nota; para recuperarlo en otro equipo, pégalo aquí y toca Restaurar.</p>
+    <textarea id="bktxt" rows="4" aria-label="Copia de seguridad"></textarea>
+    <div class="frow"><button type="button" class="btn" id="bkcopy">Copiar copia de seguridad</button><button type="button" class="btn" id="bkload">Restaurar desde el texto</button></div></details></section>
+</div></main>
+<main id="v-estudio" class="view" hidden><div class="shell">
+  <div class="vhead hd"><div><p class="eyebrow">Estudio</p><h1>Tu ruta por los libros y el glosario</h1><p class="lede">Sigue el orden sugerido: primero la mentalidad (Housel), luego cómo elegir empresas (Lynch), después los gráficos (Murphy), la operativa diaria (Velez), el riesgo extremo (Taleb) y las finanzas de empresa (Van Horne). Marca cada capítulo al terminarlo.</p></div></div>
+  <section class="sec" id="ruta-sec" style="padding-top:12px"><div class="hd"><h2>Ruta de estudio</h2><div id="rutatot" style="min-width:min(100%,320px)"></div></div><div id="ruta"></div></section>
+  <section class="sec" id="glosario" style="padding-top:0"><div class="hd"><h2>Glosario</h2><p id="gcount"></p></div>
+    <div class="panel"><label class="fl">Buscar un término<input id="gq" type="search" placeholder="Ej.: soporte, RSI, inflación"></label><div class="chips" id="gcats"></div><div class="glist" id="glist"></div></div></section>
+</div></main>
+<main id="v-repaso" class="view" hidden><div class="shell">
+  <div class="vhead hd"><div><p class="eyebrow" id="rwk"></p><h1>Repaso semanal</h1><p class="lede">Lo que movió el mercado esta semana y un cuestionario de 5 preguntas con lo que estudiaste.</p></div></div>
+  <section class="sec" style="padding-top:12px"><div class="two"><div class="panel"><h3 style="margin-bottom:12px">Las ediciones de la semana</h3><div id="rtext"></div><ul class="rdays" id="rdays"></ul></div>
+    <div><div class="rquiz" id="rquiz"></div><p id="rscore" style="margin-top:14px" aria-live="polite"></p></div></div></section>
+</div></main>
+<div id="toast" role="status" hidden></div>
 <footer><div class="shell" id="foot"></div></footer>
 <script>
 const DAYS=[ /*@@NUEVO_DIA@@*/
@@ -159,14 +273,14 @@ fuentes:[{n:"Yahoo Finance: Stock Market News for Dec 10, 2026",u:"https://finan
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'#';
-const okSym=s=>/^[A-Z0-9_.!]+:[A-Z0-9_.!]+$/.test(String(s||''));
+const okSym=s=>/^([A-Z0-9_.!]+:)?[A-Z0-9_.!]{1,20}$/.test(String(s||''));
 const tvUrl=s=>okSym(s)?'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(s):'https://www.tradingview.com/markets/';
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const fdate=(f,short)=>{const [y,m,d]=f.split('-').map(Number);const dt=new Date(y,m-1,d);return short?`${DIA[dt.getDay()]} ${d} de ${MES[m-1]}`:`${DIA[dt.getDay()]} ${d} de ${MES[m-1]} de ${y}`};
 const days=[...DAYS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const cls=c=>/^[−-]/.test(c)?'dn':/^\+/.test(c)?'up':'';
-const fmtv=(v,f)=>f==='$'?'$'+v:f==='%'?v+'%':String(v);
+const fmtv=(v,f)=>f==='$k'?(v<0?'−$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US'):f==='$'?'$'+v:f==='%'?v+'%':String(v);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GROUPS=[{t:"Índices",i:[{n:"S&P 500",s:"SP:SPX"},{n:"Nasdaq 100",s:"NASDAQ:NDX"},{n:"Dow Jones",s:"TVC:DJI"},{n:"Russell 2000",s:"TVC:RUT"},{n:"VIX, el miedo",s:"TVC:VIX"}]},{t:"Tasas y dólar",i:[{n:"Bono 10 años",s:"TVC:US10Y"},{n:"Bono 2 años",s:"TVC:US02Y"},{n:"Dólar (DXY)",s:"TVC:DXY"}]},{t:"Materias primas y cripto",i:[{n:"Petróleo Brent",s:"TVC:UKOIL"},{n:"Oro",s:"TVC:GOLD"},{n:"Plata",s:"TVC:SILVER"},{n:"Bitcoin",s:"BITSTAMP:BTCUSD"}]}];
 let sym='SP:SPX',current=null,timer=null;const charts=[],st={},ros=[];
@@ -189,26 +303,27 @@ function fallback(el,name){
 }
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazy.unobserve(e.target);e.target._load&&e.target._load()}}),{rootMargin:'300px'});
 function loadChart(){tvWidget(document.getElementById('tvchart'),'advanced-chart',{autosize:true,symbol:sym,interval:"D",timezone:"America/Santo_Domingo",theme:"dark",style:"1",locale:"es",backgroundColor:"#0e2c4d",gridColor:"rgba(143,211,255,0.08)",withdateranges:true,allow_symbol_change:true,hide_side_toolbar:false,details:false,calendar:false,studies:["STD;SMA","STD;RSI"],support_host:"https://www.tradingview.com"})}
-function setSym(s,scroll){if(!okSym(s))return;sym=s;document.querySelectorAll('.sym').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sym===s));const n=document.getElementById('symname');if(n)n.textContent=s;loadChart();if(scroll)document.getElementById('graficos').scrollIntoView()}
+function setSym(s,scroll){if(!okSym(s))return;sym=s;document.querySelectorAll('.sym').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sym===s));const n=document.getElementById('symname');if(n)n.textContent=s;loadChart();if(scroll){if(location.hash!=='#graficos')location.hash='graficos';else document.getElementById('graficos').scrollIntoView()}}
 /* ---------- our own charts ---------- */
 function chartBox(g,id,ctl){charts.push({g,id});st[id]={upto:g.series[0].v.length,hover:-1,drawn:false};const n=g.series[0].v.length;
   return `<p class="figcap">${esc(g.titulo)}</p><div class="fig"><svg id="${id}" role="img" aria-label="${esc(g.titulo)}"></svg></div>${ctl&&n>6?`<div class="ctl"><button type="button" class="btn" data-play="${id}">▶ Reproducir paso a paso</button><input type="range" id="rng-${id}" data-rng="${id}" min="2" max="${n}" value="${n}" aria-label="Avanzar el gráfico"></div>`:''}${g.nota?`<p class="note" style="margin-top:8px">${esc(g.nota)}</p>`:''}`}
 function drawLine(s,g,id){
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const narrow=W<520,S=st[id];
-  const all=g.series[0].v,n=all.length,up=Math.max(2,Math.min(S.upto,n)),v=all.slice(0,up),hl=(g.lineas||[]).map(l=>l.y);
-  let lo=Math.min(...all,...hl),hi=Math.max(...all,...hl);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
-  const L=narrow?44:56,R=narrow?12:24,T=28,B=g.etiquetas.length?34:16;
+  const all=g.series[0].v,n=all.length,up=Math.max(2,Math.min(S.upto,n)),v=all.slice(0,up),hl=(g.lineas||[]).map(l=>l.y),s2=g.series[1]&&g.series[1].v;
+  let lo=Math.min(...all,...hl,...(s2||[])),hi=Math.max(...all,...hl,...(s2||[]));if(g.cero)lo=Math.min(lo,0);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;if(g.cero&&Math.min(...all,...(s2||[]))>=0)lo=0;
+  const L=g.fmt==='$k'?(narrow?60:76):narrow?44:56,R=narrow?12:24,T=28,B=g.etiquetas.length?34:16;
   const x=i=>n===1?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),y=val=>T+(hi-val)*(H-T-B)/(hi-lo);let o=`<defs><linearGradient id="gf-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient></defs>`;
   for(let k=0;k<=4;k++){const val=lo+(hi-lo)*k/4;o+=`<line x1="${L}" x2="${W-R}" y1="${y(val)}" y2="${y(val)}" stroke="#ffffff" opacity=".08"/>`;if(!narrow||k%2===0)o+=`<text x="${L-8}" y="${y(val)+4}" text-anchor="end" font-size="12" fill="#a3bbd4">${esc(fmtv(+val.toFixed(g.fmt==='%'?2:0),g.fmt))}</text>`}
   (g.lineas||[]).forEach(l=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(l.y)}" y2="${y(l.y)}" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(l.y)-7}" text-anchor="end" font-size="12" font-weight="600" fill="#ff5c8a">${esc(narrow?fmtv(l.y,g.fmt):l.n)}</text>`});
   const P=v.map((val,i)=>[x(i),y(val)]),pts=P.map(p=>p.join(',')).join(' ');let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
   const anim=!S.drawn&&!reduce;S.drawn=true;
+  if(s2)o+=`<polyline points="${s2.slice(0,up).map((val,i)=>x(i)+','+y(val)).join(' ')}" fill="none" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="5 5"/>`;
   o+=`<polygon points="${x(0)},${H-B} ${pts} ${x(up-1)},${H-B}" fill="url(#gf-${id})"/><polyline class="${anim?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts}" fill="none" stroke="#8fd3ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   if(n<=6)v.forEach((val,i)=>{o+=`<circle cx="${x(i)}" cy="${y(val)}" r="5.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><text x="${x(i)}" y="${y(val)-14}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="14" font-weight="800" fill="#f4f8fc">${esc(fmtv(val,g.fmt))}</text>`});
-  g.etiquetas.forEach((t,i)=>{o+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="#a3bbd4">${esc(t)}</text>`});
+  (g.etiquetas.length>8?g.etiquetas.map((t,i)=>(i%Math.ceil(g.etiquetas.length/(narrow?4:8))===0&&n-1-i>=Math.ceil(g.etiquetas.length/(narrow?4:8))/2)||i===n-1?t:''):g.etiquetas).forEach((t,i)=>{if(!t)return;o+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="#a3bbd4">${esc(t)}</text>`});
   (g.marcas||[]).filter(m=>m.i<up).forEach(m=>{const below=all[m.i]<=(hl[0]??Infinity)+0.5;const yy=y(all[m.i]);o+=`<circle cx="${x(m.i)}" cy="${yy}" r="5.5" fill="#0a2540" stroke="#ff5c8a" stroke-width="2.6"/>`;if(!narrow||m.n==='Rompe'||m.n==='Frena')o+=`<text x="${x(m.i)}" y="${below?yy+24:yy-14}" text-anchor="middle" font-size="12" font-weight="800" fill="#f4f8fc">${esc(m.n)}</text>`});
   const h=S.hover;
-  if(h>=0&&h<up){const lab=(g.etiquetas[h]||('Día '+(h+1)))+': '+fmtv(all[h],g.fmt);const tw=lab.length*7.4+18,tx=Math.min(Math.max(x(h)-tw/2,L),W-R-tw),ty=Math.max(y(all[h])-46,2);
+  if(h>=0&&h<up){const lab=(g.etiquetas[h]||((g.xn||'Día')+' '+(h+(g.x0??1))))+': '+fmtv(all[h],g.fmt)+(s2?' · '+g.series[1].n+' '+fmtv(s2[h],g.fmt):'');const tw=lab.length*7.4+18,tx=Math.min(Math.max(x(h)-tw/2,L),W-R-tw),ty=Math.max(y(all[h])-46,2);
     o+=`<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#ffffff" opacity=".3"/><circle cx="${x(h)}" cy="${y(all[h])}" r="6.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><rect x="${tx}" y="${ty}" width="${tw}" height="28" rx="6" fill="#f4f8fc"/><text x="${tx+9}" y="${ty+19}" font-size="13" font-weight="600" fill="#0a2540">${esc(lab)}</text>`}
   s.innerHTML=o;
   s.onpointermove=e=>{const r=s.getBoundingClientRect();const i=Math.round((e.clientX-r.left-L)/((W-L-R)/Math.max(n-1,1)));const ni=Math.max(0,Math.min(up-1,i));if(ni!==S.hover){S.hover=ni;drawLine(s,g,id)}};
@@ -227,7 +342,7 @@ function render(f){
   const l=d.leccion||{},q=l.pregunta;
   const seen=new Set(GROUPS.flatMap(g=>g.i.map(i=>i.s))),today=[];
   (d.noticias||[]).forEach(n=>(n.tv||[]).forEach(t=>{if(okSym(t.s)&&!seen.has(t.s)){seen.add(t.s);today.push(t)}}));
-  (d.agenda||[]).forEach(a=>{if(okSym(a.s)&&!seen.has(a.s)){seen.add(a.s);today.push({n:a.s.split(':')[1],s:a.s})}});
+  (d.agenda||[]).forEach(a=>{if(okSym(a.s)&&!seen.has(a.s)){seen.add(a.s);today.push({n:a.s.split(':').pop(),s:a.s})}});
   const groups=today.length?[{t:"De las noticias de hoy",i:today},...GROUPS]:GROUPS;
   document.getElementById('app').innerHTML=`
   <section class="sec" id="resumen"><div class="shell hero">
@@ -241,7 +356,7 @@ function render(f){
   <section class="sec" id="graficos" style="padding-top:0"><div class="shell">
     <div class="hd rv"><div><h2>Gráficos en vivo</h2><p style="margin-top:6px">Mostrando <b id="symname">${esc(sym)}</b>. Cambia la temporalidad, agrega indicadores, haz zoom o busca otro activo desde la barra del gráfico.</p></div></div>
     <div class="live rv"><div class="panel chartbox" id="tvchart"></div>
-      <aside class="panel wl" aria-label="Lista de activos">${groups.map(g=>`<section><h4>${esc(g.t)}</h4><div class="g">${g.i.map(i=>`<button type="button" class="sym" data-sym="${esc(i.s)}" aria-pressed="${i.s===sym}"><span>${esc(i.n)}</span><small>${esc(i.s.split(':')[1])}</small></button>`).join('')}</div></section>`).join('')}</aside></div>
+      <aside class="panel wl" aria-label="Lista de activos">${groups.map(g=>`<section><h4>${esc(g.t)}</h4><div class="g">${g.i.map(i=>`<button type="button" class="sym" data-sym="${esc(i.s)}" aria-pressed="${i.s===sym}"><span>${esc(i.n)}</span><small>${esc(i.s.split(':').pop())}</small></button>`).join('')}</div></section>`).join('')}</aside></div>
   </div></section>
   <section class="sec" id="mapa" style="padding-top:0"><div class="shell">
     <div class="hd rv"><div><h2>Mapa del mercado: S&amp;P 500 por sectores</h2><p style="margin-top:6px">Cada cuadro es una empresa; el tamaño es su valor en bolsa y el color, cuánto se movió hoy. Útil para ver de un vistazo qué sectores mandan.</p></div></div>
@@ -257,7 +372,7 @@ function render(f){
   </div></section>
   <section class="sec" id="agenda" style="padding-top:0"><div class="shell">
     <div class="hd rv"><h2>Agenda del día</h2>${d.agendaNota?`<p>${esc(d.agendaNota)}</p>`:''}</div>
-    <div class="two"><div class="panel rv"><h3 style="margin-bottom:6px">Lo que vigilamos hoy</h3><ul class="ag">${(d.agenda||[]).map(a=>`<li><time>${esc(a.hora)}</time><div><b>${esc(a.evento)}</b>${a.nota?`<p>${esc(a.nota)}</p>`:''}${okSym(a.s)?`<button type="button" class="btn sm" data-sym="${esc(a.s)}">Ver ${esc(a.s.split(':')[1])} en el gráfico</button>`:''}</div></li>`).join('')}</ul></div>
+    <div class="two"><div class="panel rv"><h3 style="margin-bottom:6px">Lo que vigilamos hoy</h3><ul class="ag">${(d.agenda||[]).map(a=>`<li><time>${esc(a.hora)}</time><div><b>${esc(a.evento)}</b>${a.nota?`<p>${esc(a.nota)}</p>`:''}${okSym(a.s)?`<button type="button" class="btn sm" data-sym="${esc(a.s)}">Ver ${esc(a.s.split(':').pop())} en el gráfico</button>`:''}</div></li>`).join('')}</ul></div>
     <div class="panel cal rv" id="tvcal"></div></div>
   </div></section>
   ${l.concepto?`<section class="sec lesson" id="leccion" style="padding-top:0"><div class="shell"><div class="panel lgrid rv">
@@ -279,10 +394,330 @@ function render(f){
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 function reveal(){document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el))}
 /* nav highlight */
-const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!document.getElementById('app').hidden)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 const watchNav=()=>document.querySelectorAll('main section[id]').forEach(s=>navObs.observe(s));
+const BOOKS=[
+{id:"housel",t:"La psicología del dinero",a:"Morgan Housel",por:"Empieza aquí: cómo pensar sobre el dinero antes de invertirlo.",caps:[
+["Nadie está loco","Cada persona decide según lo que vivió; tus experiencias moldean tu forma de ver el riesgo."],
+["Suerte y riesgo","El resultado no siempre refleja la calidad de la decisión: suerte y riesgo son hermanos."],
+["No tener nunca suficiente","Saber cuándo parar evita arriesgar lo que tienes y necesitas por lo que no necesitas."],
+["La confusión del interés compuesto","La riqueza de Buffett viene sobre todo del tiempo: el interés compuesto necesita décadas."],
+["Hacerse rico frente a conservar la riqueza","Ganar exige riesgo; conservar exige humildad y miedo a perder lo ganado. Sobrevivir es lo primero."],
+["Cruz, tú ganas","Unas pocas apuestas explican la mayoría de los resultados: puedes equivocarte a menudo y aun así ganar."],
+["Libertad","El mayor dividendo del dinero es controlar tu tiempo."],
+["La paradoja del hombre y el coche","Nadie te admira por tus cosas tanto como crees."],
+["La riqueza es lo que no se ve","Rico es el dinero que no gastaste, no lo que exhibes."],
+["Ahorrar","Ahorrar no necesita un motivo: es tu margen frente a lo imprevisto."],
+["Mejor razonable que racional","Una estrategia que puedas mantener vale más que una perfecta que abandonarás."],
+["¡Sorpresa!","La historia no predice bien el futuro: los hechos que más importan suelen no tener precedentes."],
+["El margen de error","Deja espacio para equivocarte; es lo que te permite seguir en el juego."],
+["Vas a cambiar","Tus metas cambiarán: evita planes extremos que tu yo futuro odie."],
+["Nada es gratis","La volatilidad es el precio de la rentabilidad de la bolsa, no una multa."],
+["Tú eres tú y yo soy yo","No copies a inversores con otros plazos u objetivos."],
+["La seducción del pesimismo","El pesimismo suena inteligente, pero el progreso suele ser lento y constante."],
+["Cuando vas a creerte cualquier cosa","Creemos las historias que queremos que sean ciertas."],
+["Recapitulemos","Resumen de las lecciones del libro."],
+["Confesiones","Cómo invierte el propio autor."]]},
+{id:"lynch",t:"Un paso por delante de Wall Street",a:"Peter Lynch",por:"Cómo analizar empresas con sentido común.",caps:[
+["Cómo se hace el inversor","Lynch cuenta cómo aprendió a invertir y por qué el pequeño inversor tiene ventajas."],
+["Los oxímoros de Wall Street","Por qué los grandes fondos llegan tarde a las mejores acciones."],
+["¿Esto es un casino o qué?","Acciones frente a bonos y ahorro: la bolsa a largo plazo premia al dueño de empresas."],
+["Cómo superar la prueba del espejo","Antes de invertir: ¿tienes casa, necesitas ese dinero, tienes paciencia?"],
+["¿Es este un buen momento para invertir?","Nadie puede predecir el mercado; no esperes el momento perfecto."],
+["A la caza de la 10-bagger","Las acciones que multiplican por 10 suelen estar en tu vida diaria."],
+["Lo tengo, lo tengo… ¿Qué tengo?","Las seis categorías: lento crecimiento, estables, alto crecimiento, cíclicas, recuperables y de activo oculto."],
+["El valor perfecto, ¡vaya negocio!","Trece rasgos de la acción ideal: aburrida, ignorada, con nicho…"],
+["Valores que es mejor evitar","Empresas de moda, “la próxima gran cosa” y diversificaciones absurdas."],
+["Beneficios, beneficios, beneficios","A la larga, el precio sigue a las ganancias. El PER explicado."],
+["La rutina de los dos minutos","Explica en dos minutos por qué la empresa ganará más dinero."],
+["Conseguir los datos","Dónde buscar información: informes, la empresa, la tienda."],
+["Algunos números famosos","Deuda, caja, márgenes, dividendos, valor contable: qué mirar."],
+["Comprobar la historia","Revisa periódicamente si la razón por la que compraste sigue viva."],
+["La lista de comprobación final","Lista de puntos por categoría de empresa antes de comprar."],
+["Diseñar una cartera","Cuántas acciones tener y cómo repartirlas."],
+["El mejor momento para comprar y vender","Aprovecha caídas generales; vende cuando la historia cambia, no por el precio."],
+["Las doce tonterías más grandes…","Frases peligrosas como “ya bajó mucho, no puede bajar más”."],
+["Opciones, futuros y operaciones a corto","Por qué estos instrumentos suelen perjudicar al aficionado."],
+["50 000 franceses pueden estar equivocados","Reflexiones finales sobre el mercado y la multitud."]]},
+{id:"murphy",t:"Análisis técnico de los mercados financieros",a:"John J. Murphy",por:"La base del análisis de gráficos.",caps:[
+["Filosofía del análisis técnico","Los precios descuentan todo, se mueven en tendencias y la historia se repite.",27],
+["Teoría de Dow","El origen del análisis técnico: tendencias primarias, secundarias y menores.",51],
+["Construcción de gráficos","Gráficos de líneas, barras, velas y escalas aritmética y logarítmica.",65],
+["Conceptos básicos de tendencia","Soporte, resistencia, líneas de tendencia, canales y retrocesos.",79],
+["Los modelos de cambio más importantes","Hombro-cabeza-hombro, dobles y triples techos y suelos.",135],
+["Modelos de continuidad","Triángulos, banderas, banderines, cuñas y rectángulos.",167],
+["Volumen e interés abierto","El volumen confirma la tendencia; su divergencia avisa de debilidad.",197],
+["Gráficos a largo plazo","Mirar semanal y mensual para entender el panorama grande.",223],
+["Medias móviles","Suavizan el precio: cruces, soportes dinámicos y bandas de Bollinger.",237],
+["Osciladores","RSI, estocástico, MACD: sobrecompra, sobreventa y divergencias.",267],
+["Los gráficos de puntos y figuras","Un método que solo registra movimientos de precio significativos.",309],
+["Velas japonesas","Lectura de velas y sus patrones de giro.",343],
+["Teoría de las ondas de Elliott","Ciclos de 5 ondas de impulso y 3 de corrección; Fibonacci.",365],
+["Ciclos temporales","Cómo el tiempo también ayuda a anticipar giros.",391],
+["Ordenadores y sistemas de contratación","Sistemas de trading y su prueba con ordenador.",427],
+["Gestión monetaria y tácticas de contratación","Riesgo por operación, relación beneficio/riesgo y uso de stops.",445],
+["Relación entre valores y futuros","Análisis entre mercados: bonos, dólar, materias primas y acciones.",465],
+["Indicadores bursátiles","Amplitud del mercado: línea avance-descenso, máximos y mínimos.",485],
+["Resumen de todos los aspectos","Lista de comprobación técnica para analizar cualquier mercado.",507]]},
+{id:"velez",t:"Day trading",a:"Oliver Velez y Greg Capra",por:"Mentalidad y tácticas del operador intradía.",caps:[
+["La iniciación del maestro de la inversión","Por qué la mayoría pierde y qué separa al operador que sobrevive.",37],
+["El desarrollo de la mentalidad","Disciplina, paciencia y control emocional antes que técnica.",67],
+["Perder","Aprender a perder poco es la habilidad número uno.",123],
+["La formación del maestro de la inversión","Etapas del aprendizaje del operador.",145],
+["Los siete pecados capitales de la inversión","Errores emocionales que destruyen cuentas.",152],
+["Doce leyes para invertir con éxito","Reglas de conducta: corta pérdidas, protege beneficios…",181],
+["Secretos del maestro de la inversión","Observaciones sobre el comportamiento del mercado.",207],
+["Diez lecciones para el maestro de la inversión","Lecciones prácticas del día a día.",235],
+["Unas últimas y sabias palabras","Cierre de la primera parte.",247],
+["Herramientas de momento de mercado","Cómo leer el tono general del mercado durante el día.",253],
+["Herramientas gráficas y tácticas","Soportes, retrocesos, medias móviles, volumen y patrones de barras.",263],
+["Herramientas y tácticas de ejecución","Cómo se envían y ejecutan las órdenes.",351],
+["NASDAQ Nivel II","Leer la profundidad del mercado y a los creadores de mercado.",381],
+["Herramientas y tácticas de entrada","Técnicas de entrada, como la compra de los 30 minutos.",409],
+["Gestión de la inversión","Stop inicial, stop de equilibrio, stop móvil y stop por tiempo.",425],
+["Herramientas y tácticas de salida","Cómo tomar beneficios y salir a tiempo.",437],
+["Cómo unirlo todo","Combinar gráficos diarios e intradía en un plan.",453],
+["ESP","Herramientas automáticas de búsqueda de valores.",479],
+["Conclusión","El resto depende de ti.",485]]},
+{id:"taleb",t:"El cisne negro",a:"Nassim Nicholas Taleb",por:"Riesgo, incertidumbre y lo imprevisible.",caps:[
+["El aprendizaje de un escéptico empírico","Cómo la guerra del Líbano enseñó al autor que la historia salta."],
+["El cisne negro de Yevguenia","Un éxito inesperado que nadie predijo."],
+["El especulador y la prostituta","Mediocristán (lo escalable no importa) frente a Extremistán (un dato lo cambia todo)."],
+["Los mil y un días, o de cómo no ser imbécil","El pavo alimentado 1000 días: el pasado no garantiza el futuro."],
+["La confirmación, la dichosa confirmación","Buscar pruebas que confirman lo que creemos es un error."],
+["La falacia narrativa","Inventamos historias para explicar lo aleatorio."],
+["Vivir en la antecámara de la esperanza","Estrategias que pierden poco a menudo y ganan mucho rara vez."],
+["La suerte de Giacomo Casanova","Las pruebas silenciosas: solo vemos a los supervivientes."],
+["La falacia lúdica","La incertidumbre real no se parece a la de los juegos de azar."],
+["El escándalo de la predicción","Los expertos predicen mucho peor de lo que creen."],
+["Cómo buscar caca de pájaro","Muchos descubrimientos llegan por accidente."],
+["La epistemocracia, un sueño","El valor de reconocer lo que no sabemos."],
+["Apeles el pintor","Qué hacer si no podemos predecir: estrategia de la haltera."],
+["De Mediocristán a Extremistán, ida y vuelta","El mundo es cada vez más de “el ganador se lo lleva todo”."],
+["La curva de campana, ese gran fraude intelectual","La distribución normal subestima los eventos extremos."],
+["La estética de lo aleatorio","Mandelbrot y los fractales como mejor modelo."],
+["Los locos de Locke","Curvas de campana aplicadas donde no corresponde."],
+["La incertidumbre del farsante","Quienes venden certeza donde no la hay."],
+["Mitad y mitad","Cómo ser ecuánime ante el cisne negro."]]},
+{id:"vanhorne",t:"Fundamentos de administración financiera",a:"Van Horne y Wachowicz",por:"Finanzas de empresa: valor, riesgo y estados financieros.",caps:[
+["El papel de la administración financiera","Objetivo: maximizar el valor para los accionistas."],
+["Entornos de negocios, fiscales y financieros","Tipos de empresa, impuestos y mercados financieros."],
+["Valor del dinero en el tiempo","Un dólar hoy vale más que mañana: valor presente y futuro."],
+["La valuación de valores a largo plazo","Cómo se valoran bonos y acciones."],
+["Riesgo y rendimiento","Más rendimiento esperado exige más riesgo; diversificación y beta."],
+["Análisis de estados financieros","Razones de liquidez, deuda, rentabilidad y cobertura."],
+["Análisis de fondos y flujo de efectivo","De dónde viene y adónde va el dinero."],
+["Capital de trabajo","Perspectiva general del capital de trabajo."],
+["Efectivo y valores comerciales","Cómo gestionar la caja."],
+["Cuentas por cobrar e inventarios","Crédito a clientes e inventarios."],
+["Financiamiento a corto plazo","Fuentes de deuda a corto plazo."],
+["Presupuesto de capital y flujos de efectivo","Estimar los flujos de un proyecto."],
+["Técnicas de presupuesto de capital","VPN, TIR y período de recuperación."],
+["Riesgo y opciones reales","Incorporar el riesgo a las decisiones de inversión."],
+["Rendimientos requeridos y costo de capital","Cuánto deben rendir las inversiones de la empresa."],
+["Apalancamiento financiero y operativo","Cómo la deuda amplifica ganancias y pérdidas."],
+["Estructura de capital","Cuánta deuda y cuánto capital usar."],
+["Política de dividendos","Cuándo y cuánto repartir a los accionistas."],
+["El mercado de capital","Cómo se emiten y negocian valores."],
+["Deuda a largo plazo y acciones","Bonos, acciones preferentes y ordinarias."],
+["Préstamos a plazo y arrendamientos","Financiamiento a mediano plazo."],
+["Convertibles, intercambiables y garantías","Instrumentos híbridos."],
+["Fusiones y reestructuración","Cómo y por qué se combinan las empresas."],
+["Administración financiera internacional","Divisas y riesgo cambiario."]]}];
+const GLOS=[
+["Acción","Mercado","Una parte de la propiedad de una empresa. Si la empresa gana valor, tu parte también."],
+["Índice bursátil","Mercado","Una canasta de acciones que resume un mercado. Ej.: el S&P 500 reúne 500 grandes empresas de EE. UU."],
+["S&P 500","Mercado","Índice de 500 grandes empresas de EE. UU.; el termómetro más usado de la bolsa."],
+["Nasdaq","Mercado","Bolsa y familia de índices con mucho peso de tecnológicas."],
+["Dow Jones","Mercado","Índice de 30 grandes empresas de EE. UU., el más antiguo."],
+["VIX","Mercado","“Índice del miedo”: mide cuánta volatilidad espera el mercado. Arriba de 20–25 suele haber nerviosismo."],
+["Futuros","Mercado","Contratos sobre el precio futuro de un activo; antes de la apertura anticipan el tono del día."],
+["Preapertura","Mercado","Operaciones antes de las 9:30 AM de Nueva York; menos volumen, más saltos."],
+["Volumen","Técnico","Cantidad de acciones negociadas. Un movimiento con volumen alto es más confiable."],
+["Tendencia","Técnico","Dirección general del precio: alcista (máximos y mínimos más altos), bajista o lateral."],
+["Soporte","Técnico","Nivel donde los compradores suelen frenar las caídas."],
+["Resistencia","Técnico","Nivel donde los vendedores suelen frenar las subidas."],
+["Ruptura (breakout)","Técnico","Cuando el precio supera con claridad un soporte o una resistencia."],
+["Media móvil","Técnico","Promedio del precio de los últimos N períodos; suaviza el ruido. Ej.: media de 50 o 200 días."],
+["RSI","Técnico","Oscilador de 0 a 100. Por encima de 70 se dice sobrecompra; por debajo de 30, sobreventa."],
+["MACD","Técnico","Indicador que compara dos medias móviles para medir el impulso."],
+["Vela japonesa","Técnico","Forma de dibujar el precio con apertura, máximo, mínimo y cierre de cada período."],
+["Divergencia","Técnico","Cuando el precio y un indicador van en direcciones opuestas: posible pérdida de fuerza."],
+["Retroceso de Fibonacci","Técnico","Niveles (38.2%, 50%, 61.8%) donde a menudo se detienen las correcciones."],
+["Gap (hueco)","Técnico","Salto entre el cierre de un día y la apertura del siguiente."],
+["Stop loss","Riesgo","Orden que cierra la operación si el precio llega a un nivel de pérdida fijado de antemano."],
+["Tamaño de posición","Riesgo","Cuántas acciones comprar para que, si salta el stop, pierdas solo lo planeado."],
+["Relación beneficio/riesgo","Riesgo","Cuánto puedes ganar por cada dólar que arriesgas. 2:1 significa ganar 2 por cada 1 en riesgo."],
+["R múltiple","Riesgo","Resultado medido en unidades de riesgo: +2R es ganar el doble de lo arriesgado."],
+["Diversificación","Riesgo","Repartir el dinero entre varios activos para que un error no te hunda."],
+["Apalancamiento","Riesgo","Operar con dinero prestado; multiplica ganancias y pérdidas."],
+["Venta en corto","Riesgo","Ganar si el precio baja: vendes prestado y recompras más barato. Riesgo teóricamente ilimitado."],
+["Volatilidad","Riesgo","Qué tanto se mueve un precio. Más volatilidad = más riesgo y más oportunidad."],
+["Cisne negro","Riesgo","Evento raro, de enorme impacto, que solo parece explicable después (Taleb)."],
+["Inflación","Economía","Subida general de precios; reduce el poder de compra del dinero."],
+["CPI","Economía","Índice de precios al consumidor de EE. UU.; el dato de inflación más seguido."],
+["Inflación subyacente","Economía","Inflación sin alimentos ni energía, que son muy volátiles."],
+["Fed","Economía","Reserva Federal: el banco central de EE. UU. Fija la tasa de interés de referencia."],
+["Tasa de interés","Economía","El precio del dinero. Si sube, el crédito se encarece y las acciones suelen sufrir."],
+["Punto básico","Economía","Una centésima de punto porcentual: 25 puntos básicos = 0.25%."],
+["Rendimiento de un bono","Economía","Interés anual que paga un bono según su precio actual. El de 10 años guía las hipotecas."],
+["Curva de rendimientos","Economía","Rendimientos de bonos a distintos plazos; invertida (corto > largo) ha anticipado recesiones."],
+["Recesión","Economía","Caída de la actividad económica durante varios meses."],
+["Ganancias por acción (EPS)","Fundamental","Beneficio de la empresa dividido entre sus acciones."],
+["PER (P/E)","Fundamental","Precio entre ganancias por acción: cuántos años de beneficios pagas. Lynch lo explica en el capítulo 10."],
+["Capitalización bursátil","Fundamental","Valor total en bolsa: precio por número de acciones."],
+["Dividendo","Fundamental","Parte del beneficio que la empresa reparte a sus accionistas."],
+["Temporada de resultados","Fundamental","Semanas en que las empresas publican sus ganancias trimestrales."],
+["10-bagger","Fundamental","Término de Lynch para una acción que multiplica por 10 su valor."],
+["Interés compuesto","Finanzas personales","Ganar intereses sobre los intereses. Con tiempo, crece de forma exponencial."],
+["Valor del dinero en el tiempo","Finanzas personales","Un dólar hoy vale más que un dólar mañana (Van Horne, cap. 3)."],
+["Regla del 72","Finanzas personales","72 dividido entre la tasa anual da los años para duplicar el dinero. Al 8%: unos 9 años."],
+["Paper trading","Finanzas personales","Operar con dinero ficticio para practicar sin riesgo."]].map(([t,c,d])=>({t,c,d}));
+const QBANK=[
+{q:"Tienes $10,000 y arriesgas 1% por operación. Tu stop está $2 por debajo de la entrada. ¿Cuántas acciones compras?",opciones:["500","50","100"],correcta:1,explica:"1% de $10,000 son $100 de riesgo. $100 ÷ $2 por acción = 50 acciones."},
+{q:"Según Murphy, ¿qué confirma mejor una ruptura de resistencia?",opciones:["Que ocurra un viernes","Un aumento del volumen","Que el RSI esté por debajo de 30"],correcta:1,explica:"El volumen debe acompañar la tendencia; una ruptura con volumen alto es más confiable."},
+{q:"El pavo de Taleb fue alimentado 1000 días seguidos. ¿Cuál es la lección?",opciones:["La tendencia siempre continúa","El pasado no garantiza el futuro; lo inesperado llega sin aviso","Hay que comer más"],correcta:1,explica:"Cada día aumentaba la confianza del pavo… hasta el día antes de Acción de Gracias."},
+{q:"Si la Fed sube las tasas, ¿qué tipo de acciones suele sufrir más?",opciones:["Tecnológicas de alto crecimiento","Empresas de servicios públicos con deuda baja","Ninguna, no afecta"],correcta:0,explica:"Su valor depende de ganancias futuras lejanas, que valen menos hoy cuando las tasas suben."},
+{q:"Una operación arriesga $50 y gana $150. ¿Cuántos R ganaste?",opciones:["1R","3R","150R"],correcta:1,explica:"$150 ÷ $50 = 3R: ganaste tres veces lo que arriesgaste."},
+{q:"Según Housel, ¿cuál es el mayor dividendo del dinero?",opciones:["Comprar cosas caras","Controlar tu tiempo","Impresionar a los demás"],correcta:1,explica:"El capítulo 7 (Libertad) dice que el mayor valor del dinero es decidir qué haces con tu tiempo."},
+{q:"Peter Lynch clasifica las empresas en seis categorías. ¿Cuál NO es una de ellas?",opciones:["Cíclicas","Recuperables","De moda"],correcta:2,explica:"Las seis son: lento crecimiento, estables, alto crecimiento, cíclicas, recuperables y de activo oculto."},
+{q:"El RSI marca 78. ¿Qué indica?",opciones:["Sobrecompra: el precio subió rápido y podría corregir","Sobreventa: el precio está barato","Nada, el RSI va de 0 a 1000"],correcta:0,explica:"Por encima de 70 se considera sobrecompra, aunque en tendencias fuertes puede mantenerse alto."},
+{q:"Con la regla del 72, ¿en cuántos años se duplica el dinero al 6% anual?",opciones:["6 años","12 años","72 años"],correcta:1,explica:"72 ÷ 6 = 12 años."},
+{q:"Oliver Velez insiste en que la habilidad número uno del operador es…",opciones:["Acertar siempre","Perder poco cuando se equivoca","Operar todos los días"],correcta:1,explica:"El capítulo 3 (Perder) explica que sobrevive quien corta rápido sus pérdidas."}];
+
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:NaN};
+const money=(v,d=2)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const $=id=>document.getElementById(id);
+function toast(html){const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},7000)}
+function miniChart(id,g){st[id]={upto:g.series[0].v.length,hover:-1,drawn:false};const s=$(id);if(!s)return;if(s._ro)s._ro.disconnect();const ro=new ResizeObserver(()=>drawLine(s,g,id));ro.observe(s);s._ro=ro;drawLine(s,g,id)}
+/* ---------- 1. trading journal ---------- */
+let trades=store.get('ddm.trades.v1',[]),editing=null,lastDel=null;
+const saveTrades=()=>{if(!store.set('ddm.trades.v1',trades))toast('No se pudo guardar en este navegador. Copia una copia de seguridad.')};
+const tSym=s=>{s=String(s||'').trim().toUpperCase();return okSym(s)?s:/^[A-Z0-9.]{1,12}$/.test(s)?s:''};
+function calcTrade(t){const dir=t.lado==='corto'?-1:1,rps=Math.abs(t.entrada-t.stop)||NaN;if(t.salida==null||t.salida==='')return {pl:null,r:null};const pl=(t.salida-t.entrada)*dir*t.cant;return {pl,r:isFinite(rps)?(t.salida-t.entrada)*dir/rps:null}}
+function renderJournal(){
+  const closed=trades.filter(t=>t.salida!=null&&t.salida!==''),open=trades.filter(t=>!(t.salida!=null&&t.salida!==''));
+  const res=closed.map(calcTrade),wins=res.filter(r=>r.pl>0).length,tot=res.reduce((a,r)=>a+r.pl,0),rs=res.map(r=>r.r).filter(r=>r!=null);
+  const avgR=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null,best=res.length?Math.max(...res.map(r=>r.pl)):null,worst=res.length?Math.min(...res.map(r=>r.pl)):null;
+  $('jstats').innerHTML=[["Operaciones cerradas",closed.length,""],["Abiertas",open.length,""],["Tasa de aciertos",closed.length?Math.round(wins/closed.length*100)+'%':'—',""],["Resultado total",closed.length?money(tot):'—',tot>0?'up':tot<0?'dn':''],["R promedio",avgR!=null?(avgR>0?'+':'')+avgR.toFixed(2)+'R':'—',avgR>0?'up':avgR<0?'dn':''],["Mejor / peor",best!=null?money(best,0)+' / '+money(worst,0):'—',""]].map(([a,b,c])=>`<div class="stat"><small>${a}</small><b class="${c}">${esc(b)}</b></div>`).join('');
+  const sorted=[...trades].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||b.id-a.id);
+  $('jbody').innerHTML=sorted.length?sorted.map(t=>{const c=calcTrade(t),isOpen=c.pl==null;return `<tr>
+    <td data-l="Fecha">${esc(t.fecha)}</td><td data-l="Activo"><b>${esc(t.sym)}</b><br><small class="note">${esc(t.setup||'')}</small></td><td data-l="Lado">${t.lado==='corto'?'Corto':'Largo'}</td>
+    <td data-l="Entrada" class="r">${esc(t.entrada)}</td><td data-l="Stop" class="r">${esc(t.stop)}</td><td data-l="Objetivo" class="r">${esc(t.obj||'—')}</td><td data-l="Cantidad" class="r">${esc(t.cant)}</td>
+    <td data-l="Salida" class="r">${isOpen?`<span class="closeit"><input type="number" step="any" inputmode="decimal" aria-label="Precio de salida" id="out-${t.id}" placeholder="Salida"><button type="button" class="btn sm" data-close="${t.id}">Cerrar</button></span>`:esc(t.salida)}</td>
+    <td data-l="Resultado" class="r ${c.pl>0?'up':c.pl<0?'dn':''}">${isOpen?'Abierta':money(c.pl)}</td><td data-l="R" class="r ${c.r>0?'up':c.r<0?'dn':''}">${c.r==null?'—':(c.r>0?'+':'')+c.r.toFixed(2)+'R'}</td>
+    <td data-l="" class="acts2">${okSym(t.sym)?`<button type="button" class="ib" data-sym="${esc(t.sym)}" data-goview="1" title="Ver en el gráfico">Gráfico</button>`:''}<button type="button" class="ib" data-edit="${t.id}">Editar</button><button type="button" class="ib" data-del="${t.id}">Borrar</button></td></tr>
+    ${t.motivo?`<tr class="why"><td colspan="11"><span class="note">Motivo:</span> ${esc(t.motivo)}</td></tr>`:''}`}).join(''):`<tr><td colspan="11" class="empty">Aún no tienes operaciones. Planéala en la calculadora de riesgo de abajo y toca “Pasar al diario”, o llena el formulario.</td></tr>`;
+  const eq=[0];closed.sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||'')||a.id-b.id).forEach(t=>eq.push(eq[eq.length-1]+calcTrade(t).pl));
+  const box=$('jeq');
+  if(eq.length>2){box.innerHTML=`<p class="figcap">Curva de resultados (operaciones cerradas)</p><div class="fig" style="min-height:240px"><svg id="eqsvg" role="img" aria-label="Curva de resultados"></svg></div>`;miniChart('eqsvg',{titulo:'',etiquetas:[],series:[{n:'Acumulado',v:eq.map(v=>+v.toFixed(2))}],lineas:[{y:0,n:'Punto de partida'}],fmt:'$k',xn:'Operación',x0:0})}
+  else box.innerHTML=`<p class="note">La curva de resultados aparece cuando cierres al menos dos operaciones.</p>`;
+}
+function readForm(){const f=$('jform'),g=n=>f.elements[n].value;return {sym:tSym(g('sym')),lado:g('lado'),fecha:g('fecha')||todayStr(),entrada:num(g('entrada')),stop:num(g('stop')),obj:g('obj')===''?'':num(g('obj')),cant:num(g('cant')),setup:g('setup'),motivo:g('motivo').trim().slice(0,400)}}
+function fillForm(t){const f=$('jform');['sym','lado','fecha','entrada','stop','obj','cant','setup','motivo'].forEach(k=>{if(t[k]!=null)f.elements[k].value=t[k]})}
+function submitTrade(e){e.preventDefault();const t=readForm(),err=[];
+  if(!t.sym)err.push('el activo (ej. NVDA o NASDAQ:NVDA)');if(!(t.entrada>0))err.push('el precio de entrada');if(!(t.stop>0))err.push('el stop');if(!(t.cant>0))err.push('la cantidad');
+  if(!err.length&&((t.lado==='largo'&&t.stop>=t.entrada)||(t.lado==='corto'&&t.stop<=t.entrada)))err.push(t.lado==='largo'?'un stop por debajo de la entrada':'un stop por encima de la entrada');
+  if(err.length){$('jerr').textContent='Revisa '+err.join(', ')+'.';return}$('jerr').textContent='';
+  if(editing){const o=trades.find(x=>x.id===editing);Object.assign(o,t);editing=null;$('jsave').textContent='Guardar operación';toast('Operación actualizada.')}
+  else{trades.push({id:Date.now(),...t,salida:''});toast('Operación guardada en tu diario.')}
+  saveTrades();$('jform').reset();$('jform').elements.fecha.value=todayStr();renderJournal()}
+/* ---------- 2. risk calculator ---------- */
+const RK=store.get('ddm.risk.v1',{cap:10000,pct:1,ent:100,stp:95,obj:110,lado:'largo'});
+function renderRisk(){
+  const f=$('rform'),v=k=>num(f.elements[k].value),cap=v('cap'),pct=v('pct'),ent=v('ent'),stp=v('stp'),obj=v('obj'),lado=f.elements.lado.value,dir=lado==='corto'?-1:1;
+  store.set('ddm.risk.v1',{cap,pct,ent,stp,obj,lado});
+  const out=$('rout'),bad=!(cap>0&&pct>0&&ent>0&&stp>0);
+  if(bad){out.innerHTML='<p class="note">Completa capital, riesgo, entrada y stop.</p>';return}
+  if((stp-ent)*dir>=0){out.innerHTML=`<p class="warn">Para una ${lado==='largo'?'compra el stop va por debajo':'venta en corto el stop va por encima'} de la entrada.</p>`;return}
+  const riskD=cap*pct/100,rps=Math.abs(ent-stp),sh=Math.floor(riskD/rps),pos=sh*ent,real=sh*rps,gain=obj>0?(obj-ent)*dir*sh:null,rr=obj>0?((obj-ent)*dir)/rps:null;
+  const lo=Math.min(ent,stp,obj>0?obj:ent),hi=Math.max(ent,stp,obj>0?obj:ent),pc=x=>((x-lo)/(hi-lo||1))*100;
+  out.innerHTML=`<div class="big"><small>Acciones a comprar</small><b>${sh.toLocaleString('en-US')}</b></div>
+  <div class="rgrid"><div><small>Riesgo máximo</small><b>${money(riskD)}</b></div><div><small>Riesgo por acción</small><b>${money(rps)}</b></div><div><small>Valor de la posición</small><b>${money(pos,0)}</b></div><div><small>% de tu capital</small><b>${(pos/cap*100).toFixed(1)}%</b></div>
+  <div><small>Pérdida si salta el stop</small><b class="dn">${money(-real)}</b></div><div><small>Ganancia al objetivo</small><b class="up">${gain!=null?money(gain):'—'}</b></div></div>
+  ${rr!=null?`<div class="ladder" aria-label="Escalera de precios"><div class="seg dnbg" style="left:${Math.min(pc(stp),pc(ent))}%;width:${Math.abs(pc(ent)-pc(stp))}%"></div><div class="seg upbg" style="left:${Math.min(pc(obj),pc(ent))}%;width:${Math.abs(pc(obj)-pc(ent))}%"></div>
+    <span class="tick" style="left:${pc(stp)}%"><i>Stop ${esc(stp)}</i></span><span class="tick e" style="left:${pc(ent)}%"><i>Entrada ${esc(ent)}</i></span><span class="tick" style="left:${pc(obj)}%"><i>Objetivo ${esc(obj)}</i></span></div>
+    <p class="rr">Relación beneficio/riesgo: <b class="${rr>=2?'up':rr<1?'dn':''}">${rr.toFixed(2)} a 1</b>. ${rr>=2?'Buena: ganas al menos el doble de lo que arriesgas.':rr>=1?'Aceptable, aunque muchos operadores buscan 2 a 1 o más.':'Arriesgas más de lo que puedes ganar: replantéala.'}</p>`:''}
+  ${pos>cap?`<p class="warn">La posición (${money(pos,0)}) supera tu capital: necesitarías apalancamiento. Aleja el stop o reduce el riesgo.</p>`:''}
+  ${sh<1?`<p class="warn">Con ese riesgo no alcanza ni para una acción. Sube el capital o acerca el stop.</p>`:''}
+  <button type="button" class="btn" id="tojournal" ${sh<1?'disabled':''}>Pasar al diario →</button>`;
+  $('tojournal')&&($('tojournal').onclick=()=>{fillForm({lado,entrada:ent,stop:stp,obj:obj>0?obj:'',cant:sh,fecha:todayStr()});$('diario').scrollIntoView();$('jform').elements.sym.focus();toast('Datos copiados al formulario del diario. Escribe el activo y guarda.')});
+}
+/* ---------- 3. compound interest ---------- */
+function renderComp(){
+  const f=$('cform'),v=k=>num(f.elements[k].value),ini=Math.max(0,v('ini')||0),mes=Math.max(0,v('mes')||0),tasa=v('tasa'),anos=Math.min(60,Math.max(1,Math.round(v('anos')||1))),inf=v('inf')||0;
+  store.set('ddm.comp.v1',{ini,mes,tasa,anos,inf});
+  if(!isFinite(tasa)){$('cout').innerHTML='<p class="note">Escribe un rendimiento anual.</p>';return}
+  const rm=Math.pow(1+tasa/100,1/12)-1;let bal=ini,aport=ini;const tot=[ini],ap=[ini],et=['Hoy'];
+  for(let y=1;y<=anos;y++){for(let m=0;m<12;m++){bal=bal*(1+rm)+mes;aport+=mes}tot.push(+bal.toFixed(0));ap.push(+aport.toFixed(0));et.push('Año '+y)}
+  const real=bal/Math.pow(1+inf/100,anos),int=bal-aport,dbl=tasa>0?72/tasa:null;
+  $('cout').innerHTML=`<div class="big"><small>Tendrías en ${anos} años</small><b>${money(bal,0)}</b></div>
+  <div class="rgrid"><div><small>Tú aportaste</small><b>${money(aport,0)}</b></div><div><small>Intereses ganados</small><b class="up">${money(int,0)}</b></div><div><small>En dinero de hoy (inflación ${esc(inf)}%)</small><b>${money(real,0)}</b></div><div><small>Regla del 72: se duplica cada</small><b>${dbl?dbl.toFixed(1)+' años':'—'}</b></div></div>
+  <div class="split"><span style="width:${aport/bal*100}%" class="apbg"></span><span style="width:${Math.max(0,int/bal*100)}%" class="upbg"></span></div><p class="note">Barra: parte aportada por ti frente a parte generada por el interés compuesto.</p>`;
+  miniChart('csvg',{titulo:'',etiquetas:et,series:[{n:'Total',v:tot},{n:'Aportado',v:ap}],fmt:'$k',cero:true});
+}
+/* ---------- 4. glossary ---------- */
+let gcat='Todos';
+function allTerms(){const m=new Map(GLOS.map(g=>[g.t.toLowerCase(),g]));days.forEach(d=>(d.terminos||[]).forEach(x=>{if(x&&x.t&&!m.has(String(x.t).toLowerCase()))m.set(String(x.t).toLowerCase(),{t:x.t,c:x.c||'Del día',d:x.d,f:d.fecha})}));return [...m.values()].sort((a,b)=>a.t.localeCompare(b.t,'es'))}
+function renderGlos(){const q=($('gq').value||'').trim().toLowerCase(),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),terms=allTerms(),cats=['Todos',...new Set(terms.map(t=>t.c))];
+  $('gcats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-gc="${esc(c)}" aria-pressed="${c===gcat}">${esc(c)}</button>`).join('');
+  const list=terms.filter(t=>(gcat==='Todos'||t.c===gcat)&&(!q||norm(t.t+' '+t.d).includes(norm(q))));
+  $('gcount').textContent=`${list.length} de ${terms.length} términos`;
+  $('glist').innerHTML=list.length?list.map(t=>`<div class="term"><b>${esc(t.t)}</b><span class="cat">${esc(t.c)}</span><p>${esc(t.d)}</p></div>`).join(''):`<p class="note">No hay términos con “${esc(q)}”. Prueba otra palabra.</p>`}
+/* ---------- 5. study route ---------- */
+let ruta=store.get('ddm.ruta.v1',{});
+function renderRuta(){let done=0,all=0;const was=[...document.querySelectorAll('#ruta details')].map(d=>d.open);
+  const html=BOOKS.map((b,bi)=>{const n=b.caps.length,d=b.caps.filter((c,i)=>ruta[b.id+'-'+i]).length;done+=d;all+=n;
+    return `<details class="book panel"${bi===0||(d>0&&d<n)?' open':''}><summary><span class="bn">${bi+1}</span><span class="bt"><b>${esc(b.t)}</b><small>${esc(b.a)} · ${esc(b.por)}</small></span><span class="bp"><span class="meter"><span style="width:${d/n*100}%"></span></span><small>${d} de ${n}</small></span></summary>
+    <ol class="caps">${b.caps.map((c,i)=>{const k=b.id+'-'+i;return `<li><label><input type="checkbox" data-ruta="${k}" ${ruta[k]?'checked':''}><span><b>${i+1}. ${esc(c[0])}</b>${c[2]?` <small class="note">pág. ${c[2]}</small>`:''}<br><span class="note">${esc(c[1])}</span></span></label></li>`}).join('')}</ol></details>`}).join('');
+  $('ruta').innerHTML=html;if(was.length)document.querySelectorAll('#ruta details').forEach((d,i)=>{d.open=!!was[i]});$('rutatot').innerHTML=`<span class="meter big"><span style="width:${all?done/all*100:0}%"></span></span><b>${done} de ${all} capítulos leídos (${all?Math.round(done/all*100):0}%)</b>`}
+/* ---------- 6. weekly review ---------- */
+function weekOf(f){const [y,m,d]=f.split('-').map(Number),dt=new Date(y,m-1,d),dow=(dt.getDay()+6)%7,mon=new Date(y,m-1,d-dow),fri=new Date(y,m-1,d-dow+4),k=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;return [k(mon),k(fri)]}
+let rq=[],rans={};
+function renderRepaso(){const base=(current||days[0]).fecha,[a,b]=weekOf(base),wk=days.filter(d=>d.fecha>=a&&d.fecha<=b).sort((x,y)=>x.fecha.localeCompare(y.fecha));
+  const fr=wk.find(d=>d.repaso);
+  $('rwk').textContent=`Semana del ${fdate(a,true)} al ${fdate(b,true)}`;
+  $('rtext').innerHTML=fr?`<p class="lede" style="margin:0 0 14px">${esc(fr.repaso.texto)}</p>`:'';
+  $('rdays').innerHTML=wk.map(d=>`<li><button type="button" class="dayl" data-f="${esc(d.fecha)}"><small>${esc(fdate(d.fecha,true))}</small><b>${esc(d.titulo)}</b>${d.leccion&&d.leccion.concepto?`<span class="note">Lección: ${esc(d.leccion.concepto)}</span>`:''}</button></li>`).join('')||'<li class="note">Aún no hay ediciones esta semana.</li>';
+  const qs=[...(fr&&fr.repaso.preguntas||[]),...wk.map(d=>d.leccion&&d.leccion.pregunta).filter(Boolean)];
+  const seed=Number(a.replace(/-/g,''))%QBANK.length;let i=0;while(qs.length<5&&i<QBANK.length){qs.push(QBANK[(seed+i)%QBANK.length]);i++}
+  rq=qs.slice(0,5);rans={};drawQuiz()}
+function drawQuiz(){const answered=Object.keys(rans).length,ok=Object.entries(rans).filter(([i,v])=>rq[i].correcta===v).length;
+  $('rquiz').innerHTML=rq.map((q,qi)=>`<div class="qz panel" style="margin:0"><h3>${qi+1}. ${esc(q.q)}</h3><div class="op">${q.opciones.map((o,oi)=>{const a=rans[qi];return `<button type="button" data-rq="${qi}-${oi}" ${a!=null?'disabled':''} class="${a!=null&&oi===q.correcta?'ok':a===oi&&oi!==q.correcta?'no':''}">${esc(o)}</button>`}).join('')}</div>${rans[qi]!=null?`<p>${rans[qi]===q.correcta?'¡Correcto! ':'No exactamente. '}${esc(q.explica)}</p>`:''}</div>`).join('');
+  $('rscore').innerHTML=answered===rq.length?`<b>Resultado: ${ok} de ${rq.length}.</b> ${ok===rq.length?'¡Excelente semana!':ok>=3?'Bien, repasa las que fallaste.':'Repasa las lecciones de la semana y vuelve a intentarlo.'} <button type="button" class="btn sm" id="rretry">Reintentar</button>`:`<span class="note">${answered} de ${rq.length} respondidas</span>`;
+  $('rretry')&&($('rretry').onclick=()=>{rans={};drawQuiz()})}
+/* ---------- backup ---------- */
+function backup(){const data={v:1,trades,ruta,risk:store.get('ddm.risk.v1',null),comp:store.get('ddm.comp.v1',null)};const txt=JSON.stringify(data);
+  $('bktxt').value=txt;$('bk').open=true;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Copia de seguridad copiada. Pégala en una nota para guardarla.'),()=>toast('Selecciona el texto del cuadro y cópialo.'));else toast('Selecciona el texto del cuadro y cópialo.')}
+function restore(){try{const d=JSON.parse($('bktxt').value);if(!d||!Array.isArray(d.trades))throw 0;
+  trades=d.trades.filter(t=>t&&typeof t==='object').map(t=>({id:Number(t.id)||Date.now()+Math.random(),sym:tSym(t.sym),lado:t.lado==='corto'?'corto':'largo',fecha:String(t.fecha||'').slice(0,10),entrada:num(t.entrada),stop:num(t.stop),obj:t.obj===''?'':num(t.obj),cant:num(t.cant),setup:String(t.setup||'').slice(0,40),motivo:String(t.motivo||'').slice(0,400),salida:t.salida===''||t.salida==null?'':num(t.salida)}));
+  ruta=d.ruta&&typeof d.ruta==='object'?d.ruta:{};saveTrades();store.set('ddm.ruta.v1',ruta);renderJournal();renderRuta();toast('Datos restaurados.')}catch(e){toast('Ese texto no es una copia de seguridad válida.')}}
+function initTools(){
+  const jf=$('jform');jf.elements.fecha.value=todayStr();jf.addEventListener('submit',submitTrade);
+  const rf=$('rform');Object.entries(RK).forEach(([k,v])=>{const map={cap:'cap',pct:'pct',ent:'ent',stp:'stp',obj:'obj',lado:'lado'};if(rf.elements[map[k]]&&v!=null&&!Number.isNaN(v))rf.elements[map[k]].value=v});
+  rf.addEventListener('input',renderRisk);rf.addEventListener('submit',e=>e.preventDefault());
+  const cf=$('cform'),CK=store.get('ddm.comp.v1',{ini:1000,mes:100,tasa:7,anos:20,inf:3});Object.entries(CK).forEach(([k,v])=>{if(cf.elements[k]&&v!=null&&!Number.isNaN(v))cf.elements[k].value=v});
+  cf.addEventListener('input',renderComp);cf.addEventListener('submit',e=>e.preventDefault());
+  $('gq').addEventListener('input',renderGlos);
+  $('bkcopy').onclick=backup;$('bkload').onclick=restore;
+  renderJournal();renderRisk();renderGlos();renderRuta();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){const id=+c.dataset.close,inp=$('out-'+id),v=num(inp&&inp.value);if(!(v>0)){inp&&inp.focus();toast('Escribe el precio de salida para cerrar la operación.');return}const t=trades.find(x=>x.id===id);t.salida=v;saveTrades();renderJournal();const r=calcTrade(t);toast(`Operación cerrada: ${money(r.pl)}${r.r!=null?' ('+(r.r>0?'+':'')+r.r.toFixed(2)+'R)':''}.`);return}
+  const ed=e.target.closest('[data-edit]');if(ed){const t=trades.find(x=>x.id===+ed.dataset.edit);if(!t)return;editing=t.id;fillForm(t);$('jsave').textContent='Guardar cambios';$('jform').scrollIntoView();return}
+  const dl=e.target.closest('[data-del]');if(dl){const i=trades.findIndex(x=>x.id===+dl.dataset.del);if(i<0)return;lastDel=trades.splice(i,1)[0];saveTrades();renderJournal();toast('Operación borrada. <button type="button" class="btn sm" id="undo">Deshacer</button>');$('undo').onclick=()=>{if(lastDel){trades.push(lastDel);lastDel=null;saveTrades();renderJournal();$('toast').hidden=true}};return}
+  const gc=e.target.closest('[data-gc]');if(gc){gcat=gc.dataset.gc;renderGlos();return}
+  const rp=e.target.closest('[data-rq]');if(rp){const [qi,oi]=rp.dataset.rq.split('-').map(Number);rans[qi]=oi;drawQuiz();return}
+  const pr=e.target.closest('[data-preset]');if(pr){$('cform').elements.tasa.value=pr.dataset.preset;renderComp();return}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ruta;if(k){if(e.target.checked)ruta[k]=true;else delete ruta[k];store.set('ddm.ruta.v1',ruta);renderRuta()}});
+
 /* events */
-const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav()}};
+const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav();window.scrollTo({top:0})}};
 document.addEventListener('click',e=>{
   const sb=e.target.closest('[data-sym]');if(sb){setSym(sb.dataset.sym,!sb.classList.contains('sym'));return}
   const b=e.target.closest('button[data-f]');if(b){show(b.dataset.f);window.scrollTo({top:0});return}
@@ -294,8 +729,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.rng;if(id&&st[id]){clearInterval(timer);st[id].upto=+e.target.value;redraw(id)}});
 document.getElementById('dsel').addEventListener('change',e=>show(e.target.value));
-const fromHash=()=>{const m=location.hash.match(/^#d-(\d{4}-\d{2}-\d{2})$/);if(m||!current){render(m&&m[1]);watchNav();if(m)window.scrollTo({top:0})}};
-window.addEventListener('hashchange',fromHash);fromHash();
+const VIEWS={practica:'v-practica',estudio:'v-estudio',repaso:'v-repaso'};
+const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^d-(\d{4}-\d{2}-\d{2})$/),view=VIEWS[h]?h:'hoy';
+  document.getElementById('app').hidden=view!=='hoy';Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==view});
+  if(m||!current){render(m&&m[1]);watchNav()}
+  if(view==='repaso')renderRepaso();
+  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp()}
+  else if(m)window.scrollTo({top:0});else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
+initTools();window.addEventListener('hashchange',fromHash);fromHash();
 tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).map(i=>({proName:i.s,title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
 }
 </script>
