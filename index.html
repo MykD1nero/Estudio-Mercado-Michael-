@@ -16,7 +16,7 @@
    LAYOUT: sticky section nav, headline + figures, live chart with rail, heatmap, news grid, agenda + calendar, lesson, archive. */
 :root{color-scheme:dark;--bg:#0a2540;--s1:#0e2c4d;--s2:#12365e;--line:#21497a;--ink:#f4f8fc;--mute:#a3bbd4;--sky:#8fd3ff;--pink:#ff5c8a;--r:14px;--sh:0 1px 0 #ffffff0d inset,0 12px 32px -18px #00000099}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#173f6c 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .shell{max-width:1440px;margin:0 auto;padding-inline:max(3.5vw,16px)}
 section.sec{padding-block:clamp(28px,4vw,56px)}
@@ -232,6 +232,45 @@ textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus
 .gfigw figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
 .gqd{font-size:17px;line-height:1.55;margin:6px 0 12px}.gqo{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.gdb{grid-template-columns:minmax(0,1fr)}.gqo{grid-template-columns:minmax(0,1fr)}}
+/* side navigation (collapsible) */
+.top .shell{max-width:none;gap:14px;min-height:58px}
+.navbtn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer}
+.navbtn:hover{background:var(--s2)}.navbtn svg{display:block}
+.topsp{flex:1}
+.side{position:fixed;z-index:19;top:59px;left:0;bottom:0;width:248px;background:#0b223d;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px;overflow-y:auto;transition:transform .22s ease}
+.side .nav{display:flex;flex-direction:column;gap:2px;overflow:visible;flex:none}
+.side .nav a{display:flex;align-items:center;gap:12px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 12px;border-radius:10px;white-space:nowrap;position:relative}
+.side .nav a svg{flex:none;width:20px;height:20px;opacity:.85}
+.side .nav a:hover{color:var(--ink);background:var(--s1)}
+.side .nav a.on{color:var(--ink);background:var(--s2)}.side .nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--sky)}
+.side .nav a.sub{font-size:14.5px;padding:7px 12px 7px 44px;font-weight:500}
+.side h6{margin:16px 12px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;opacity:.8}
+.side .sfoot{margin-top:auto;padding-top:14px}
+.side .hidebtn{width:100%;display:flex;align-items:center;gap:10px;justify-content:center;font:600 14px "Hanken Grotesk",sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}.side .hidebtn:hover{color:var(--ink);background:var(--s1)}
+.page{transition:margin-left .22s ease}
+.scrim{display:none}
+@media(min-width:1101px){body:not(.nav-off) .page{margin-left:248px}body.nav-off .side{transform:translateX(-100%)}}
+@media(max-width:1100px){.side{transform:translateX(-100%);box-shadow:0 0 40px #0009;width:min(300px,86vw)}body.nav-open .side{transform:none}body.nav-open .scrim{display:block;position:fixed;inset:59px 0 0 0;z-index:18;background:#0008}}
+@media(max-width:600px){.top .shell{flex-wrap:nowrap;padding-block:0}.brand span.bt{display:none}.dsel{max-width:58vw}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* chart terminal */
+.tcw{padding:12px}
+.tcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.tcsp{flex:1}
+.tcbar2{padding-top:10px;border-top:1px solid var(--line)}
+.tcseg{display:inline-flex;flex-wrap:wrap;background:#0a2540;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.tcseg button,.tcbtn{font:600 13.5px "Hanken Grotesk",sans-serif;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;min-height:32px}
+.tcseg button:hover,.tcbtn:hover{color:var(--ink);background:var(--s1)}
+.tcseg button[aria-pressed=true]{color:#06192c;background:var(--sky)}
+.tcseg button:disabled{opacity:.35;cursor:not-allowed}
+.tcbtn{border:1px solid var(--line);background:#0a2540;font-size:16px}
+.tcsym select{min-height:40px;font:600 14px "Hanken Grotesk",sans-serif;width:auto;max-width:260px}
+.tcbox{position:relative;height:clamp(420px,68vh,720px);border-radius:12px;overflow:hidden;background:#0b1f35;border:1px solid var(--line)}
+.tcbox canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.tcbox .tradingview-widget-container,.tcbox .widget{height:100%}
+.tcinfo{position:absolute;left:10px;top:8px;font:12.5px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);pointer-events:none;font-variant-numeric:tabular-nums;max-width:calc(100% - 90px)}
+.tcinfo b{color:var(--ink)}
+.tcw:fullscreen{padding:12px;background:var(--bg);overflow:auto}.tcw:fullscreen .tcbox{height:calc(100vh - 140px)}
+@media(max-width:600px){.tcbox{height:460px}.tcseg button{padding:6px 8px}}
 /* archive */
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .arch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);min-height:44px}
@@ -241,23 +280,58 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute
 footer ul{padding-left:18px;margin:8px 0 16px}
 @media(max-width:1100px){.live{grid-template-columns:minmax(0,1fr)}.wl{max-height:none;flex-direction:row;overflow-x:auto;gap:18px}.wl section{flex:none}.wl .g{grid-auto-flow:column;grid-auto-columns:max-content}}
 @media(max-width:960px){.hero,.lgrid,.two{grid-template-columns:minmax(0,1fr)}.news{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top .shell{flex-wrap:wrap;gap:6px 12px;padding-block:8px}.nav{order:3;flex-basis:100%}.kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kp button{padding:12px}.ag li{grid-template-columns:minmax(0,1fr);gap:2px}.br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.4em}.fig{min-height:250px}.chartbox{height:520px}.lede{font-size:17px}}
+@media(max-width:600px){.kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kp button{padding:12px}.ag li{grid-template-columns:minmax(0,1fr);gap:2px}.br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.4em}.fig{min-height:250px}.chartbox{height:520px}.lede{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}.br .t span{animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:dash 1.4s ease-out forwards}@keyframes dash{to{stroke-dashoffset:0}}}
 </style>
 </head>
 <body>
 <header class="top"><div class="shell">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
-  <nav class="nav" aria-label="Secciones">
-    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#analisis">Recomendados</a><a href="#laboratorio">Laboratorio</a><a href="#repaso">Repaso semanal</a>
-  </nav>
+  <button type="button" class="navbtn" id="navbtn" aria-controls="side" aria-expanded="true" title="Mostrar u ocultar el menú"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Menú</span></button>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Diario del mercado</span></div>
+  <span class="topsp"></span>
   <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
 </div></header>
+<aside class="side" id="side" aria-label="Secciones">
+  <nav class="nav">
+    <h6>Edición del día</h6>
+    <a href="#resumen"><svg viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Hoy</a>
+    <a class="sub" href="#graficos">Gráficos en vivo</a><a class="sub" href="#noticias">Noticias</a><a class="sub" href="#agenda">Agenda</a><a class="sub" href="#leccion">Lección</a>
+    <h6>Herramientas</h6>
+    <a href="#practica"><svg viewBox="0 0 20 20"><path d="M3 16V4M3 16h14M6 12l3-4 3 2 4-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Práctica</a>
+    <a href="#analisis"><svg viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6 7.6 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Recomendados</a>
+    <a href="#laboratorio"><svg viewBox="0 0 20 20"><path d="M7 2h6M8 2v6l-5 8a1 1 0 001 1.5h12A1 1 0 0017 16l-5-8V2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Laboratorio</a>
+    <a href="#proyecciones"><svg viewBox="0 0 20 20"><path d="M3 15l4-4 3 3 7-8M13 6h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Proyecciones</a>
+    <h6>Aprender</h6>
+    <a href="#estudio"><svg viewBox="0 0 20 20"><path d="M3 4h5a2 2 0 012 2v11a2 2 0 00-2-2H3zM17 4h-5a2 2 0 00-2 2v11a2 2 0 012-2h5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Estudio</a>
+    <a href="#repaso"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 8h14M7 2v4M13 2v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Repaso semanal</a>
+  </nav>
+  <div class="sfoot"><button type="button" class="hidebtn" id="hidenav"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ocultar menú</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="page">
 <div class="tape" id="tape"></div>
 <main id="app"><p class="shell sec">Cargando la edición…</p></main>
 <main id="v-practica" class="view" hidden><div class="shell">
   <div class="vhead hd"><div><p class="eyebrow">Práctica</p><h1>Entrena sin arriesgar dinero real</h1><p class="lede">Planifica cada operación con la calculadora de riesgo, regístrala en tu diario y mide tus resultados. Así practicaba Oliver Velez: primero sobrevivir, después ganar.</p></div></div>
-  <section class="sec" id="diario" style="padding-top:12px"><div class="hd"><h2>Diario de operaciones simuladas</h2><p>Se guarda en este navegador. Haz copias de seguridad abajo.</p></div>
+  <section class="sec" id="terminal" style="padding-top:12px"><div class="hd"><h2>Terminal de gráficos</h2><p>Practica el análisis técnico como en una plataforma profesional: cambia el marco temporal, acerca, desplázate, activa indicadores y dibuja tus niveles.</p></div>
+    <div class="tcw panel">
+      <div class="tcbar">
+        <div class="tcseg" role="group" aria-label="Fuente del gráfico"><button type="button" data-tcmode="tv">En vivo · TradingView</button><button type="button" data-tcmode="sim">Simulador propio</button></div>
+        <label class="tcsym"><span class="sr">Activo</span><select id="tcsym"></select></label>
+        <div class="tcseg tctf" role="group" aria-label="Marco temporal" id="tctf"></div>
+        <span class="tcsp"></span>
+        <button type="button" class="tcbtn" id="tcfull" title="Pantalla completa">⛶</button>
+      </div>
+      <div class="tcbar tcbar2" id="tcsimbar">
+        <div class="tcseg" role="group" aria-label="Indicadores"><button type="button" data-tci="ma20">MA 20</button><button type="button" data-tci="ma50">MA 50</button><button type="button" data-tci="vol">Volumen</button><button type="button" data-tci="rsi">RSI</button><button type="button" data-tci="macd">MACD</button></div>
+        <div class="tcseg" role="group" aria-label="Dibujo"><button type="button" data-tct="h" title="Línea horizontal: soporte o resistencia">― Nivel</button><button type="button" data-tct="t" title="Línea de tendencia: haz clic en dos puntos">⟋ Tendencia</button><button type="button" data-tcx="undo" title="Deshacer el último dibujo">↶</button><button type="button" data-tcx="clear" title="Borrar dibujos">Borrar</button></div>
+        <div class="tcseg" role="group" aria-label="Zoom"><button type="button" data-tcx="in" title="Acercar">＋</button><button type="button" data-tcx="out" title="Alejar">－</button><button type="button" data-tcx="reset" title="Ver todo">Restablecer</button></div>
+      </div>
+      <div id="tcbox" class="tcbox"></div>
+      <p class="note" id="tcnote" style="margin:8px 2px 0"></p>
+    </div>
+  </section>
+  <section class="sec" id="diario" style="padding-top:0"><div class="hd"><h2>Diario de operaciones simuladas</h2><p>Se guarda en este navegador. Haz copias de seguridad abajo.</p></div>
     <div class="panel"><div class="stats" id="jstats"></div>
       <form id="jform" class="fgrid" autocomplete="off" novalidate>
         <label>Activo<input name="sym" placeholder="NVDA o NASDAQ:NVDA" maxlength="30" style="text-transform:uppercase"></label>
@@ -350,6 +424,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 </div></main>
 <div id="toast" role="status" hidden></div>
 <footer><div class="shell" id="foot"></div></footer>
+</div>
 <script>
 const DAYS=[ /*@@NUEVO_DIA@@*/
 {fecha:"2026-12-10",
@@ -914,6 +989,94 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-ana]');if(c){anaSel=+c.dataset.ana;document.querySelectorAll('[data-ana]').forEach(b=>b.setAttribute('aria-pressed',b===c));$('anadet').innerHTML=anaDetail(PICKS.items[anaSel]);loadAnaChart();$('anadet').scrollIntoView({behavior:'smooth'});return}
   const pl=e.target.closest('[data-anaplan]');if(pl){const it=PICKS.items[+pl.dataset.anaplan];if(!it||!it.plan)return;location.hash='diario';setTimeout(()=>{const f=$('jform');if(!f)return;f.sym.value=it.tv;f.lado.value='largo';f.fecha.value=PICKS.fecha;f.entrada.value=it.plan.entrada;f.stop.value=it.plan.stop;f.obj.value=it.plan.obj1;f.motivo.value=('Plan del centro de análisis: '+it.senal+'. '+it.plan.condicion).slice(0,400);f.cant.focus()},300)}
 });
+/* ---------- collapsible side navigation ---------- */
+(()=>{const mq=matchMedia('(max-width:1100px)'),b=document.body,btn=$('navbtn');
+  const sync=()=>{const open=mq.matches?b.classList.contains('nav-open'):!b.classList.contains('nav-off');btn.setAttribute('aria-expanded',open);btn.title=open?'Ocultar el menú':'Mostrar el menú'};
+  if(store.get('ddm.nav.v1','open')==='off')b.classList.add('nav-off');
+  const toggle=()=>{if(mq.matches)b.classList.toggle('nav-open');else{b.classList.toggle('nav-off');store.set('ddm.nav.v1',b.classList.contains('nav-off')?'off':'open')}sync();setTimeout(()=>window.dispatchEvent(new Event('resize')),260)};
+  btn.addEventListener('click',toggle);$('hidenav').addEventListener('click',()=>{if(mq.matches)b.classList.remove('nav-open');else{b.classList.add('nav-off');store.set('ddm.nav.v1','off');setTimeout(()=>window.dispatchEvent(new Event('resize')),260)}sync()});
+  $('scrim').addEventListener('click',()=>{b.classList.remove('nav-open');sync()});
+  document.querySelectorAll('.side .nav a').forEach(a=>a.addEventListener('click',()=>{if(mq.matches){b.classList.remove('nav-open');sync()}}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('nav-open')){b.classList.remove('nav-open');sync()}});
+  mq.addEventListener('change',()=>{b.classList.remove('nav-open');sync()});sync()})();
+/* ---------- chart terminal: TradingView live + own canvas simulator ---------- */
+const TC={mode:null,sym:null,tf:'1D',ind:store.get('ddm.tci.v1',{ma20:true,ma50:true,vol:true,rsi:true,macd:false}),tool:null,draws:{},pend:null,s:0,n:90,data:[],cv:null,hover:-1,drag:null,inited:false};
+window.TC=TC;
+const TFS=[['1m','1','1 minuto'],['5m','5','5 minutos'],['15m','15','15 minutos'],['1H','60','1 hora'],['4H','240','4 horas'],['1D','D','1 día'],['1S','W','1 semana']];
+function tcSyms(){const o=[];Object.keys(SERIES||{}).forEach(k=>{const it=(PICKS&&PICKS.items||[]).find(x=>x.sym===k);o.push({k,tv:it?it.tv:k,n:(it?it.nombre:k)+' ('+k+')',real:true})});
+  GROUPS.forEach(g=>g.i.forEach(i=>{if(!['TVC:US10Y','TVC:US02Y'].includes(i.s))o.push({k:i.s,tv:i.s,n:i.n,real:false})}));return o}
+function tcInit(){if(TC.inited)return;TC.inited=true;const S=tcSyms();TC.sym=S[0].k;
+  $('tcsym').innerHTML=`<optgroup label="Acciones con datos reales">${S.filter(x=>x.real).map(x=>`<option value="${esc(x.k)}">${esc(x.n)}</option>`).join('')}</optgroup><optgroup label="Índices y mercados">${S.filter(x=>!x.real).map(x=>`<option value="${esc(x.k)}">${esc(x.n)}</option>`).join('')}</optgroup>`;
+  $('tctf').innerHTML=TFS.map(([k,,n])=>`<button type="button" data-tctf="${k}" title="${n}">${k}</button>`).join('');
+  $('tcsym').addEventListener('change',e=>{TC.sym=e.target.value;tcLoad()});
+  TC.mode=tvBlocked?'sim':'tv';tcLoad();
+  window.addEventListener('resize',()=>{if(TC.mode==='sim'&&!$('v-practica').hidden)tcDraw()})}
+function tcSym(){return tcSyms().find(x=>x.k===TC.sym)||{k:TC.sym,tv:TC.sym,n:TC.sym}}
+function tcUI(){document.querySelectorAll('[data-tcmode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tcmode===TC.mode));document.querySelectorAll('[data-tctf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tctf===TC.tf));
+  document.querySelectorAll('[data-tci]').forEach(b=>b.setAttribute('aria-pressed',!!TC.ind[b.dataset.tci]));document.querySelectorAll('[data-tct]').forEach(b=>b.setAttribute('aria-pressed',TC.tool===b.dataset.tct));$('tcsimbar').hidden=TC.mode!=='sim'}
+function tcLoad(){tcUI();const box=$('tcbox'),s=tcSym(),tf=TFS.find(x=>x[0]===TC.tf);
+  if(TC.mode==='tv'){TC.cv=null;tvWidget(box,'advanced-chart',{autosize:true,symbol:wsym(s.tv),interval:tf[1],timezone:"America/New_York",theme:"dark",style:"1",locale:"es",backgroundColor:"#0b1f35",gridColor:"rgba(143,211,255,0.07)",withdateranges:true,allow_symbol_change:true,hide_side_toolbar:false,hide_volume:false,details:true,calendar:false,studies:["STD;SMA","STD;RSI","STD;MACD"],support_host:"https://www.tradingview.com"});
+    $('tcnote').innerHTML='Datos reales de TradingView. Usa la barra lateral del gráfico para dibujar líneas de tendencia, soportes y resistencias; la rueda del ratón para acercar y arrastra para desplazarte. Si aquí no carga, cambia a <b>Simulador propio</b>.';
+    setTimeout(()=>{if(TC.mode==='tv'&&tvBlocked&&box.querySelector('.fb')){const fb=box.querySelector('.fb p:last-child');if(fb&&!fb.querySelector('[data-tcmode]'))fb.insertAdjacentHTML('beforeend',' <button type="button" class="btn" data-tcmode="sim">Usar el simulador propio</button>')}},9600);return}
+  tcData();box.innerHTML='<canvas aria-label="Gráfico de velas interactivo"></canvas><div class="tcinfo" id="tcinfo"></div>';TC.cv=box.querySelector('canvas');tcBind();TC.n=Math.min(TC.data.length,TC.tf==='1S'?60:110);TC.s=Math.max(0,TC.data.length-TC.n);tcDraw()}
+function rng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function tcData(){const S=SERIES&&SERIES[TC.sym],tf=TC.tf;TC.real=false;let d=[];
+  if(S&&(tf==='1D'||tf==='1S')){TC.real=true;for(let i=0;i<S.c.length;i++)d.push({t:S.d[i],o:S.o[i],h:S.h[i],l:S.l[i],c:S.c[i],v:S.v[i]||0});
+    if(tf==='1S'){const w=[];d.forEach(x=>{const [y,m,dd]=x.t.split('-').map(Number),dt=new Date(y,m-1,dd),mon=new Date(y,m-1,dd-((dt.getDay()+6)%7)),k=mon.toISOString().slice(0,10);const L=w[w.length-1];if(L&&L.k===k){L.h=Math.max(L.h,x.h);L.l=Math.min(L.l,x.l);L.c=x.c;L.v+=x.v}else w.push({k,t:k,o:x.o,h:x.h,l:x.l,c:x.c,v:x.v})});d=w}}
+  else{const per={'1m':1,'5m':5,'15m':15,'1H':60,'4H':195,'1D':390,'1S':1950}[tf],N=tf==='1S'?80:tf==='1D'?180:300,r=rng(TC.sym+tf),last=S?S.c[S.c.length-1]:({'SP:SPX':6850,'NASDAQ:NDX':25100,'TVC:DJI':47500,'TVC:RUT':2500,'TVC:VIX':18,'TVC:DXY':104.6,'TVC:UKOIL':89.8,'TVC:GOLD':3729,'TVC:SILVER':52,'BITSTAMP:BTCUSD':86000}[TC.sym]||100),dv=0.018*Math.sqrt(per/390);
+    let p=[last];for(let i=1;i<N;i++){const z=(r()+r()+r()-1.5)*1.6;p.push(p[i-1]/(1+dv*z+(r()-.5)*dv*.2))}p.reverse();
+    const times=[];let dt=new Date(2026,11,10,16,0);const step=per>=390?null:per;for(let i=0;i<N;i++){if(step){times.push(new Date(dt));dt=new Date(dt.getTime()-step*60000);if(dt.getHours()<9||dt.getHours()===9&&dt.getMinutes()<30){dt.setDate(dt.getDate()-1);while(dt.getDay()===0||dt.getDay()===6)dt.setDate(dt.getDate()-1);dt.setHours(16,0,0,0)}}else{times.push(new Date(dt));dt.setDate(dt.getDate()-(per>390?7:1));while(dt.getDay()===0||dt.getDay()===6)dt.setDate(dt.getDate()-1)}}times.reverse();
+    for(let i=0;i<N;i++){const o=i?p[i-1]:p[0]*(1+(r()-.5)*dv),c=p[i],h=Math.max(o,c)*(1+r()*dv*.6),l=Math.min(o,c)*(1-r()*dv*.6);d.push({t:times[i],o,h,l,c,v:Math.round((0.6+r()*1.2)*1e6*per/60)})}}
+  TC.data=d;const c=d.map(x=>x.c);const sma=n=>c.map((_,i)=>i<n-1?null:c.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);TC.ma20=sma(20);TC.ma50=sma(50);
+  let g=0,l=0;TC.rsi=c.map((v,i)=>{if(!i)return null;const ch=v-c[i-1];if(i<=14){g+=Math.max(ch,0)/14;l+=Math.max(-ch,0)/14;return i<14?null:100-100/(1+g/(l||1e-9))}g=(g*13+Math.max(ch,0))/14;l=(l*13+Math.max(-ch,0))/14;return 100-100/(1+g/(l||1e-9))});
+  const ema=(a,n)=>{const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))};const m=ema(c,12).map((v,i)=>v-ema(c,26)[i]),sg=ema(m,9);TC.macd=m;TC.sig=sg;TC.hist=m.map((v,i)=>v-sg[i]);
+  const key=TC.sym+'|'+TC.tf;TC.draws[key]=TC.draws[key]||[];
+  $('tcnote').innerHTML=TC.real?`<b>Datos reales</b> de Yahoo Finance (velas ${TC.tf==='1S'?'semanales':'diarias'} hasta el ${fdate(SERIES[TC.sym].ult)}). Arrastra para desplazarte, usa la rueda o los botones para acercar y elige una herramienta para dibujar.`:`<b style="color:var(--wt,#f5b83d)">Datos simulados</b> para practicar: no son precios reales de ${esc(tcSym().n)}. ${SERIES&&SERIES[TC.sym]?'Para datos reales de esta acción usa 1D o 1S, o':'Para datos reales'} cambia a “En vivo · TradingView”.`}
+function tcFmtT(t){if(typeof t==='string'){const [y,m,d]=t.split('-');return +d+' '+MES[+m-1].slice(0,3)+(TC.tf==='1S'?' '+y.slice(2):'')}const p=n=>String(n).padStart(2,'0');return TC.tf==='1D'||TC.tf==='1S'?t.getDate()+' '+MES[t.getMonth()].slice(0,3):`${t.getDate()}/${t.getMonth()+1} ${p(t.getHours())}:${p(t.getMinutes())}`}
+function tcGeom(){const cv=TC.cv,W=cv.clientWidth,H=cv.clientHeight,R=66,X=22,sub=(TC.ind.rsi?1:0)+(TC.ind.macd?1:0),sh=Math.min(110,H*.18),mainH=H-X-sub*(sh+6);return{W,H,R,X,sh,mainH,pw:W-R,bw:(W-R)/TC.n}}
+function tcDraw(){const cv=TC.cv;if(!cv)return;const dpr=devicePixelRatio||1,G=tcGeom();cv.width=G.W*dpr;cv.height=G.H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,G.W,G.H);
+  const D=TC.data,s=Math.max(0,Math.floor(TC.s)),e=Math.min(D.length,Math.ceil(TC.s+TC.n));if(e<=s)return;const off=TC.s,bx=i=>(i-off+.5)*G.bw;
+  let lo=Infinity,hi=-Infinity;for(let i=s;i<e;i++){lo=Math.min(lo,D[i].l);hi=Math.max(hi,D[i].h)}const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;const top=8,ph=G.mainH-top-4,py=v=>top+(hi-v)/(hi-lo)*ph,pv=y=>hi-(y-top)/ph*(hi-lo);TC.geo={G,py,pv,bx,off};
+  c.font='11px "Hanken Grotesk",sans-serif';c.textBaseline='middle';
+  const step=(hi-lo)/6,mag=Math.pow(10,Math.floor(Math.log10(step))),nice=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=step)||step;
+  for(let v=Math.ceil(lo/nice)*nice;v<hi;v+=nice){const y=py(v);c.strokeStyle='#ffffff0f';c.beginPath();c.moveTo(0,y);c.lineTo(G.pw,y);c.stroke();c.fillStyle='#a3bbd4';c.fillText(v.toFixed(v<10?2:v<1000?2:0),G.pw+6,y)}
+  const xs=Math.max(1,Math.round(90/G.bw));c.textAlign='center';for(let i=s;i<e;i++){if(i%xs)continue;const x=bx(i);c.strokeStyle='#ffffff08';c.beginPath();c.moveTo(x,0);c.lineTo(x,G.H-G.X);c.stroke();c.fillStyle='#a3bbd4';c.fillText(tcFmtT(D[i].t),x,G.H-10)}c.textAlign='left';
+  if(TC.ind.vol){let vm=0;for(let i=s;i<e;i++)vm=Math.max(vm,D[i].v);for(let i=s;i<e;i++){const h=D[i].v/vm*ph*.2;c.fillStyle=D[i].c>=D[i].o?'#21c46b40':'#f0465a40';c.fillRect(bx(i)-G.bw*.35,top+ph-h,Math.max(1,G.bw*.7),h)}}
+  for(let i=s;i<e;i++){const k=D[i],up=k.c>=k.o,col=up?'#21c46b':'#f0465a',x=bx(i);c.strokeStyle=col;c.beginPath();c.moveTo(x,py(k.h));c.lineTo(x,py(k.l));c.stroke();const y1=py(Math.max(k.o,k.c)),y2=py(Math.min(k.o,k.c));c.fillStyle=col;c.fillRect(x-G.bw*.35,y1,Math.max(1,G.bw*.7),Math.max(1,y2-y1))}
+  const line=(a,col,y,w)=>{c.strokeStyle=col;c.lineWidth=w||1.6;c.beginPath();let st=false;for(let i=Math.max(0,s-1);i<Math.min(a.length,e+1);i++){if(a[i]==null)continue;const X=bx(i),Y=y(a[i]);st?c.lineTo(X,Y):c.moveTo(X,Y);st=true}c.stroke();c.lineWidth=1};
+  if(TC.ind.ma20)line(TC.ma20,'#8fd3ff',py);if(TC.ind.ma50)line(TC.ma50,'#f5b83d',py);
+  const key=TC.sym+'|'+TC.tf;c.save();c.beginPath();c.rect(0,0,G.pw,G.mainH);c.clip();
+  (TC.draws[key]||[]).concat(TC.pend&&TC.pend.ghost?[TC.pend.ghost]:[]).forEach(d=>{c.setLineDash(d.g?[5,4]:[]);if(d.k==='h'){const y=py(d.p);c.strokeStyle='#c9b8ff';c.lineWidth=1.6;c.beginPath();c.moveTo(0,y);c.lineTo(G.pw,y);c.stroke();c.fillStyle='#c9b8ff';c.fillRect(G.pw,y-9,G.R,18);c.fillStyle='#0b1f35';c.fillText(d.p.toFixed(2),G.pw+6,y)}
+    else{const x1=bx(d.i1),y1=py(d.p1),x2=bx(d.i2),y2=py(d.p2),sl=(y2-y1)/((x2-x1)||1e-6),xe=G.pw;c.strokeStyle='#f5b83d';c.lineWidth=1.8;c.beginPath();c.moveTo(x1,y1);c.lineTo(xe,y1+sl*(xe-x1));c.stroke();c.fillStyle='#f5b83d';[[x1,y1],[x2,y2]].forEach(([a,b])=>{c.beginPath();c.arc(a,b,3.5,0,7);c.fill()})}c.setLineDash([]);c.lineWidth=1});c.restore();
+  const L=D[e-1];c.fillStyle=L.c>=L.o?'#21c46b':'#f0465a';const ly=py(L.c);c.fillRect(G.pw,ly-9,G.R,18);c.fillStyle='#06192c';c.font='bold 11px "Hanken Grotesk",sans-serif';c.fillText(L.c.toFixed(2),G.pw+6,ly);c.font='11px "Hanken Grotesk",sans-serif';
+  let y0=G.mainH+6;const pane=(lab,fn)=>{c.fillStyle='#ffffff06';c.fillRect(0,y0,G.pw,G.sh);c.strokeStyle='#ffffff14';c.strokeRect(0,y0,G.W,G.sh);fn(y0);c.fillStyle='#a3bbd4';c.fillText(lab,8,y0+10);y0+=G.sh+6};
+  if(TC.ind.rsi)pane('RSI 14 · '+(TC.rsi[e-1]!=null?TC.rsi[e-1].toFixed(1):'—'),y=>{const ry=v=>y+4+(100-v)/100*(G.sh-8);[70,30].forEach(v=>{c.strokeStyle=v===70?'#f0465a66':'#21c46b66';c.setLineDash([3,3]);c.beginPath();c.moveTo(0,ry(v));c.lineTo(G.pw,ry(v));c.stroke();c.setLineDash([]);c.fillStyle='#a3bbd4';c.fillText(v,G.pw+6,ry(v))});line(TC.rsi,'#c9b8ff',ry)});
+  if(TC.ind.macd)pane('MACD 12 26 9',y=>{let m=0;for(let i=s;i<e;i++)m=Math.max(m,Math.abs(TC.macd[i]),Math.abs(TC.sig[i]),Math.abs(TC.hist[i]));m=m||1;const my=v=>y+G.sh/2-v/m*(G.sh/2-6);for(let i=s;i<e;i++){const h=TC.hist[i];c.fillStyle=h>=0?'#21c46b88':'#f0465a88';c.fillRect(bx(i)-G.bw*.3,Math.min(my(h),my(0)),Math.max(1,G.bw*.6),Math.abs(my(h)-my(0)))}line(TC.macd,'#8fd3ff',my);line(TC.sig,'#f5b83d',my)});
+  const hv=TC.hover;if(hv>=s&&hv<e&&TC.mouse){const x=bx(hv),my2=TC.mouse.y;c.strokeStyle='#ffffff55';c.setLineDash([4,4]);c.beginPath();c.moveTo(x,0);c.lineTo(x,G.H-G.X);c.stroke();if(my2<G.mainH){c.beginPath();c.moveTo(0,my2);c.lineTo(G.pw,my2);c.stroke();c.setLineDash([]);c.fillStyle='#21497a';c.fillRect(G.pw,my2-9,G.R,18);c.fillStyle='#f4f8fc';c.fillText(pv(my2).toFixed(2),G.pw+6,my2)}c.setLineDash([]);const tl=tcFmtT(D[hv].t),tw=c.measureText(tl).width+12;c.fillStyle='#21497a';c.fillRect(x-tw/2,G.H-G.X+2,tw,18);c.fillStyle='#f4f8fc';c.textAlign='center';c.fillText(tl,x,G.H-10);c.textAlign='left'}
+  const k=D[hv>=s&&hv<e?hv:e-1],pk=D[(hv>=s&&hv<e?hv:e-1)-1],ch=pk?(k.c/pk.c-1)*100:0,f=v=>v.toFixed(2);
+  $('tcinfo').innerHTML=`<b>${esc(tcSym().n)}</b> · ${TC.tf}${TC.real?'':' · <span style="color:#f5b83d">simulado</span>'}<br>A <b>${f(k.o)}</b> M <b>${f(k.h)}</b> m <b>${f(k.l)}</b> C <b style="color:${k.c>=k.o?'#21c46b':'#f0465a'}">${f(k.c)}</b> <span style="color:${ch>=0?'#21c46b':'#f0465a'}">${ch>=0?'+':'−'}${Math.abs(ch).toFixed(2)}%</span> · Vol ${(k.v/1e6).toFixed(2)} M${TC.ind.ma20&&TC.ma20[D.indexOf(k)]!=null?` · <span style="color:#8fd3ff">MA20 ${f(TC.ma20[D.indexOf(k)])}</span>`:''}${TC.ind.ma50&&TC.ma50[D.indexOf(k)]!=null?` · <span style="color:#f5b83d">MA50 ${f(TC.ma50[D.indexOf(k)])}</span>`:''}${TC.tool?`<br><span style="color:#c9b8ff">${TC.tool==='h'?'Haz clic en el precio donde quieras el nivel':TC.pend?'Haz clic en el segundo punto':'Haz clic en el primer punto de la tendencia'}</span>`:''}`}
+function tcBind(){const cv=TC.cv,pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}},idx=x=>Math.max(0,Math.min(TC.data.length-1,Math.floor(TC.s+x/tcGeom().bw)));
+  const pts=new Map();let pinch=null;
+  cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);tcZoom(e.deltaY>0?1.15:1/1.15,p.x)},{passive:false});
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=pos(e);pts.set(e.pointerId,p);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.abs(a.x-b.x)||1,n:TC.n,s:TC.s,cx:(a.x+b.x)/2};TC.drag=null;return}
+    if(TC.tool&&TC.geo&&p.y<TC.geo.G.mainH){const i=idx(p.x),pr=TC.geo.pv(p.y),key=TC.sym+'|'+TC.tf;if(TC.tool==='h'){TC.draws[key].push({k:'h',p:pr});TC.tool=null}else if(!TC.pend){TC.pend={i1:i,p1:pr}}else{TC.draws[key].push({k:'t',i1:TC.pend.i1,p1:TC.pend.p1,i2:i,p2:pr});TC.pend=null;TC.tool=null}tcUI();tcDraw();return}
+    TC.drag={x:p.x,s:TC.s}});
+  cv.addEventListener('pointermove',e=>{const p=pos(e);if(pts.has(e.pointerId))pts.set(e.pointerId,p);
+    if(pinch&&pts.size===2){const [a,b]=[...pts.values()],d=Math.abs(a.x-b.x)||1;TC.n=Math.max(15,Math.min(TC.data.length,pinch.n*pinch.d/d));TC.s=Math.max(0,Math.min(TC.data.length-TC.n*.3,pinch.s+(pinch.n-TC.n)*(pinch.cx/tcGeom().pw)));tcDraw();return}
+    if(TC.drag){TC.s=Math.max(-TC.n*.5,Math.min(TC.data.length-TC.n*.3,TC.drag.s-(p.x-TC.drag.x)/tcGeom().bw))}
+    TC.mouse=p;TC.hover=idx(p.x);if(TC.pend&&TC.geo)TC.pend.ghost={k:'t',g:1,i1:TC.pend.i1,p1:TC.pend.p1,i2:TC.hover,p2:TC.geo.pv(p.y)};tcDraw()});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;TC.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',()=>{if(!TC.drag){TC.hover=-1;TC.mouse=null;tcDraw()}})}
+function tcZoom(f,x){const G=tcGeom(),anchor=TC.s+(x==null?G.pw/2:x)/G.bw,n=Math.max(15,Math.min(TC.data.length,TC.n*f));TC.s=Math.max(-n*.5,Math.min(TC.data.length-n*.3,anchor-(anchor-TC.s)*n/TC.n));TC.n=n;tcDraw()}
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-tcmode]');if(m){TC.mode=m.dataset.tcmode;tcLoad();return}
+  const tf=e.target.closest('[data-tctf]');if(tf){TC.tf=tf.dataset.tctf;tcLoad();return}
+  const ind=e.target.closest('[data-tci]');if(ind){TC.ind[ind.dataset.tci]=!TC.ind[ind.dataset.tci];store.set('ddm.tci.v1',TC.ind);tcUI();tcDraw();return}
+  const tl=e.target.closest('[data-tct]');if(tl){TC.tool=TC.tool===tl.dataset.tct?null:tl.dataset.tct;TC.pend=null;tcUI();tcDraw();return}
+  const x=e.target.closest('[data-tcx]');if(x){const a=x.dataset.tcx,key=TC.sym+'|'+TC.tf;if(a==='in')tcZoom(1/1.3);else if(a==='out')tcZoom(1.3);else if(a==='reset'){TC.n=Math.min(TC.data.length,TC.tf==='1S'?60:110);TC.s=Math.max(0,TC.data.length-TC.n);tcDraw()}else if(a==='undo'){(TC.draws[key]||[]).pop();tcDraw()}else if(a==='clear'){TC.draws[key]=[];TC.pend=null;tcDraw()}return}
+  if(e.target.closest('#tcfull')){const w=document.querySelector('.tcw');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().then(()=>setTimeout(tcDraw,120)).catch(()=>{});return}
+});
+document.addEventListener('fullscreenchange',()=>setTimeout(()=>{if(TC.mode==='sim')tcDraw()},150));
 /* events */
 document.addEventListener('click',e=>{const pl=e.target.closest('[data-plan]');if(!pl)return;const t=(LAB&&LAB.tm||[])[+pl.dataset.plan];if(!t)return;const n=s=>{const m=String(s||'').replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?m[0]:''};location.hash='diario';setTimeout(()=>{const f=$('jform');if(!f)return;f.sym.value=t.tv||t.sym;f.lado.value='largo';f.fecha.value=LAB.fecha||'';f.entrada.value=n(t.entrada);f.stop.value=n(t.stop);f.obj.value=n(t.obj);if(/ruptura/i.test(t.setup||''))f.setup.value='Ruptura de resistencia';f.motivo.value=('Plan de estudio: '+(t.setup||'')+'. Máquina del tiempo: objetivo primero '+t.pTarget+'%, stop primero '+t.pStop+'%.').slice(0,400);f.cant.focus()},300)});
 const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav();window.scrollTo({top:0})}};
@@ -933,7 +1096,7 @@ const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^d-(\d{4}-\d{2}-\d
   document.getElementById('app').hidden=view!=='hoy';Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==view});
   if(m||!current){render(m&&m[1]);watchNav()}
   if(view==='repaso')renderRepaso();
-  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp();if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}if(view==='laboratorio')renderLab();if(view==='analisis')renderAna()}
+  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica'){renderComp();tcInit();if(TC.mode==='sim')setTimeout(tcDraw,30)}if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}if(view==='laboratorio')renderLab();if(view==='analisis')renderAna()}
   else if(m)window.scrollTo({top:0});else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
 initTools();initProj();window.addEventListener('hashchange',fromHash);fromHash();
 tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).filter(i=>!['TVC:US10Y','TVC:US02Y','TVC:VIX'].includes(i.s)).map(i=>({proName:wsym(i.s),title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
