@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diario del mercado</title>
-<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, mapa de calor, calendario económico, noticias explicadas y una lección diaria, además de un diario de operaciones simuladas, calculadoras de riesgo y de interés compuesto, un glosario, una ruta de estudio por libros y un repaso semanal con cuestionario. Se ve como una terminal de trading en azul profundo.">
+<meta name="claude:search" content="Plataforma de estudio del mercado bursátil en español, actualizada cada día hábil. Reúne gráficos en vivo, mapa de calor, calendario económico, noticias explicadas y una lección diaria, además de un diario de operaciones simuladas, calculadoras de riesgo y de interés compuesto, proyecciones del mercado, un simulador de estrategia y una calculadora de libertad financiera, un glosario, una ruta de estudio por libros y un repaso semanal con cuestionario. Se ve como una terminal de trading en azul profundo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ p{margin:0}a{color:var(--sky)}
 .sym span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sym small{color:var(--mute);font-size:13px;flex:none}
 .sym:hover{border-color:var(--line)}.sym[aria-pressed=true]{border-color:var(--sky);background:#8fd3ff1a}
 .sym:focus-visible{outline:3px solid var(--sky)}
-.widget{height:100%;width:100%}
+.widget{height:100%;width:100%}.tradingview-widget-container iframe{color-scheme:normal}
 .fb{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
 .fb b{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--sky);color:var(--sky);background:transparent;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer;text-decoration:none}
@@ -158,6 +158,8 @@ textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus
 @media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.tblw{border:0;overflow:visible}.tbl{min-width:0}.tbl thead{display:none}.tbl tbody,.tbl tr{display:block}.tbl tr:not(.why){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:12px 14px;margin-top:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}.tbl td{border:0;padding:2px 0;text-align:left!important;white-space:normal}.tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}.tbl td[data-l=""]::before{display:none}.tbl td.acts2,.tbl td:has(.closeit),.tbl .empty{grid-column:1/-1}.tbl td b{overflow-wrap:anywhere}.tbl tr.why td{padding:6px 14px 0}.stat b{font-size:18px}}
 @media(max-width:600px){.book summary{grid-template-columns:auto minmax(0,1fr);padding:14px}.bp{grid-column:1/-1;justify-items:stretch}.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rgrid b{font-size:17px}.caps{padding:0 12px 14px}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;gap:6px}.pcard small{color:var(--sky);font-weight:600}.pcard b{font-size:clamp(22px,2.2vw,28px);font-weight:600;line-height:1.2}.pcard p{color:#dbe7f3}.pcard .src{margin-top:auto;color:var(--mute)}
 /* archive */
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .arch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);min-height:44px}
@@ -175,7 +177,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <header class="top"><div class="shell">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8fd3ff"/><path d="M5 18l5-6 4 3 7-9" fill="none" stroke="#0a2540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Diario del mercado</div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
+    <a href="#resumen">Hoy</a><a href="#graficos">Gráficos en vivo</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#leccion">Lección</a><a href="#practica">Práctica</a><a href="#estudio">Estudio</a><a href="#proyecciones">Proyecciones</a><a href="#repaso">Repaso semanal</a><a href="#archivo">Archivo</a>
   </nav>
   <select class="dsel" id="dsel" aria-label="Elegir edición"></select>
 </div></header>
@@ -238,6 +240,30 @@ footer ul{padding-left:18px;margin:8px 0 16px}
   <section class="sec" style="padding-top:12px"><div class="two"><div class="panel"><h3 style="margin-bottom:12px">Las ediciones de la semana</h3><div id="rtext"></div><ul class="rdays" id="rdays"></ul></div>
     <div><div class="rquiz" id="rquiz"></div><p id="rscore" style="margin-top:14px" aria-live="polite"></p></div></div></section>
 </div></main>
+<main id="v-proyecciones" class="view" hidden><div class="shell">
+  <div class="vhead hd"><div><p class="eyebrow">Proyecciones</p><h1>Lo que se espera y lo que podría pasar</h1><p class="lede">Primero, lo que proyectan la Fed, los economistas y las empresas. Después, dos simuladores para proyectar tu propio camino: tu estrategia de trading y tu meta de libertad financiera.</p></div></div>
+  <section class="sec" id="expectativas" style="padding-top:12px"><div class="hd"><div><h2>Lo que espera el mercado</h2><p style="margin-top:6px" id="pdate"></p></div><p>Recuerda a Taleb (cap. 10): los pronósticos fallan más de lo que creemos. Úsalos como referencia, no como certeza.</p></div><div class="pgrid" id="pexp"></div></section>
+  <section class="sec" id="simulador" style="padding-top:0"><div class="hd"><h2>Simulador de tu estrategia</h2><p>Simula 500 caminos posibles de la misma estrategia: la suerte cambia el orden de ganancias y pérdidas.</p></div>
+    <div class="panel calc"><div><form id="sform" class="fgrid" novalidate>
+      <label>Capital inicial ($)<input name="cap" type="number" step="any" inputmode="decimal"></label>
+      <label>Riesgo por operación (%)<input name="pct" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Tasa de aciertos (%)<input name="win" type="number" step="1" min="0" max="100" inputmode="numeric"></label>
+      <label>Ganancia promedio (en R)<input name="rw" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Pérdida promedio (en R)<input name="rl" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Número de operaciones<input name="n" type="number" step="10" min="10" max="500" inputmode="numeric"></label>
+    </form><div class="frow"><button type="button" class="btn" id="sjournal">Usar mis estadísticas del diario</button><button type="button" class="btn" id="sresim">Volver a simular</button></div>
+    <div id="sout" aria-live="polite" style="margin-top:18px"></div></div>
+    <div><p class="figcap">Evolución del capital: típico (azul), malo (rosa) y bueno (lila)</p><div class="fig" style="min-height:400px"><svg id="ssvg" role="img" aria-label="Simulación de la estrategia"></svg></div><p class="note" style="margin-top:8px">Simulación con números hipotéticos. Supone que cada operación es independiente y que siempre arriesgas el mismo porcentaje; el mercado real puede ser peor.</p></div></div></section>
+  <section class="sec" id="meta" style="padding-top:0"><div class="hd"><h2>Tu meta de libertad financiera</h2><p>¿Cuánto capital necesitas para vivir de tus inversiones y cuánto tardarías en llegar?</p></div>
+    <div class="panel calc"><div><form id="gform" class="fgrid" novalidate>
+      <label>Ingreso mensual deseado ($)<input name="ing" type="number" step="any" inputmode="decimal"></label>
+      <label>Tasa de retiro anual (%)<input name="ret" type="number" step="0.1" inputmode="decimal"></label>
+      <label>Ahorro actual ($)<input name="ah" type="number" step="any" inputmode="decimal"></label>
+      <label>Aporte mensual ($)<input name="ap" type="number" step="any" inputmode="decimal"></label>
+      <label>Rendimiento anual (%)<input name="r" type="number" step="0.1" inputmode="decimal"></label>
+    </form><div id="gout" aria-live="polite" style="margin-top:18px"></div></div>
+    <div><p class="figcap">Proyección de tu capital hasta la meta</p><div class="fig" style="min-height:380px"><svg id="gsvg" role="img" aria-label="Proyección hacia la meta"></svg></div></div></div></section>
+</div></main>
 <div id="toast" role="status" hidden></div>
 <footer><div class="shell" id="foot"></div></footer>
 <script>
@@ -266,6 +292,13 @@ agendaNota:"Horas de Santo Domingo (la bolsa abre a las 9:30 AM de Nueva York, q
 leccion:{concepto:"Soporte que se convierte en resistencia",libro:"John J. Murphy, Análisis técnico de los mercados financieros",texto:"Un soporte es un nivel de precio donde los compradores aparecen y frenan las caídas. Una resistencia es donde aparecen los vendedores. Murphy explica que cuando un soporte se rompe con claridad, suele convertirse en resistencia: quienes compraron allí y perdieron dinero aprovechan para vender cuando el precio vuelve a ese nivel y salir sin pérdidas.",ejemplo:"Las acciones ligadas a la IA cayeron con fuerza este mes. Cuando un precio así rebota, mira si se detiene justo en el nivel que antes era su piso. Eso es el cambio de papel que describe Murphy. En el gráfico: el precio respeta $100 tres veces, lo rompe, baja a $90 y al rebotar se frena otra vez en $100.",
 grafico:{tipo:"linea",titulo:"Ejemplo: el piso de $100 se vuelve techo",etiquetas:[],series:[{n:"Precio",v:[104,108,113,117,119,116,111,106,101,100.5,104,109,113,110,105,101,100.2,103,107,104,100.8,99,95,92,90,91.5,94,97,99.5,100,98,95,93,91,89]}],lineas:[{y:100,n:"Soporte → resistencia $100"},{y:119.5,n:"Resistencia $119"}],marcas:[{i:9,n:"Rebota"},{i:16,n:"Rebota"},{i:21,n:"Rompe"},{i:29,n:"Frena"}],fmt:"$",nota:"Ejemplo ilustrativo con precios inventados, no son datos de una acción real."},
 pregunta:{q:"Una acción tuvo soporte en $50 durante meses. Esta semana cayó a $44 y ahora rebota hacia $50. Según Murphy, ¿qué es más probable que pase en $50?",opciones:["Que lo atraviese sin problema, porque ya lo conoce","Que encuentre vendedores y le cueste pasar, porque el soporte roto se volvió resistencia","Nada: los niveles anteriores dejan de importar cuando se rompen"],correcta:1,explica:"Quienes compraron cerca de $50 y vieron la caída quieren salir sin perder. Cuando el precio vuelve allí, venden. Esa oferta frena el rebote: el viejo piso ahora es techo. Si el precio lo supera con fuerza y volumen, la señal se anula."}},
+proyecciones:[
+{tema:"Tasas de la Fed en 2027",dato:"Dos alzas más",detalle:"La mediana de los 18 funcionarios de la Fed proyecta dos subidas de 0.25 puntos en 2027; 8 de ellos ven tres.",fuente:{n:"Eurasia Business News",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"}},
+{tema:"Próxima reunión de la Fed",dato:"Alza en enero, lo más probable",detalle:"Jeff Schulze (Franklin Templeton) cree que un solo dato de inflación no cambia el rumbo y ve más probable otra subida en enero.",fuente:{n:"CBS News",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"}},
+{tema:"Inflación de noviembre (CPI)",dato:"Esperado 3.7% · Real 3.7%",detalle:"El consenso de economistas acertó. Algunos analistas creen que octubre fue el pico de la inflación anual.",fuente:{n:"CBS News",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"}},
+{tema:"Costco: resultados de hoy",dato:"$4.95 por acción",detalle:"Ganancia por acción que esperan los analistas, con ingresos de $74,900 millones. Si la supera o no, suele mover la acción.",fuente:{n:"TheStreet",u:"https://pro.thestreet.com/earnings/week/2026-12-07"}},
+{tema:"Ciena: resultados de hoy",dato:"$2.08 por acción",detalle:"Estimado de los analistas, con ingresos de $1,760 millones.",fuente:{n:"TheStreet",u:"https://pro.thestreet.com/earnings/week/2026-12-07"}},
+{tema:"Nvidia: próximo trimestre",dato:"$130,000 millones ±3%",detalle:"Guía de ingresos de la propia empresa; el trimestre anterior facturó $115,840 millones, 103% más que un año antes.",fuente:{n:"24/7 Wall St.",u:"https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/"}}],
 fuentes:[{n:"Yahoo Finance: Stock Market News for Dec 10, 2026",u:"https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-10-132300641.html"},{n:"24/7 Wall St.: Stock Market Today",u:"https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/"},{n:"Eurasia Business News: Nscale Pause Rattles AI Trade",u:"https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"},{n:"CBS News: inflación de noviembre",u:"https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"},{n:"TheStreet: calendario de resultados",u:"https://pro.thestreet.com/earnings/week/2026-12-07"}]}
 ];
 </script>
@@ -282,10 +315,11 @@ const days=[...DAYS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const cls=c=>/^[−-]/.test(c)?'dn':/^\+/.test(c)?'up':'';
 const fmtv=(v,f)=>f==='$k'?(v<0?'−$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US'):f==='$'?'$'+v:f==='%'?v+'%':String(v);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GROUPS=[{t:"Índices",i:[{n:"S&P 500",s:"SP:SPX"},{n:"Nasdaq 100",s:"NASDAQ:NDX"},{n:"Dow Jones",s:"TVC:DJI"},{n:"Russell 2000",s:"TVC:RUT"},{n:"VIX, el miedo",s:"TVC:VIX"}]},{t:"Tasas y dólar",i:[{n:"Bono 10 años",s:"TVC:US10Y"},{n:"Bono 2 años",s:"TVC:US02Y"},{n:"Dólar (DXY)",s:"TVC:DXY"}]},{t:"Materias primas y cripto",i:[{n:"Petróleo Brent",s:"TVC:UKOIL"},{n:"Oro",s:"TVC:GOLD"},{n:"Plata",s:"TVC:SILVER"},{n:"Bitcoin",s:"BITSTAMP:BTCUSD"}]}];
+const GROUPS=[{t:"Índices",i:[{n:"S&P 500",s:"SP:SPX"},{n:"Nasdaq 100",s:"NASDAQ:NDX"},{n:"Dow Jones",s:"TVC:DJI"},{n:"Russell 2000 (IWM)",s:"TVC:RUT"},{n:"VIX, el miedo",s:"TVC:VIX"}]},{t:"Tasas y dólar",i:[{n:"Bono 10 años",s:"TVC:US10Y"},{n:"Bono 2 años",s:"TVC:US02Y"},{n:"Dólar (DXY)",s:"TVC:DXY"}]},{t:"Materias primas y cripto",i:[{n:"Petróleo Brent",s:"TVC:UKOIL"},{n:"Oro",s:"TVC:GOLD"},{n:"Plata",s:"TVC:SILVER"},{n:"Bitcoin",s:"BITSTAMP:BTCUSD"}]}];
 let sym='SP:SPX',current=null,timer=null;const charts=[],st={},ros=[];
 /* ---------- TradingView widgets (official embed scripts), with a fallback ---------- */
 let tvBlocked=false;
+const WMAP={'SP:SPX':'FOREXCOM:SPXUSD','NASDAQ:NDX':'FOREXCOM:NSXUSD','NASDAQ:IXIC':'FOREXCOM:NSXUSD','TVC:DJI':'FOREXCOM:DJI','TVC:RUT':'AMEX:IWM','TVC:DXY':'INDEX:DXY'};const wsym=s=>WMAP[s]||s;
 function tvWidget(el,name,cfg){
   if(!el)return;el.innerHTML='';
   if(tvBlocked){fallback(el,name);return}
@@ -302,29 +336,29 @@ function fallback(el,name){
   el.innerHTML=`<div class="fb"><div><b>${what} de TradingView no se puede mostrar aquí</b><p>Esta vista bloquea el contenido de otros sitios. Abre la página desde su dirección web para verlo integrado, o ábrelo en TradingView.</p><p style="margin-top:14px"><a class="btn" href="${link}" target="_blank" rel="noopener">Abrir en TradingView ↗</a></p></div></div>`;
 }
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazy.unobserve(e.target);e.target._load&&e.target._load()}}),{rootMargin:'300px'});
-function loadChart(){tvWidget(document.getElementById('tvchart'),'advanced-chart',{autosize:true,symbol:sym,interval:"D",timezone:"America/Santo_Domingo",theme:"dark",style:"1",locale:"es",backgroundColor:"#0e2c4d",gridColor:"rgba(143,211,255,0.08)",withdateranges:true,allow_symbol_change:true,hide_side_toolbar:false,details:false,calendar:false,studies:["STD;SMA","STD;RSI"],support_host:"https://www.tradingview.com"})}
+function loadChart(){tvWidget(document.getElementById('tvchart'),'advanced-chart',{autosize:true,symbol:wsym(sym),interval:"D",timezone:"America/Santo_Domingo",theme:"dark",style:"1",locale:"es",backgroundColor:"#0e2c4d",gridColor:"rgba(143,211,255,0.08)",withdateranges:true,allow_symbol_change:true,hide_side_toolbar:false,details:false,calendar:false,studies:["STD;SMA","STD;RSI"],support_host:"https://www.tradingview.com"})}
 function setSym(s,scroll){if(!okSym(s))return;sym=s;document.querySelectorAll('.sym').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sym===s));const n=document.getElementById('symname');if(n)n.textContent=s;loadChart();if(scroll){if(location.hash!=='#graficos')location.hash='graficos';else document.getElementById('graficos').scrollIntoView()}}
 /* ---------- our own charts ---------- */
 function chartBox(g,id,ctl){charts.push({g,id});st[id]={upto:g.series[0].v.length,hover:-1,drawn:false};const n=g.series[0].v.length;
   return `<p class="figcap">${esc(g.titulo)}</p><div class="fig"><svg id="${id}" role="img" aria-label="${esc(g.titulo)}"></svg></div>${ctl&&n>6?`<div class="ctl"><button type="button" class="btn" data-play="${id}">▶ Reproducir paso a paso</button><input type="range" id="rng-${id}" data-rng="${id}" min="2" max="${n}" value="${n}" aria-label="Avanzar el gráfico"></div>`:''}${g.nota?`<p class="note" style="margin-top:8px">${esc(g.nota)}</p>`:''}`}
 function drawLine(s,g,id){
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const narrow=W<520,S=st[id];
-  const all=g.series[0].v,n=all.length,up=Math.max(2,Math.min(S.upto,n)),v=all.slice(0,up),hl=(g.lineas||[]).map(l=>l.y),s2=g.series[1]&&g.series[1].v;
-  let lo=Math.min(...all,...hl,...(s2||[])),hi=Math.max(...all,...hl,...(s2||[]));if(g.cero)lo=Math.min(lo,0);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;if(g.cero&&Math.min(...all,...(s2||[]))>=0)lo=0;
+  const all=g.series[0].v,n=all.length,up=Math.max(2,Math.min(S.upto,n)),v=all.slice(0,up),hl=(g.lineas||[]).map(l=>l.y),ex=g.series.slice(1).map(s=>s.v),s2=ex.length?ex.flat():null;
+  let lo=Math.min(...all,...hl,...(s2||[])),hi=Math.max(...all,...hl,...(s2||[]));if(g.cero)lo=Math.min(lo,0);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;if(g.cero&&Math.min(...all,...(s2||[]))>=0)lo=0;const EXC=['#ff5c8a','#c9b8ff'];
   const L=g.fmt==='$k'?(narrow?60:76):narrow?44:56,R=narrow?12:24,T=28,B=g.etiquetas.length?34:16;
   const x=i=>n===1?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),y=val=>T+(hi-val)*(H-T-B)/(hi-lo);let o=`<defs><linearGradient id="gf-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient></defs>`;
   for(let k=0;k<=4;k++){const val=lo+(hi-lo)*k/4;o+=`<line x1="${L}" x2="${W-R}" y1="${y(val)}" y2="${y(val)}" stroke="#ffffff" opacity=".08"/>`;if(!narrow||k%2===0)o+=`<text x="${L-8}" y="${y(val)+4}" text-anchor="end" font-size="12" fill="#a3bbd4">${esc(fmtv(+val.toFixed(g.fmt==='%'?2:0),g.fmt))}</text>`}
   (g.lineas||[]).forEach(l=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(l.y)}" y2="${y(l.y)}" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(l.y)-7}" text-anchor="end" font-size="12" font-weight="600" fill="#ff5c8a">${esc(narrow?fmtv(l.y,g.fmt):l.n)}</text>`});
   const P=v.map((val,i)=>[x(i),y(val)]),pts=P.map(p=>p.join(',')).join(' ');let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
   const anim=!S.drawn&&!reduce;S.drawn=true;
-  if(s2)o+=`<polyline points="${s2.slice(0,up).map((val,i)=>x(i)+','+y(val)).join(' ')}" fill="none" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="5 5"/>`;
+  ex.forEach((sv,k)=>{o+=`<polyline points="${sv.slice(0,up).map((val,i)=>x(i)+','+y(val)).join(' ')}" fill="none" stroke="${EXC[k%2]}" stroke-width="2" stroke-dasharray="5 5"/>`});
   o+=`<polygon points="${x(0)},${H-B} ${pts} ${x(up-1)},${H-B}" fill="url(#gf-${id})"/><polyline class="${anim?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts}" fill="none" stroke="#8fd3ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   if(n<=6)v.forEach((val,i)=>{o+=`<circle cx="${x(i)}" cy="${y(val)}" r="5.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><text x="${x(i)}" y="${y(val)-14}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="14" font-weight="800" fill="#f4f8fc">${esc(fmtv(val,g.fmt))}</text>`});
   (g.etiquetas.length>8?g.etiquetas.map((t,i)=>(i%Math.ceil(g.etiquetas.length/(narrow?4:8))===0&&n-1-i>=Math.ceil(g.etiquetas.length/(narrow?4:8))/2)||i===n-1?t:''):g.etiquetas).forEach((t,i)=>{if(!t)return;o+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="#a3bbd4">${esc(t)}</text>`});
   (g.marcas||[]).filter(m=>m.i<up).forEach(m=>{const below=all[m.i]<=(hl[0]??Infinity)+0.5;const yy=y(all[m.i]);o+=`<circle cx="${x(m.i)}" cy="${yy}" r="5.5" fill="#0a2540" stroke="#ff5c8a" stroke-width="2.6"/>`;if(!narrow||m.n==='Rompe'||m.n==='Frena')o+=`<text x="${x(m.i)}" y="${below?yy+24:yy-14}" text-anchor="middle" font-size="12" font-weight="800" fill="#f4f8fc">${esc(m.n)}</text>`});
   const h=S.hover;
-  if(h>=0&&h<up){const lab=(g.etiquetas[h]||((g.xn||'Día')+' '+(h+(g.x0??1))))+': '+fmtv(all[h],g.fmt)+(s2?' · '+g.series[1].n+' '+fmtv(s2[h],g.fmt):'');const tw=lab.length*7.4+18,tx=Math.min(Math.max(x(h)-tw/2,L),W-R-tw),ty=Math.max(y(all[h])-46,2);
-    o+=`<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#ffffff" opacity=".3"/><circle cx="${x(h)}" cy="${y(all[h])}" r="6.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><rect x="${tx}" y="${ty}" width="${tw}" height="28" rx="6" fill="#f4f8fc"/><text x="${tx+9}" y="${ty+19}" font-size="13" font-weight="600" fill="#0a2540">${esc(lab)}</text>`}
+  if(h>=0&&h<up){const lines=[(g.etiquetas[h]||((g.xn||'Día')+' '+(h+(g.x0??1))))+': '+fmtv(all[h],g.fmt),...ex.map((sv,k)=>g.series[k+1].n+': '+fmtv(sv[h],g.fmt))];const tw=Math.max(...lines.map(l=>l.length))*7.2+18,th=lines.length*19+10,tx=Math.min(Math.max(x(h)-tw/2,2),W-tw-2),ty=Math.max(y(all[h])-th-16,2);
+    o+=`<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#ffffff" opacity=".3"/><circle cx="${x(h)}" cy="${y(all[h])}" r="6.5" fill="#8fd3ff" stroke="#0a2540" stroke-width="2"/><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="6" fill="#f4f8fc"/>${lines.map((l,k)=>`<text x="${tx+9}" y="${ty+19+k*19}" font-size="13" font-weight="${k?400:600}" fill="#0a2540">${esc(l)}</text>`).join('')}`}
   s.innerHTML=o;
   s.onpointermove=e=>{const r=s.getBoundingClientRect();const i=Math.round((e.clientX-r.left-L)/((W-L-R)/Math.max(n-1,1)));const ni=Math.max(0,Math.min(up-1,i));if(ni!==S.hover){S.hover=ni;drawLine(s,g,id)}};
   s.onpointerleave=()=>{S.hover=-1;drawLine(s,g,id)};
@@ -388,7 +422,7 @@ function render(f){
   charts.forEach(c=>{const s=document.getElementById(c.id);if(!s)return;const ro=new ResizeObserver(()=>drawLine(s,c.g,c.id));ro.observe(s);ros.push(ro)});
   const ch=document.getElementById('tvchart');ch._load=loadChart;lazy.observe(ch);
   const hm=document.getElementById('tvheat');hm._load=()=>tvWidget(hm,'stock-heatmap',{exchanges:[],dataSource:"SPX500",grouping:"sector",blockSize:"market_cap_basic",blockColor:"change",locale:"es",symbolUrl:"",colorTheme:"dark",hasTopBar:true,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:"100%",height:"100%"});lazy.observe(hm);
-  const cal=document.getElementById('tvcal');cal._load=()=>tvWidget(cal,'events',{colorTheme:"dark",isTransparent:true,width:"100%",height:"100%",locale:"es",importanceFilter:"0,1",countryFilter:"us"});lazy.observe(cal);
+  const cal=document.getElementById('tvcal');cal._load=()=>tvWidget(cal,'events',{colorTheme:"dark",isTransparent:false,width:"100%",height:"100%",locale:"es",importanceFilter:"0,1",countryFilter:"us"});lazy.observe(cal);
   reveal();countUp();
 }
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -716,6 +750,50 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ruta;if(k){if(e.target.checked)ruta[k]=true;else delete ruta[k];store.set('ddm.ruta.v1',ruta);renderRuta()}});
 
+/* ---------- projections ---------- */
+function renderExpect(){const d=current||days[0],P=d.proyecciones||[];
+  $('pexp').innerHTML=P.length?P.map(x=>`<article class="panel pcard"><small>${esc(x.tema)}</small><b>${esc(x.dato)}</b><p>${esc(x.detalle)}</p>${x.fuente?`<p class="src">Fuente: <a href="${safeUrl(x.fuente.u)}" target="_blank" rel="noopener">${esc(x.fuente.n)}</a></p>`:''}</article>`).join(''):'<p class="note">Esta edición no trae proyecciones.</p>';
+  $('pdate').textContent='Según la edición del '+fdate(d.fecha)}
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+let simSeed=12345;
+function renderSim(){const f=$('sform'),v=k=>num(f.elements[k].value),cap=v('cap'),pct=v('pct')/100,win=v('win')/100,rw=v('rw'),rl=v('rl')||1,n=Math.min(500,Math.max(10,Math.round(v('n')||100)));
+  store.set('ddm.sim.v1',{cap:v('cap'),pct:v('pct'),win:v('win'),rw,rl,n});
+  if(!(cap>0&&pct>0&&win>=0&&win<=1&&rw>0)){$('sout').innerHTML='<p class="note">Completa todos los campos con valores válidos.</p>';return}
+  const R=rng(simSeed),S=500,paths=[],finals=[];let dd20=0,lost=0,streaks=[];
+  for(let s=0;s<S;s++){let b=cap,peak=cap,mdd=0,st=0,mx=0;const p=[cap];for(let i=0;i<n;i++){const risk=b*pct;if(R()<win){b+=risk*rw;st=0}else{b-=risk*rl;st++;mx=Math.max(mx,st)}peak=Math.max(peak,b);mdd=Math.max(mdd,(peak-b)/peak);p.push(b)}
+    paths.push(p);finals.push(b);if(mdd>=.2)dd20++;if(b<cap)lost++;streaks.push(mx)}
+  const q=(arr,k)=>{const a=[...arr].sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(k*a.length))]};
+  const med=[],lo=[],hi=[];for(let i=0;i<=n;i++){const col=paths.map(p=>p[i]);med.push(+q(col,.5).toFixed(0));lo.push(+q(col,.1).toFixed(0));hi.push(+q(col,.9).toFixed(0))}
+  const exp=win*rw-(1-win)*rl;
+  $('sout').innerHTML=`<div class="big"><small>Resultado típico tras ${n} operaciones</small><b>${money(q(finals,.5),0)}</b></div>
+  <div class="rgrid"><div><small>Escenario malo (1 de cada 10)</small><b class="dn">${money(q(finals,.1),0)}</b></div><div><small>Escenario bueno (1 de cada 10)</small><b class="up">${money(q(finals,.9),0)}</b></div>
+  <div><small>Ganancia esperada por operación</small><b class="${exp>0?'up':'dn'}">${exp>0?'+':''}${exp.toFixed(2)}R</b></div><div><small>Probabilidad de terminar perdiendo</small><b>${Math.round(lost/S*100)}%</b></div>
+  <div><small>Probabilidad de caer 20% desde un máximo</small><b>${Math.round(dd20/S*100)}%</b></div><div><small>Racha perdedora típica más larga</small><b>${q(streaks,.5)} seguidas</b></div></div>
+  <p class="${exp>0?'note':'warn'}">${exp>0?'Tu estrategia tiene expectativa positiva: si los números son reales, el tiempo juega a tu favor. Aun así, mira el escenario malo y las rachas: debes poder soportarlas sin abandonar.':'Con estos números, la estrategia pierde dinero a la larga, sin importar la suerte. Necesitas más aciertos o ganancias más grandes que tus pérdidas.'}</p>`;
+  miniChart('ssvg',{titulo:'',etiquetas:[],series:[{n:'Típico',v:med},{n:'Malo',v:lo},{n:'Bueno',v:hi}],lineas:[{y:cap,n:'Capital inicial'}],fmt:'$k',xn:'Operación',x0:0});
+}
+function fromJournal(){const closed=trades.filter(t=>t.salida!==''&&t.salida!=null).map(calcTrade).filter(r=>r.r!=null);
+  if(closed.length<5){toast('Necesitas al menos 5 operaciones cerradas en tu diario para usar tus estadísticas.');return}
+  const w=closed.filter(r=>r.r>0),l=closed.filter(r=>r.r<=0),f=$('sform');
+  f.elements.win.value=Math.round(w.length/closed.length*100);f.elements.rw.value=w.length?(w.reduce((a,r)=>a+r.r,0)/w.length).toFixed(2):1;f.elements.rl.value=l.length?Math.abs(l.reduce((a,r)=>a+r.r,0)/l.length).toFixed(2):1;
+  renderSim();toast(`Usando ${closed.length} operaciones de tu diario.`)}
+function renderGoal(){const f=$('gform'),v=k=>num(f.elements[k].value),ing=v('ing'),ret=v('ret')/100,ah=Math.max(0,v('ah')||0),ap=Math.max(0,v('ap')||0),r=v('r')/100;
+  store.set('ddm.goal.v1',{ing,ret:v('ret'),ah,ap,r:v('r')});
+  if(!(ing>0&&ret>0&&isFinite(r))){$('gout').innerHTML='<p class="note">Completa el ingreso deseado, la tasa de retiro y el rendimiento.</p>';return}
+  const need=ing*12/ret,rm=Math.pow(1+r,1/12)-1;let b=ah,m=0;const pts=[ah];
+  while(b<need&&m<12*70){b=b*(1+rm)+ap;m++;if(m%12===0)pts.push(+b.toFixed(0))}
+  const reached=b>=need,yrs=m/12;if(m%12)pts.push(+b.toFixed(0));
+  $('gout').innerHTML=`<div class="big"><small>Capital que necesitas</small><b>${money(need,0)}</b></div>
+  <div class="split" style="margin-top:12px"><span class="upbg" style="width:${Math.min(100,ah/need*100)}%"></span></div><p class="note">Llevas ${money(ah,0)}: el ${(ah/need*100).toFixed(1)}% de tu meta.</p>
+  <div class="rgrid"><div><small>Tiempo estimado para llegar</small><b>${reached?(yrs<1?Math.ceil(m)+' meses':yrs.toFixed(1)+' años'):'Más de 70 años'}</b></div><div><small>Ingreso mensual al llegar</small><b class="up">${money(ing,0)}</b></div></div>
+  <p class="note">Regla del ${(ret*100).toFixed(1)}%: si cada año retiras ese porcentaje de tu capital, históricamente el dinero ha tendido a durar décadas. Es una referencia, no una garantía; y los montos están en dinero de hoy solo si el rendimiento que pusiste ya descuenta la inflación.</p>`;
+  miniChart('gsvg',{titulo:'',etiquetas:pts.map((_,i)=>i===0?'Hoy':'Año '+i),series:[{n:'Tu capital',v:pts}],lineas:[{y:+need.toFixed(0),n:'Meta '+money(need,0)}],fmt:'$k',cero:true});
+}
+function initProj(){const sf=$('sform'),S=store.get('ddm.sim.v1',{cap:10000,pct:1,win:45,rw:2,rl:1,n:100});Object.entries(S).forEach(([k,v])=>{if(sf.elements[k]&&v!=null&&!Number.isNaN(v))sf.elements[k].value=v});
+  sf.addEventListener('input',renderSim);sf.addEventListener('submit',e=>e.preventDefault());$('sresim').onclick=()=>{simSeed=(simSeed*7919+1)%2147483647;renderSim()};$('sjournal').onclick=fromJournal;
+  const gf=$('gform'),G=store.get('ddm.goal.v1',{ing:2000,ret:4,ah:1000,ap:300,r:6});Object.entries(G).forEach(([k,v])=>{if(gf.elements[k]&&v!=null&&!Number.isNaN(v))gf.elements[k].value=v});
+  gf.addEventListener('input',renderGoal);gf.addEventListener('submit',e=>e.preventDefault())}
+
 /* events */
 const show=f=>{if(location.hash!=='#d-'+f)location.hash='d-'+f;else{render(f);watchNav();window.scrollTo({top:0})}};
 document.addEventListener('click',e=>{
@@ -729,15 +807,15 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.rng;if(id&&st[id]){clearInterval(timer);st[id].upto=+e.target.value;redraw(id)}});
 document.getElementById('dsel').addEventListener('change',e=>show(e.target.value));
-const VIEWS={practica:'v-practica',estudio:'v-estudio',repaso:'v-repaso'};
+const VIEWS={practica:'v-practica',estudio:'v-estudio',repaso:'v-repaso',proyecciones:'v-proyecciones'};
 const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^d-(\d{4}-\d{2}-\d{2})$/),view=VIEWS[h]?h:'hoy';
   document.getElementById('app').hidden=view!=='hoy';Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==view});
   if(m||!current){render(m&&m[1]);watchNav()}
   if(view==='repaso')renderRepaso();
-  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp()}
+  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica')renderComp();if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}}
   else if(m)window.scrollTo({top:0});else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
-initTools();window.addEventListener('hashchange',fromHash);fromHash();
-tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).map(i=>({proName:i.s,title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
+initTools();initProj();window.addEventListener('hashchange',fromHash);fromHash();
+tvWidget(document.getElementById('tape'),'ticker-tape',{symbols:GROUPS.flatMap(g=>g.i).map(i=>({proName:wsym(i.s),title:i.n})),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"es"});
 }
 </script>
 </body>
