@@ -1019,6 +1019,77 @@ const PATS=[
  {id:'rwedge',g:'fwedge',m:1,c:'sr',n:'Cuña ascendente',en:'Rising wedge',
   que:'Una subida dentro de dos líneas que suben y se juntan: cada nuevo máximo sube menos que el anterior.',senal:'La compra pierde fuerza. La señal es el cierre por debajo de la línea inferior.',accion:'Vender o abrir corto en la ruptura, stop sobre el último máximo.',
   ev:[[0,'i','Tendencia alcista.'],[14,'i','Las subidas son cada vez más cortas.'],[18,'i','Las líneas convergen: cuña ascendente.'],[28,'w','Nuevo máximo, pero corto: la compra se agota. ESPERAR.'],[38,'s','Rompe la línea inferior: posible VENTA.'],[47,'h','La caída se sostiene: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]}];
+/* patrones extra */
+Object.assign(PGEO,{
+ cup:{a:[[0,90],[6,100,'t'],[10,96.5],[14,93.6],[17,92.4],[20,92,'b'],[23,92.5],[26,93.8],[30,96.6],[34,99.8,'t'],[37,98.4],[39,97.5,'b'],[42,99.2],[44,101.4],[47,100.8],[52,104.2],[55,103.8],[58,108.5],[59,108.8]],
+  l:[{a:[6,100],b:[45,100],f:34,c:'r'}],p:{i:44,e:101,sl:97,tp:108}},
+ range:{a:[[0,90],[8,100,'t'],[13,96,'b'],[18,100,'t'],[23,96,'b'],[28,100,'t'],[33,96,'b'],[37,99],[39,101.4],[42,100.6],[50,103.8],[54,103.3],[58,104.8],[59,105]],
+  l:[{a:[8,100],b:[40,100],f:18,c:'r'},{a:[13,96],b:[40,96],f:23,c:'s'}],p:{i:39,e:100.9,sl:97.8,tp:104}},
+ pull:{a:[[0,88],[10,96],[14,100,'t'],[18,97.6],[22,99.6],[26,101.8],[30,104,'t'],[35,100.4,'b'],[37,101.6],[40,103.2],[46,105.5],[50,105],[57,108.2],[59,108.6]],
+  l:[{a:[14,100],b:[42,100],f:22,c:'s'}],p:{i:37,e:101.6,sl:99,tp:107.5}},
+ round:{a:[[0,106],[4,101],[10,97],[16,94.6],[22,93.6],[28,93.8],[34,95.4],[40,98.6],[44,100.6,'t'],[46,99.8],[48,101.8],[51,101.2],[58,106.4],[59,106.8]],
+  l:[{a:[4,100.8],b:[49,100.8],f:40,c:'r'}],p:{i:48,e:101.4,sl:98.6,tp:106}},
+ trap:{a:[[0,90],[8,97],[12,100,'t'],[17,96.6,'b'],[22,100,'t'],[27,97,'b'],[31,99.4],[33,101.4],[35,100.4],[37,98.6],[40,97.2],[44,96.4],[46,95.4],[52,93],[55,93.6],[58,91.2],[59,91]],
+  l:[{a:[12,100],b:[38,100],f:22,c:'r'},{a:[17,96.6],b:[46,96.6],f:27,c:'s'}],p:{d:-1,i:37,e:98.6,sl:101.8,tp:93.5}},
+ hammer:{a:[[0,108],[8,102],[14,97.2],[18,96,'b'],[22,99.5],[28,97.5],[32,96.6],[33,96.8],[34,97.8],[36,99],[40,100.2],[46,103],[50,102.6],[56,105.4],[59,105.8]],
+  ov:{33:{o:96.4,h:96.95,l:93.8,c:96.8}},
+  l:[{a:[18,96],b:[37,96],f:22,c:'s'}],p:{i:34,e:98,sl:93.6,tp:105}},
+ engulf:{a:[[0,107],[10,100],[16,96.2,'b'],[21,99.4],[27,97.4],[29,97.6],[30,96.5],[31,98.4],[33,99.2],[38,101.5],[42,101],[48,103.8],[53,103.4],[57,105.6],[59,106]],
+  ov:{30:{o:97.6,h:97.8,l:96.3,c:96.5},31:{o:96.3,h:98.6,l:96.1,c:98.4}},
+  l:[{a:[16,96.2],b:[33,96.2],f:21,c:'s'}],p:{i:31,e:98.4,sl:95.8,tp:105}},
+ gap:{a:[[0,95],[10,97],[18,96],[25,97.5],[29,98],[30,102.1],[31,101.5],[32,102.8],[34,102.4],[36,102.2],[42,104.6],[46,104.1],[52,106.8],[59,107.6]],
+  ov:{30:{o:101.2,h:102.4,l:100.9,c:102.1}},vs:[30],
+  l:[{a:[18,98.4],b:[38,98.4],f:30,c:'s'}],p:{i:32,e:102.6,sl:100.4,tp:106}}});
+PCATS.push(['cv','Velas japonesas','#f5b83d'],['tr','Trampas','#b69cff']);
+PATS.push(
+ {id:'cup',g:'cup',m:0,c:'bc',n:'Taza con asa',en:'Cup and handle',
+  que:'Tras subir, el precio baja y vuelve a subir formando una curva suave (la taza) y luego hace un pequeño retroceso (el asa).',senal:'La señal es el cierre por encima del borde de la taza después del asa, idealmente con volumen alto.',accion:'Compra en la ruptura del borde, stop bajo el asa y objetivo igual a la profundidad de la taza.',
+  ev:[[0,'i','Tendencia alcista.'],[6,'i','Máximo: aquí estará el borde de la taza.'],[20,'i','El fondo es redondeado: la venta se calma sin pánico.'],[34,'i','Vuelve al nivel del borde: la taza está completa.'],[39,'w','Pequeño retroceso: es el asa. ESPERAR la ruptura.'],[44,'b','Supera el borde con volumen: posible COMPRA.'],[50,'h','La subida sigue: MANTENER.'],[58,'x','Recorrió la profundidad de la taza: tomar ganancias.']]},
+ {id:'range',g:'range',m:0,c:'bc',n:'Ruptura de rango',en:'Range breakout',
+  que:'El precio rebota entre un techo y un piso horizontales: compradores y vendedores están empatados.',senal:'La señal es el cierre fuera del rango. Como la tendencia previa es alcista, se vigila la salida por arriba.',accion:'Compra en la ruptura del techo, stop dentro del rango y objetivo igual a la altura del rango.',
+  ev:[[0,'i','Tendencia alcista.'],[8,'i','Primer techo en $100.'],[18,'i','Segundo toque en el techo y rebote en $96: se forma un rango.'],[28,'w','Dentro del rango no hay ventaja: ESPERAR.'],[33,'w','Vuelve a tocar el piso y lo respeta.'],[39,'b','Sale del rango por arriba: posible COMPRA.'],[46,'h','El viejo techo ahora es piso: MANTENER.'],[58,'x','Recorrió la altura del rango: tomar ganancias.']]},
+ {id:'pull',g:'pull',m:0,c:'bc',n:'Retroceso al soporte',en:'Pullback to support',
+  que:'El precio rompe una resistencia, sigue subiendo y luego regresa a probar ese nivel, que ahora funciona como piso.',senal:'La señal es el rebote en el viejo techo (ahora piso) con una vela verde. Es la entrada favorita de Oliver Velez: comprar el retroceso, no la euforia.',accion:'Compra en el rebote con stop justo debajo del nivel: el riesgo es pequeño y el objetivo es el máximo anterior o más.',
+  ev:[[0,'i','Tendencia alcista.'],[14,'i','Resistencia en $100.'],[26,'i','Rompe $100, pero ya está lejos del nivel: comprar aquí sería caro.'],[30,'w','Lejos de la entrada ideal: ESPERAR el retroceso.'],[35,'w','Vuelve a $100: el viejo techo ahora puede ser piso.'],[37,'b','Rebota en $100 con vela verde: posible COMPRA con stop corto.'],[46,'h','Nuevo máximo: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'gapup',g:'gap',m:0,c:'bc',n:'Hueco alcista que continúa',en:'Gap and go',
+  que:'Tras una buena noticia, el precio abre muy por encima del cierre anterior (un hueco) y no lo rellena.',senal:'Que el precio sostenga el hueco y supere el máximo de la primera vela muestra compradores reales, no solo emoción.',accion:'Compra al superar el máximo de la primera vela del hueco, stop debajo del hueco y objetivo por proporción 1:2 o más.',
+  ev:[[0,'i','Rango tranquilo, sin noticias.'],[29,'i','Cierra cerca de $98.'],[30,'w','Abre con un hueco hacia arriba y mucho volumen. No persigas la primera vela: ESPERAR.'],[32,'b','Sostiene el hueco y supera el máximo de la primera vela: posible COMPRA.'],[40,'h','No rellenó el hueco: MANTENER.'],[52,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'cupd',g:'cup',m:1,c:'sc',n:'Taza invertida',en:'Inverted cup and handle',
+  que:'Tras bajar, el precio sube y vuelve a bajar formando una curva (la taza invertida) y luego un pequeño rebote (el asa).',senal:'La señal es el cierre por debajo del borde de la taza después del asa.',accion:'Vender o abrir corto en la ruptura, stop sobre el asa y objetivo igual a la altura de la taza.',
+  ev:[[0,'i','Tendencia bajista.'],[6,'i','Mínimo: aquí estará el borde.'],[20,'i','El techo es redondeado: la subida se agota.'],[34,'i','Vuelve al borde: la taza invertida está completa.'],[39,'w','Pequeño rebote: el asa. ESPERAR.'],[44,'s','Pierde el borde: posible VENTA.'],[50,'h','La caída sigue: MANTENER.'],[58,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'ranged',g:'range',m:1,c:'sc',n:'Ruptura de rango bajista',en:'Range breakdown',
+  que:'Tras una caída, el precio se mueve de lado entre un techo y un piso.',senal:'La señal es el cierre por debajo del piso del rango.',accion:'Vender o abrir corto al perder el piso, stop dentro del rango y objetivo igual a la altura del rango.',
+  ev:[[0,'i','Tendencia bajista.'],[8,'i','Primer piso en $100.'],[18,'i','Se forma un rango entre $100 y $104.'],[28,'w','Dentro del rango no hay ventaja: ESPERAR.'],[33,'w','Toca el techo y lo respeta.'],[39,'s','Pierde el piso: posible VENTA.'],[46,'h','El viejo piso ahora es techo: MANTENER.'],[58,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'pulld',g:'pull',m:1,c:'sc',n:'Rebote a la resistencia',en:'Pullback to resistance',
+  que:'El precio pierde un soporte, sigue cayendo y luego rebota a probar ese nivel, que ahora funciona como techo.',senal:'La señal es el rechazo en el viejo piso (ahora techo) con una vela roja.',accion:'Vender o abrir corto en el rechazo, stop justo encima del nivel.',
+  ev:[[0,'i','Tendencia bajista.'],[14,'i','Soporte en $100.'],[26,'i','Pierde $100, pero ya está lejos del nivel.'],[30,'w','Lejos de la entrada ideal: ESPERAR el rebote.'],[35,'w','Sube a $100: el viejo piso ahora puede ser techo.'],[37,'s','Rechazo en $100 con vela roja: posible VENTA.'],[46,'h','Nuevo mínimo: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'gapdn',g:'gap',m:1,c:'sc',n:'Hueco bajista que continúa',en:'Gap down and go',
+  que:'Tras una mala noticia, el precio abre muy por debajo del cierre anterior y no recupera el hueco.',senal:'Que el precio no rellene el hueco y pierda el mínimo de la primera vela muestra vendedores en control.',accion:'Si tienes la acción, vender al perder el mínimo de la primera vela. Corto con stop sobre el hueco.',
+  ev:[[0,'i','Rango tranquilo.'],[29,'i','Cierra cerca de $102.'],[30,'w','Abre con un hueco hacia abajo y mucho volumen. ESPERAR.'],[32,'s','No rellena el hueco y pierde el mínimo de la primera vela: posible VENTA.'],[40,'h','Sigue debajo del hueco: MANTENER.'],[52,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'rbot',g:'round',m:0,c:'br',n:'Suelo redondeado',en:'Rounding bottom',
+  que:'Una caída que se frena poco a poco y se convierte en subida, dibujando una curva en forma de U.',senal:'La señal es el cierre por encima del nivel donde empezó la curva.',accion:'Compra en la ruptura, stop bajo el último retroceso y objetivo hacia la profundidad de la curva.',
+  ev:[[0,'i','Tendencia bajista.'],[10,'i','La caída se frena.'],[22,'i','El fondo se redondea: la venta pierde fuerza sin pánico.'],[34,'w','La curva empieza a subir, pero no hay confirmación: ESPERAR.'],[44,'w','Llega al nivel donde empezó la curva.'],[48,'b','Lo supera: posible COMPRA.'],[52,'h','Tendencia nueva al alza: MANTENER.'],[58,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'rtop',g:'round',m:1,c:'sr',n:'Techo redondeado',en:'Rounding top',
+  que:'Una subida que pierde fuerza poco a poco y se convierte en caída, como una U al revés.',senal:'La señal es el cierre por debajo del nivel donde empezó la curva.',accion:'Vender o abrir corto en la ruptura, stop sobre el último rebote.',
+  ev:[[0,'i','Tendencia alcista.'],[10,'i','La subida se frena.'],[22,'i','El techo se redondea: la compra se agota.'],[34,'w','La curva empieza a bajar: ESPERAR la confirmación.'],[44,'w','Llega al nivel donde empezó la curva.'],[48,'s','Lo pierde: posible VENTA.'],[52,'h','Tendencia nueva a la baja: MANTENER.'],[58,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'hammer',g:'hammer',m:0,c:'cv',n:'Martillo en soporte',en:'Hammer',
+  que:'Tras una caída, aparece una vela con cuerpo pequeño arriba y una mecha larga abajo, justo en un soporte.',senal:'La mecha larga dice que los vendedores empujaron abajo pero los compradores recuperaron casi todo. Se confirma si la vela siguiente cierra más arriba.',accion:'Compra con la vela de confirmación, stop bajo la mecha del martillo.',
+  ev:[[0,'i','Tendencia bajista.'],[18,'i','Rebote en $96: es un soporte.'],[28,'i','El precio vuelve hacia el soporte.'],[33,'w','¡Martillo! Mecha larga abajo: los compradores rechazaron precios bajos. ESPERAR la confirmación.'],[34,'b','La vela siguiente cierra más arriba: confirmación. Posible COMPRA con stop bajo la mecha.'],[44,'h','La subida sigue: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'star',g:'hammer',m:1,c:'cv',n:'Estrella fugaz en resistencia',en:'Shooting star',
+  que:'Tras una subida, aparece una vela con cuerpo pequeño abajo y una mecha larga arriba, justo en una resistencia.',senal:'La mecha larga dice que los compradores empujaron arriba pero los vendedores devolvieron el precio. Se confirma si la vela siguiente cierra más abajo.',accion:'Si tienes la acción, vender con la confirmación. Corto con stop sobre la mecha.',
+  ev:[[0,'i','Tendencia alcista.'],[18,'i','Rechazo en $104: es una resistencia.'],[28,'i','El precio vuelve hacia la resistencia.'],[33,'w','¡Estrella fugaz! Mecha larga arriba: rechazo de precios altos. ESPERAR la confirmación.'],[34,'s','La vela siguiente cierra más abajo: confirmación. Posible VENTA.'],[44,'h','La caída sigue: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'engb',g:'engulf',m:0,c:'cv',n:'Envolvente alcista',en:'Bullish engulfing',
+  que:'En un soporte, una vela verde grande cubre por completo el cuerpo de la vela roja anterior.',senal:'Los compradores no solo frenaron la caída: la revirtieron en una sola vela. Pesa más si ocurre en un soporte y con volumen.',accion:'Compra al cierre de la envolvente o en la vela siguiente, stop bajo el mínimo de las dos velas.',
+  ev:[[0,'i','Tendencia bajista.'],[16,'i','Rebote en $96: soporte.'],[27,'i','Vuelve hacia el soporte.'],[30,'w','Vela roja pequeña sobre el soporte. ESPERAR.'],[31,'b','¡Envolvente alcista! La vela verde cubre toda la roja: posible COMPRA.'],[40,'h','La subida sigue: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'engs',g:'engulf',m:1,c:'cv',n:'Envolvente bajista',en:'Bearish engulfing',
+  que:'En una resistencia, una vela roja grande cubre por completo el cuerpo de la vela verde anterior.',senal:'Los vendedores revirtieron la subida en una sola vela, justo en la resistencia.',accion:'Si tienes la acción, vender. Corto con stop sobre el máximo de las dos velas.',
+  ev:[[0,'i','Tendencia alcista.'],[16,'i','Rechazo en $104: resistencia.'],[27,'i','Vuelve hacia la resistencia.'],[30,'w','Vela verde pequeña bajo la resistencia. ESPERAR.'],[31,'s','¡Envolvente bajista! La vela roja cubre toda la verde: posible VENTA.'],[40,'h','La caída sigue: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'bulltrap',g:'trap',m:0,c:'tr',n:'Falsa ruptura alcista',en:'Bull trap',
+  que:'El precio supera una resistencia, muchos compran… y enseguida vuelve debajo. Los que compraron quedan atrapados.',senal:'Una ruptura sin volumen que no se sostiene. Cuando el precio vuelve dentro del rango, la ruptura falló.',accion:'Si compraste en la ruptura, sal con tu stop sin dudar. Los operadores avanzados venden en corto con stop sobre el máximo falso.',
+  ev:[[0,'i','Tendencia alcista.'],[12,'i','Resistencia en $100.'],[22,'i','Segundo toque: la resistencia es clara.'],[33,'w','Supera $100, pero con volumen normal, sin fuerza. Cuidado: ESPERAR la confirmación.'],[37,'s','Vuelve debajo de $100: falsa ruptura. Quien compró debe salir. Posible VENTA.'],[44,'h','Pierde el piso del rango: la caída se acelera. MANTENER.'],[52,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'beartrap',g:'trap',m:1,c:'tr',n:'Falsa ruptura bajista',en:'Bear trap',
+  que:'El precio pierde un soporte, muchos venden con miedo… y enseguida vuelve arriba. Los vendedores quedan atrapados.',senal:'Una ruptura sin volumen que no se sostiene. Cuando el precio vuelve dentro del rango, la caída falló.',accion:'No vendas por pánico en la primera ruptura. Cuando el precio recupera el nivel, puede ser una COMPRA con stop bajo el mínimo falso.',
+  ev:[[0,'i','Tendencia bajista.'],[12,'i','Soporte en $100.'],[22,'i','Segundo toque: el soporte es claro.'],[33,'w','Pierde $100, pero sin volumen. No vendas por pánico: ESPERAR.'],[37,'b','Recupera $100: falsa ruptura. Los vendedores quedan atrapados. Posible COMPRA.'],[44,'h','Supera el techo del rango: MANTENER.'],[52,'x','Objetivo alcanzado: tomar ganancias.']]});
 const PEV={i:['Información','#8fd3ff','info'],w:['Esperar','#f5b83d','wait'],b:['Compra','#21c46b','buy'],s:['Venta','#f0465a','sell'],h:['Mantener','#b69cff','hold'],x:['Tomar ganancias','#5fe0c8','exit']};
 const PT={cat:'all',id:'asc',pos:0,play:false,speed:1,acc:0,last:0,hold:0,reto:false,ma:true,score:{ok:0,n:0},asked:{},cache:{}};
 function ptBuild(P){if(PT.cache[P.id])return PT.cache[P.id];const G=PGEO[P.g],mir=P.m?(v=>+(200-v).toFixed(2)):(v=>v),r=tcRng('pat'+P.id),N=60,A=G.a,c=[];
@@ -1026,11 +1097,11 @@ function ptBuild(P){if(PT.cache[P.id])return PT.cache[P.id];const G=PGEO[P.g],mi
   const tag={};A.forEach(a=>{tag[a[0]]=a[2]||'a'});
   const bars=[];let prev=c[0]-.4;for(let i=0;i<N;i++){let cl=c[i]+(tag[i]?0:(r()-.5)*.9);const t=tag[i];
     if(t==='t')cl=c[i]-.35-r()*.3;if(t==='b')cl=c[i]+.35+r()*.3;
-    let o=prev+(r()-.5)*.3,h=Math.max(o,cl)+.15+r()*.45,l=Math.min(o,cl)-.15-r()*.45;if(t==='t')h=c[i];if(t==='b')l=c[i];
+    let o=prev+(r()-.5)*.3,h=Math.max(o,cl)+.15+r()*.45,l=Math.min(o,cl)-.15-r()*.45;if(t==='t')h=c[i];if(t==='b')l=c[i];const ov=G.ov&&G.ov[i];if(ov){o=ov.o;cl=ov.c;h=ov.h;l=ov.l}
     bars.push({o:mir(o),c:mir(cl),h:mir(P.m?l:h),l:mir(P.m?h:l)});prev=cl}
-  const evb=new Set(P.ev.filter(e=>'bsx'.includes(e[1])).map(e=>e[0]));
+  const evb=new Set(P.ev.filter(e=>'bsx'.includes(e[1])).map(e=>e[0]));(G.vs||[]).forEach(i=>evb.add(i));
   bars.forEach((b,i)=>{b.v=Math.round(40+r()*30+(evb.has(i)?70:0)+(i<4?15:0))});
-  const p=G.p,plan={d:P.m?-1:1,i:p.i,e:mir(p.e),sl:mir(p.sl),tp:mir(p.tp)},lines=G.l.map(L=>({a:[L.a[0],mir(L.a[1])],b:[L.b[0],mir(L.b[1])],f:L.f,c:P.m?(L.c==='r'?'s':'r'):L.c}));
+  const p=G.p,plan={d:(p.d||1)*(P.m?-1:1),i:p.i,e:mir(p.e),sl:mir(p.sl),tp:mir(p.tp)},lines=G.l.map(L=>({a:[L.a[0],mir(L.a[1])],b:[L.b[0],mir(L.b[1])],f:L.f,c:P.m?(L.c==='r'?'s':'r'):L.c}));
   return PT.cache[P.id]={bars,plan,lines}}
 const ptPat=()=>PATS.find(p=>p.id===PT.id)||PATS[0];
 function ptThumb(P){const {bars}=ptBuild(P),vs=bars.flatMap(b=>[b.h,b.l]),mn=Math.min(...vs),mx=Math.max(...vs),y=v=>46-(v-mn)/(mx-mn)*42,w=120/bars.length;
@@ -1076,7 +1147,7 @@ function ptUI(){const P=ptPat(),N=60,pos=PT.pos,cur=ptCur(),{plan}=ptBuild(P);
   $('ptmarks').innerHTML=ptEvents().map(e=>`<button type="button" class="ptm${e[0]<=pos?' done':''}" style="left:${e[0]/(N-1)*100}%;--ec:${PEV[e[1]][1]}" data-ptgo="${e[0]}" title="${esc(PEV[e[1]][0])}: ${esc(e[2])}"><span class="sr">Ir a la vela ${e[0]+1}</span></button>`).join('');
   $('ptscore').innerHTML=PT.reto?`${ico('target')}<span>Reto: <b>${PT.score.ok}</b> de <b>${PT.score.n}</b> decisiones correctas</span>`:`${ico('target')}<span>Activa el <b>modo reto</b> y el simulador se detendrá en cada decisión para preguntarte qué harías.</span>`}
 function ptExp(){const P=ptPat(),cc=PCATS.find(c=>c[0]===P.c);$('pttitle').innerHTML=`${esc(P.n)} <small>${esc(P.en)}</small>`;$('ptcat').textContent=cc[1];$('ptcat').style.color=cc[2];
-  const act=P.c==='bc'||P.c==='br'?['Compra al confirmar','#21c46b']:['Venta al confirmar','#f0465a'];
+  const act=ptBuild(P).plan.d>0?['Compra al confirmar','#21c46b']:['Venta al confirmar','#f0465a'];
   $('ptexp').innerHTML=`<div class="pq"><span class="pn">1</span><div><b>¿Qué está sucediendo?</b><p>${esc(P.que)}</p></div></div><div class="pq"><span class="pn">2</span><div><b>¿Qué señal debemos identificar?</b><p>${esc(P.senal)}</p></div></div><div class="pq"><span class="pn">3</span><div><b>¿Qué acción podríamos considerar? <span class="pbadge sm" style="background:${act[1]}">${act[0]}</span></b><p>${esc(P.accion)}</p></div></div>`}
 function ptLoad(id){PT.id=id;PT.asking=false;$('ptask').hidden=true;PT.pos=0;PT.play=false;PT.asked={};$('ptask').hidden=true;ptRenderList();ptExp();ptDraw()}
 function ptStep(d){PT.asking=false;$('ptask').hidden=true;PT.pos=Math.max(0,Math.min(59,PT.pos+d));ptDraw()}
