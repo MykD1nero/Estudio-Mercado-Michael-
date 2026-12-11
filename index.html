@@ -504,6 +504,59 @@ b.num{font-size:inherit!important;line-height:inherit}
 body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
 @media (max-width:600px){.top .shell{gap:8px}.dsel{max-width:150px;font-size:14px;padding:0 8px}}
 @media (max-width:360px){.brand{display:none}.dsel{max-width:130px}}
+/* ===== Escuela de patrones ===== */
+.ptw{display:grid;gap:16px}
+.ptcats{display:flex;flex-wrap:wrap;gap:8px}
+.ptcats button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mute)}
+.ptcats button i{width:8px;height:8px;border-radius:50%}.ptcats button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky)}.ptcats button:focus-visible{outline:3px solid var(--sky)}
+.ptlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ptc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:10px;border-radius:12px;background:var(--s1);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.ptc svg{width:100%;height:46px}.ptc b{font-size:13.5px;line-height:1.25}.ptc small{font-size:11.5px;font-weight:700}
+.ptc:hover{transform:translateY(-2px);border-color:var(--sky)}.ptc[aria-pressed=true]{border-color:var(--sky);background:#8fd3ff14;box-shadow:0 0 0 1px var(--sky) inset}.ptc:focus-visible{outline:3px solid var(--sky)}
+.ptmain{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+.pthead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.pthead h3{font-size:21px}.pthead h3 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:6px}.ptcat{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.ptstat{display:flex;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 8px}.ptstat b{color:var(--ink)}.ptstat .up{color:#6fe3a2}.ptstat .dn{color:#ff8aa9}
+.ptbox{position:relative;border-radius:14px;background:#081d33;border:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+#ptsvg{display:block;width:100%}
+#ptsvg .nw{animation:cgrow .35s ease-out;transform-box:fill-box;transform-origin:bottom}
+@keyframes cgrow{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+#ptsvg .pln{stroke-dasharray:600;animation:draw .8s ease-out}@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+#ptsvg .ping{animation:ping 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.pttip{position:absolute;z-index:3;max-width:260px;padding:10px 12px;border-radius:10px;background:#0a2540f2;border:1px solid var(--line);font-size:12.5px;display:grid;gap:3px;pointer-events:none;box-shadow:0 10px 30px -10px #000}
+.pttip .up{color:#6fe3a2}.pttip .dn{color:#ff8aa9}.pttip .tev{font-weight:600;margin-top:2px}
+.ptask{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,380px);padding:18px;border-radius:14px;background:#0a2540f5;border:1px solid var(--sky);box-shadow:0 20px 50px -10px #000;display:grid;gap:8px;text-align:center}
+.ptask b.up{color:#6fe3a2}.ptask b.dn{color:#ff8aa9}.ptask .btn{justify-self:center}
+.pqo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pqo button{all:unset;cursor:pointer;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--s1);font-weight:700;font-size:14px}.pqo button:hover{border-color:var(--sky)}.pqo button:focus-visible{outline:3px solid var(--sky)}
+.ptprog{position:relative;margin:14px 0 4px;padding-top:4px}
+#ptrange{width:100%;appearance:none;-webkit-appearance:none;height:8px;border-radius:8px;padding:0;min-height:0;border:0;background:linear-gradient(90deg,var(--sky) var(--p,0%),#ffffff18 var(--p,0%));cursor:pointer}
+#ptrange::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--sky)}#ptrange::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sky)}
+.ptmarks{position:relative;height:14px;margin:4px 9px 0}.ptm{all:unset;cursor:pointer;position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ec);opacity:.35}.ptm.done{opacity:1}.ptm:hover{transform:scale(1.4)}.ptm:focus-visible{outline:2px solid #fff}
+.ptctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ptb{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--s1);border:1px solid var(--line)}.ptb svg{width:18px;height:18px}.ptb:hover{border-color:var(--sky)}.ptb:focus-visible{outline:3px solid var(--sky)}
+.ptplay{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#21c46b,#8fd3ff);color:#06231a;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 24px -8px #21c46b99;transition:transform .15s}
+.ptplay svg{width:18px;height:18px}.ptplay:hover{transform:scale(1.04)}.ptplay[aria-pressed=true]{background:linear-gradient(135deg,#f5b83d,#ff8aa9)}.ptplay:focus-visible{outline:3px solid #fff}
+.ptspd{display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:var(--s1);border:1px solid var(--line)}.ptspd span{font-size:12px;color:var(--mute);padding:0 6px}
+.ptspd button,.pttog{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:7px 10px;border-radius:7px;color:var(--mute)}.ptspd button[aria-pressed=true]{background:var(--sky);color:var(--bg)}
+.pttog{border:1px solid var(--line);background:var(--s1)}.pttog[aria-pressed=true]{color:var(--bg);background:#f5b83d;border-color:#f5b83d}.pttog#ptreto[aria-pressed=true]{background:#b69cff;border-color:#b69cff}
+.ptspd button:focus-visible,.pttog:focus-visible{outline:3px solid var(--sky)}
+.ptleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--mute)}.ptleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ptside{display:grid;gap:12px;position:sticky;top:84px}
+.ptevent{padding:16px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--ec,#8fd3ff) 16%,transparent),var(--s1) 70%);border:1px solid color-mix(in srgb,var(--ec,#8fd3ff) 45%,transparent);min-height:120px}
+.ptevent.flash{animation:flash .9s ease-out}@keyframes flash{0%{box-shadow:0 0 0 0 var(--ec)}100%{box-shadow:0 0 0 14px transparent}}
+.peh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.peh small{color:var(--mute)}
+.pbadge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#0a2540}.pbadge.sm{font-size:10.5px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.ptevent p{font-size:15.5px;line-height:1.5}
+.ppl{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--mute)}.ppl b{color:var(--ink)}.ppl .dn b{color:#ff8aa9}.ppl .up b{color:#6fe3a2}
+.ptexp{display:grid;gap:8px}.pq{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+.pn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--sky),#b69cff);color:var(--bg)}
+.pq b{font-size:14.5px}.pq p{font-size:14px;color:#cfdceb;margin-top:3px}
+.ptscore{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:#b69cff14;border:1px solid #b69cff44;font-size:14px}.ptscore .ico{color:#b69cff}
+@media (max-width:1000px){.ptmain{grid-template-columns:minmax(0,1fr)}.ptside{position:static}}
+@media (max-width:640px){.ptlist{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ptc{scroll-snap-align:start}.ptplay{padding:0 16px}.ptspd span{display:none}}
+@media (prefers-reduced-motion:reduce){#ptsvg .nw,#ptsvg .pln,#ptsvg .ping,.ptevent.flash{animation:none}}
+.ptask[hidden],.pttip[hidden]{display:none}
+.ptask{top:auto;bottom:10px;left:10px;transform:none;width:min(calc(100% - 20px),400px);padding:14px;gap:6px}
+.pqo{grid-template-columns:repeat(4,minmax(0,1fr))}.pqo button{padding:9px 6px;font-size:13px;text-align:center}.ptask .note{margin:0}@media (max-width:640px){.pqo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /*@@FIN_RD_CSS@@*/
 </style>
 </head>
@@ -596,6 +649,37 @@ body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:n
     <p class="note">Rendimientos hipotéticos para comparar escenarios. La bolsa no da un rendimiento fijo: hay años de fuertes caídas.</p>
     <div id="cout" aria-live="polite" style="margin-top:16px"></div></div>
     <div><p class="figcap">Crecimiento año por año: total (azul) frente a lo aportado (rosa)</p><div class="fig" style="min-height:380px"><svg id="csvg" role="img" aria-label="Crecimiento del ahorro"></svg></div><div class="mile" id="cmile"></div></div></div></section>
+  <section class="sec" id="patrones" style="padding-top:0"><div class="hd"><div><h2><span class="step alt">Simulador</span>Escuela de patrones: cuándo comprar, vender o esperar</h2></div><p>Elige un patrón y pulsa PLAY: verás cómo se forma vela a vela, qué señal aparece y qué decisión tendría sentido en cada momento. Todos los escenarios usan datos simulados con fines educativos.</p></div>
+    <div class="panel ptw" id="ptwrap">
+      <div class="ptcats" id="ptcats" role="group" aria-label="Tipo de patrón"></div>
+      <div class="ptlist" id="ptlist"></div>
+      <div class="ptmain">
+        <div class="ptchart">
+          <div class="pthead"><div><span class="ptcat" id="ptcat"></span><h3 id="pttitle"></h3></div><span class="demo">Datos simulados · no son cotizaciones reales</span></div>
+          <div class="ptstat" id="ptstat"></div>
+          <div class="ptbox" id="ptbox"><svg id="ptsvg" role="img" aria-label="Gráfico de velas simulado del patrón"></svg><div class="pttip" id="pttip" hidden></div><div class="ptask" id="ptask" hidden aria-live="assertive"></div></div>
+          <div class="ptprog"><input type="range" id="ptrange" min="0" max="59" value="0" aria-label="Avanzar o retroceder por las velas"><div class="ptmarks" id="ptmarks"></div></div>
+          <div class="ptctl">
+            <button type="button" class="ptb" data-ptx="restart" title="Reiniciar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 106-6H7M7 1L4 4l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Reiniciar</span></button>
+            <button type="button" class="ptb" data-ptx="back" title="Vela anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Vela anterior</span></button>
+            <button type="button" class="ptplay" id="ptplay" aria-pressed="false">PLAY</button>
+            <button type="button" class="ptb" data-ptx="fwd" title="Vela siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Vela siguiente</span></button>
+            <div class="ptspd" role="group" aria-label="Velocidad"><span>Velocidad</span><button type="button" data-ptsp="0.5" aria-pressed="false">0.5×</button><button type="button" data-ptsp="1" aria-pressed="true">1×</button><button type="button" data-ptsp="2" aria-pressed="false">2×</button><button type="button" data-ptsp="4" aria-pressed="false">4×</button></div>
+            <span class="tcsp"></span>
+            <button type="button" class="pttog" id="ptma" aria-pressed="true">Promedio 10</button>
+            <button type="button" class="pttog" id="ptreto" aria-pressed="false">Modo reto</button>
+          </div>
+          <p class="note" id="ptnote"></p>
+          <div class="ptleg"><span><i style="background:#21c46b"></i>C = Compra</span><span><i style="background:#f0465a"></i>V = Venta</span><span><i style="background:#b69cff"></i>M = Mantener</span><span><i style="background:#f5b83d"></i>E = Esperar</span><span><i style="background:#5fe0c8"></i>$ = Tomar ganancias</span><span><i style="background:#8fd3ff"></i>• Información</span></div>
+        </div>
+        <aside class="ptside">
+          <div class="ptevent" id="ptevent"></div>
+          <div class="ptexp" id="ptexp"></div>
+          <div class="ptscore" id="ptscore"></div>
+          <p class="note">Recuerda: un patrón no garantiza nada. Por eso cada plan tiene un stop: si el precio va en contra, la pérdida queda limitada.</p>
+        </aside>
+      </div>
+    </div></section>
   <section class="sec" style="padding-top:0"><details class="panel" id="bk"><summary style="cursor:pointer;font-weight:600">Copia de seguridad de tus datos (diario y calculadoras)</summary>
     <p class="note" style="margin:10px 0">Tus datos viven en este navegador. Copia el texto y guárdalo en una nota; para recuperarlo en otro equipo, pégalo aquí y toca Restaurar.</p>
     <textarea id="bktxt" rows="4" aria-label="Copia de seguridad"></textarea>
@@ -867,6 +951,170 @@ function loadGT(){if(window._gtl){return}window._gtl=1;window.gtInit=()=>{try{ne
 function setLang(l){store.set('ddm.lang.v1',l);if(l==='es'){gtCookie('/es/es');langUI('es');if(window._gtl||document.documentElement.classList.contains('translated-ltr'))location.reload();return}
   gtCookie('/es/en');langUI('en');if(window._gtl){const sel=document.querySelector('#gt_el select');if(sel){sel.value='en';sel.dispatchEvent(new Event('change'))}}else loadGT()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+/* ---------- pattern school: simulated scenarios (illustrative data, not real quotes) ---------- */
+const PGEO={
+ asc:{a:[[0,88],[6,93],[12,100,'t'],[17,94,'b'],[22,100,'t'],[27,96.5,'b'],[32,100,'t'],[36,98.3,'b'],[39,99.8],[41,102.2],[44,101.2],[50,104.6],[53,104],[57,106.4],[59,107.4]],
+  l:[{a:[12,100],b:[42,100],f:22,c:'r'},{a:[17,94],b:[40,99.3],f:27,c:'s'}],p:{d:1,i:41,e:101.6,sl:97.6,tp:106}},
+ wedge:{a:[[0,88],[7,95],[14,101,'t'],[18,95.6,'b'],[22,99.8,'t'],[26,95.9,'b'],[30,98.9,'t'],[33,96.3,'b'],[35,97.6],[37,99.6],[40,99],[46,102],[50,101.5],[56,104.8],[59,105.6]],
+  l:[{a:[14,101],b:[37,98.1],f:22,c:'r'},{a:[18,95.6],b:[37,96.6],f:26,c:'s'}],p:{d:1,i:37,e:99.3,sl:95.6,tp:104.5}},
+ flag:{a:[[0,89],[4,91],[10,102,'t'],[13,99,'b'],[17,101.2,'t'],[20,98,'b'],[24,100.3,'t'],[27,97.2,'b'],[29,98.8],[31,101.4],[34,100.9],[42,104.8],[46,104.2],[53,108.3],[59,109.5]],
+  l:[{a:[10,102],b:[30,99.7],f:17,c:'r'},{a:[13,99],b:[30,96.6],f:20,c:'s'}],p:{d:1,i:31,e:101,sl:96.8,tp:108}},
+ sym:{a:[[0,86],[5,92],[10,100,'t'],[14,93,'b'],[20,98.8,'t'],[24,94.7,'b'],[30,97.8,'t'],[33,95.9,'b'],[35,98.9],[38,98.4],[44,101.6],[48,101],[55,104.3],[59,105.2]],
+  l:[{a:[10,100],b:[37,97.1],f:20,c:'r'},{a:[14,93],b:[37,96.7],f:24,c:'s'}],p:{d:1,i:35,e:98.6,sl:95.5,tp:104}},
+ dbl:{a:[[0,108],[5,104],[10,96],[14,92,'b'],[18,96],[21,98.5,'t'],[25,95],[29,92.2,'b'],[33,95.6],[36,98],[38,99.8],[41,99.1],[46,102],[50,101.6],[56,105.3],[59,106]],
+  l:[{a:[14,92],b:[30,92],f:29,c:'s'},{a:[21,98.5],b:[42,98.5],f:25,c:'r'}],p:{d:1,i:38,e:99.4,sl:95.8,tp:105}},
+ tri:{a:[[0,108],[5,100],[10,92,'b'],[16,97.5,'t'],[22,92.1,'b'],[28,97.5,'t'],[34,92.2,'b'],[38,96.6],[40,98.6],[43,98],[48,100.6],[52,100.2],[57,103.6],[59,104.2]],
+  l:[{a:[10,92],b:[35,92],f:22,c:'s'},{a:[16,97.5],b:[42,97.5],f:28,c:'r'}],p:{d:1,i:40,e:98.2,sl:94.8,tp:103.5}},
+ ihs:{a:[[0,110],[5,103],[10,95,'b'],[15,99.5,'t'],[21,91.5,'b'],[27,99.6,'t'],[33,95.4,'b'],[38,99.2],[41,100.8],[44,100.1],[50,103.6],[53,103.1],[57,107.6],[59,108.2]],
+  l:[{a:[15,99.5],b:[43,99.5],f:27,c:'r'}],p:{d:1,i:41,e:100.4,sl:96.8,tp:107.5}},
+ fwedge:{a:[[0,111],[2,108,'t'],[6,104,'b'],[14,104,'t'],[18,99,'b'],[26,101.5,'t'],[28,96.5,'b'],[34,100,'t'],[35,95.8,'b'],[37,98.6],[38,101],[41,100.3],[47,103.2],[51,102.8],[56,106.7],[59,107.6]],
+  l:[{a:[2,108],b:[37,99.4],f:14,c:'r'},{a:[6,104],b:[37,95.6],f:18,c:'s'}],p:{d:1,i:38,e:100.8,sl:96.6,tp:106.5}}};
+const PCATS=[['bc','Continuación alcista','#21c46b'],['sc','Continuación bajista','#f0465a'],['br','Giro alcista','#21c46b'],['sr','Giro bajista','#f0465a']];
+const PATS=[
+ {id:'asc',g:'asc',m:0,c:'bc',n:'Triángulo ascendente',en:'Ascending triangle',
+  que:'Después de una subida, el precio choca varias veces con el mismo techo (resistencia) mientras sus mínimos son cada vez más altos.',senal:'Los mínimos crecientes muestran compradores impacientes. La señal llega cuando una vela cierra por encima del techo, mejor con volumen alto.',accion:'Compra al romper el techo, stop debajo del último mínimo y objetivo igual a la altura del triángulo. Antes de la ruptura: esperar.',
+  ev:[[0,'i','El precio viene subiendo: la tendencia de fondo es alcista.'],[12,'i','Primer choque con $100: aparecen vendedores. Puede ser una resistencia.'],[22,'i','Segundo toque en $100 con un mínimo más alto: se dibuja un triángulo ascendente.'],[32,'w','Tercer toque. Todavía no hay ruptura: esperar, no adivinar.'],[36,'w','Los mínimos siguen subiendo y el triángulo se estrecha: la presión compradora crece.'],[41,'b','El precio acaba de superar la resistencia con volumen alto: posible COMPRA. Stop bajo el último mínimo.'],[47,'h','La resistencia rota ahora sostiene el precio: MANTENER y no mover el stop.'],[57,'x','Llegó al objetivo (la altura del triángulo): tomar ganancias.']]},
+ {id:'bwedge',g:'wedge',m:0,c:'bc',n:'Cuña alcista',en:'Bullish wedge',
+  que:'Tras una subida, el precio retrocede dentro de dos líneas que bajan y se van juntando: los vendedores pierden fuerza.',senal:'Cada caída es más corta. La señal es el cierre por encima de la línea superior de la cuña.',accion:'Compra en la ruptura de la línea superior, stop bajo el último mínimo de la cuña y objetivo hacia el máximo anterior o más.',
+  ev:[[0,'i','Tendencia alcista: los compradores mandan.'],[14,'i','Máximo y comienza un retroceso: es normal descansar después de subir.'],[22,'i','Máximo más bajo y mínimo casi igual: las líneas convergen, se forma una cuña.'],[30,'w','El rango se estrecha. Sin ruptura todavía: ESPERAR.'],[37,'b','Ruptura de la línea superior: el retroceso terminó. Posible COMPRA.'],[46,'h','El precio retoma la subida: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'bflag',g:'flag',m:0,c:'bc',n:'Bandera alcista',en:'Bull flag',
+  que:'Una subida fuerte (el mástil) seguida de una pausa corta en un canal que baja un poco (la bandera).',senal:'La pausa ocurre con poco volumen. La señal es la ruptura del canal hacia arriba con volumen.',accion:'Compra en la ruptura, stop bajo el canal y objetivo cercano a la altura del mástil.',
+  ev:[[0,'i','Empieza un impulso fuerte.'],[10,'i','Mástil completo: subió muy rápido. Ahora suele haber pausa.'],[17,'i','El precio retrocede en un canal estrecho y ordenado: es la bandera.'],[24,'w','La bandera sigue. Comprar aquí es adivinar: ESPERAR la ruptura.'],[31,'b','Rompe la bandera hacia arriba con volumen: posible COMPRA.'],[42,'h','Nuevo máximo: la tendencia continúa, MANTENER.'],[53,'x','Recorrió casi lo mismo que el mástil: tomar ganancias.']]},
+ {id:'bsym',g:'sym',m:0,c:'bc',n:'Triángulo simétrico alcista',en:'Bullish symmetrical triangle',
+  que:'En una tendencia alcista, máximos más bajos y mínimos más altos forman un triángulo que se cierra: el mercado duda.',senal:'Como la tendencia previa es alcista, se espera ruptura hacia arriba, pero hay que verla: un cierre fuera del triángulo.',accion:'Compra al romper el lado superior, stop bajo el lado inferior y objetivo con la altura inicial del triángulo.',
+  ev:[[0,'i','Tendencia alcista previa.'],[10,'i','Máximo y retroceso.'],[20,'i','Máximo más bajo y mínimo más alto: el precio se comprime.'],[30,'w','La compresión continúa. Puede salir para cualquier lado: ESPERAR.'],[35,'b','Sale por arriba con volumen: la tendencia previa gana. Posible COMPRA.'],[44,'h','Sigue subiendo: MANTENER.'],[55,'x','Objetivo cumplido: tomar ganancias.']]},
+ {id:'dsc',g:'asc',m:1,c:'sc',n:'Triángulo descendente',en:'Descending triangle',
+  que:'Después de una caída, el precio rebota varias veces en el mismo piso (soporte) pero cada rebote es más bajo.',senal:'Máximos decrecientes: los vendedores presionan. La señal es el cierre por debajo del piso.',accion:'Si tienes la acción, vender al perder el soporte. Los operadores avanzados abren un corto con stop sobre el último máximo.',
+  ev:[[0,'i','El precio viene bajando: tendencia bajista.'],[12,'i','Primer rebote en $100: aparecen compradores. Posible soporte.'],[22,'i','Segundo toque en $100 con un máximo más bajo: triángulo descendente.'],[32,'w','Tercer toque. Sin ruptura aún: ESPERAR.'],[36,'w','Los máximos siguen bajando: la presión vendedora crece.'],[41,'s','Pierde el soporte con volumen: posible VENTA. Stop sobre el último máximo.'],[47,'h','El viejo soporte ahora es techo: MANTENER la posición vendida.'],[57,'x','Objetivo alcanzado: cerrar la venta y tomar ganancias.']]},
+ {id:'swedge',g:'wedge',m:1,c:'sc',n:'Cuña bajista',en:'Bearish wedge',
+  que:'Tras una caída, el precio rebota dentro de dos líneas que suben y se juntan: un rebote débil.',senal:'Cada subida es más corta. La señal es el cierre por debajo de la línea inferior.',accion:'Vender o abrir corto al romper la línea inferior, stop sobre el último máximo de la cuña.',
+  ev:[[0,'i','Tendencia bajista.'],[14,'i','Mínimo y empieza un rebote.'],[22,'i','Las líneas convergen hacia arriba: cuña bajista.'],[30,'w','El rebote pierde fuerza. ESPERAR la ruptura.'],[37,'s','Rompe la línea inferior: el rebote terminó. Posible VENTA.'],[46,'h','La caída continúa: MANTENER.'],[56,'x','Objetivo cumplido: cerrar y tomar ganancias.']]},
+ {id:'sflag',g:'flag',m:1,c:'sc',n:'Bandera bajista',en:'Bear flag',
+  que:'Una caída fuerte seguida de un rebote corto en un canal que sube un poco.',senal:'El rebote ocurre con poco volumen. La señal es la ruptura del canal hacia abajo.',accion:'Vender o abrir corto al romper el canal, stop sobre el canal y objetivo cercano a la altura del mástil.',
+  ev:[[0,'i','Empieza una caída fuerte.'],[10,'i','Mástil completo: cayó muy rápido.'],[17,'i','Rebote ordenado en un canal estrecho: bandera bajista.'],[24,'w','Comprar aquí sería ir contra la tendencia. ESPERAR.'],[31,'s','Rompe la bandera hacia abajo: posible VENTA.'],[42,'h','Nuevo mínimo: MANTENER.'],[53,'x','Recorrió lo mismo que el mástil: tomar ganancias.']]},
+ {id:'ssym',g:'sym',m:1,c:'sc',n:'Triángulo simétrico bajista',en:'Bearish symmetrical triangle',
+  que:'En una tendencia bajista, el precio se comprime entre máximos más bajos y mínimos más altos.',senal:'La tendencia previa es bajista: se espera ruptura hacia abajo, pero hay que confirmarla con un cierre fuera.',accion:'Vender o abrir corto al perder el lado inferior, stop sobre el lado superior.',
+  ev:[[0,'i','Tendencia bajista previa.'],[10,'i','Mínimo y rebote.'],[20,'i','El precio se comprime: el mercado duda.'],[30,'w','Puede salir para cualquier lado: ESPERAR.'],[35,'s','Sale por abajo con volumen: posible VENTA.'],[44,'h','Sigue bajando: MANTENER.'],[55,'x','Objetivo cumplido: tomar ganancias.']]},
+ {id:'dbot',g:'dbl',m:0,c:'br',n:'Doble suelo',en:'Double bottom',
+  que:'Tras una caída, el precio toca dos veces el mismo mínimo y rebota: los vendedores no logran bajarlo más.',senal:'La confirmación llega cuando el precio supera el máximo entre los dos suelos (la línea cuello).',accion:'Compra al romper la línea cuello, stop bajo la mitad del patrón o bajo los suelos, objetivo igual a la altura del patrón.',
+  ev:[[0,'i','Tendencia bajista: todavía no hay motivo para comprar.'],[14,'i','Primer suelo y rebote.'],[21,'i','El rebote se frena: esta zona será la línea cuello.'],[29,'w','Segundo suelo en el mismo nivel: posible doble suelo. Aún sin confirmar: ESPERAR.'],[38,'b','Supera la línea cuello: se confirma el cambio de tendencia. Posible COMPRA.'],[41,'h','Vuelve a probar la línea cuello y la respeta: MANTENER.'],[56,'x','Objetivo (la altura del patrón) alcanzado: tomar ganancias.']]},
+ {id:'tbot',g:'tri',m:0,c:'br',n:'Triple suelo',en:'Triple bottom',
+  que:'El precio prueba tres veces el mismo piso sin romperlo: los compradores defienden ese nivel.',senal:'La señal es el cierre por encima de los máximos entre los suelos.',accion:'Compra en la ruptura, stop bajo el último suelo y objetivo con la altura del patrón.',
+  ev:[[0,'i','Tendencia bajista.'],[10,'i','Primer suelo.'],[22,'i','Segundo suelo en el mismo nivel: hay soporte.'],[34,'w','Tercer suelo: los vendedores se agotan, pero falta confirmación. ESPERAR.'],[40,'b','Rompe la resistencia: posible COMPRA.'],[48,'h','Tendencia nueva al alza: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'ihs',g:'ihs',m:0,c:'br',n:'Hombro-cabeza-hombro invertido',en:'Inverse head and shoulders',
+  que:'Tres mínimos: el del centro (la cabeza) más profundo que los laterales (los hombros). Es un giro de bajista a alcista.',senal:'La confirmación es el cierre sobre la línea cuello que une los máximos intermedios.',accion:'Compra al romper la línea cuello, stop bajo el hombro derecho y objetivo con la distancia de la cabeza a la línea cuello.',
+  ev:[[0,'i','Tendencia bajista.'],[10,'i','Hombro izquierdo.'],[21,'i','Nuevo mínimo más profundo: la cabeza.'],[27,'i','El rebote llega al mismo nivel que antes: se dibuja la línea cuello.'],[33,'w','Hombro derecho: un mínimo más alto que la cabeza. ESPERAR la ruptura.'],[41,'b','Supera la línea cuello: posible COMPRA.'],[50,'h','La tendencia cambió: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'fwedge',g:'fwedge',m:0,c:'br',n:'Cuña descendente',en:'Falling wedge',
+  que:'Una caída dentro de dos líneas que bajan y se juntan: cada nuevo mínimo cae menos que el anterior.',senal:'La venta pierde fuerza. La señal es el cierre por encima de la línea superior.',accion:'Compra en la ruptura, stop bajo el último mínimo y objetivo en el inicio de la cuña.',
+  ev:[[0,'i','Tendencia bajista.'],[14,'i','Las caídas son cada vez más cortas.'],[18,'i','Las dos líneas convergen: cuña descendente.'],[28,'w','Nuevo mínimo, pero más corto: la venta se agota. ESPERAR.'],[38,'b','Rompe la línea superior: posible COMPRA.'],[47,'h','La subida se sostiene: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'dtop',g:'dbl',m:1,c:'sr',n:'Doble techo',en:'Double top',
+  que:'Tras una subida, el precio choca dos veces con el mismo máximo y cae: los compradores no pueden superarlo.',senal:'La confirmación es el cierre por debajo del mínimo entre los dos techos (la línea cuello).',accion:'Si tienes la acción, vender al perder la línea cuello. Corto con stop sobre la mitad del patrón.',
+  ev:[[0,'i','Tendencia alcista.'],[14,'i','Primer techo y retroceso.'],[21,'i','El retroceso se frena: aquí está la línea cuello.'],[29,'w','Segundo techo en el mismo nivel: posible doble techo. ESPERAR la confirmación.'],[38,'s','Pierde la línea cuello: posible VENTA.'],[41,'h','Rebota hasta la línea cuello y la respeta como techo: MANTENER.'],[56,'x','Objetivo alcanzado: cerrar y tomar ganancias.']]},
+ {id:'ttop',g:'tri',m:1,c:'sr',n:'Triple techo',en:'Triple top',
+  que:'Tres intentos fallidos de superar el mismo máximo: los vendedores defienden ese nivel.',senal:'La señal es el cierre por debajo de los mínimos entre los techos.',accion:'Vender o abrir corto al perder el soporte, stop sobre el último techo.',
+  ev:[[0,'i','Tendencia alcista.'],[10,'i','Primer techo.'],[22,'i','Segundo techo: hay resistencia.'],[34,'w','Tercer techo: los compradores se agotan. ESPERAR la ruptura.'],[40,'s','Pierde el soporte: posible VENTA.'],[48,'h','Tendencia nueva a la baja: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'hs',g:'ihs',m:1,c:'sr',n:'Hombro-cabeza-hombro',en:'Head and shoulders',
+  que:'Tres máximos: el del centro (la cabeza) más alto que los laterales. Es un giro de alcista a bajista.',senal:'La confirmación es el cierre por debajo de la línea cuello.',accion:'Si tienes la acción, vender al perder la línea cuello. Corto con stop sobre el hombro derecho.',
+  ev:[[0,'i','Tendencia alcista.'],[10,'i','Hombro izquierdo.'],[21,'i','Nuevo máximo más alto: la cabeza.'],[27,'i','Cae al mismo nivel que antes: se dibuja la línea cuello.'],[33,'w','Hombro derecho más bajo que la cabeza: la subida se debilita. ESPERAR.'],[41,'s','Pierde la línea cuello: posible VENTA.'],[50,'h','La tendencia cambió: MANTENER.'],[57,'x','Objetivo alcanzado: tomar ganancias.']]},
+ {id:'rwedge',g:'fwedge',m:1,c:'sr',n:'Cuña ascendente',en:'Rising wedge',
+  que:'Una subida dentro de dos líneas que suben y se juntan: cada nuevo máximo sube menos que el anterior.',senal:'La compra pierde fuerza. La señal es el cierre por debajo de la línea inferior.',accion:'Vender o abrir corto en la ruptura, stop sobre el último máximo.',
+  ev:[[0,'i','Tendencia alcista.'],[14,'i','Las subidas son cada vez más cortas.'],[18,'i','Las líneas convergen: cuña ascendente.'],[28,'w','Nuevo máximo, pero corto: la compra se agota. ESPERAR.'],[38,'s','Rompe la línea inferior: posible VENTA.'],[47,'h','La caída se sostiene: MANTENER.'],[56,'x','Objetivo alcanzado: tomar ganancias.']]}];
+const PEV={i:['Información','#8fd3ff','info'],w:['Esperar','#f5b83d','wait'],b:['Compra','#21c46b','buy'],s:['Venta','#f0465a','sell'],h:['Mantener','#b69cff','hold'],x:['Tomar ganancias','#5fe0c8','exit']};
+const PT={cat:'all',id:'asc',pos:0,play:false,speed:1,acc:0,last:0,hold:0,reto:false,ma:true,score:{ok:0,n:0},asked:{},cache:{}};
+function ptBuild(P){if(PT.cache[P.id])return PT.cache[P.id];const G=PGEO[P.g],mir=P.m?(v=>+(200-v).toFixed(2)):(v=>v),r=tcRng('pat'+P.id),N=60,A=G.a,c=[];
+  for(let k=0;k<A.length-1;k++){const [i0,p0]=A[k],[i1,p1]=A[k+1];for(let i=i0;i<i1;i++)c[i]=p0+(p1-p0)*(i-i0)/(i1-i0)}c[N-1]=A[A.length-1][1];
+  const tag={};A.forEach(a=>{tag[a[0]]=a[2]||'a'});
+  const bars=[];let prev=c[0]-.4;for(let i=0;i<N;i++){let cl=c[i]+(tag[i]?0:(r()-.5)*.9);const t=tag[i];
+    if(t==='t')cl=c[i]-.35-r()*.3;if(t==='b')cl=c[i]+.35+r()*.3;
+    let o=prev+(r()-.5)*.3,h=Math.max(o,cl)+.15+r()*.45,l=Math.min(o,cl)-.15-r()*.45;if(t==='t')h=c[i];if(t==='b')l=c[i];
+    bars.push({o:mir(o),c:mir(cl),h:mir(P.m?l:h),l:mir(P.m?h:l)});prev=cl}
+  const evb=new Set(P.ev.filter(e=>'bsx'.includes(e[1])).map(e=>e[0]));
+  bars.forEach((b,i)=>{b.v=Math.round(40+r()*30+(evb.has(i)?70:0)+(i<4?15:0))});
+  const p=G.p,plan={d:P.m?-1:1,i:p.i,e:mir(p.e),sl:mir(p.sl),tp:mir(p.tp)},lines=G.l.map(L=>({a:[L.a[0],mir(L.a[1])],b:[L.b[0],mir(L.b[1])],f:L.f,c:P.m?(L.c==='r'?'s':'r'):L.c}));
+  return PT.cache[P.id]={bars,plan,lines}}
+const ptPat=()=>PATS.find(p=>p.id===PT.id)||PATS[0];
+function ptThumb(P){const {bars}=ptBuild(P),vs=bars.flatMap(b=>[b.h,b.l]),mn=Math.min(...vs),mx=Math.max(...vs),y=v=>46-(v-mn)/(mx-mn)*42,w=120/bars.length;
+  return `<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true">${bars.map((b,i)=>{const up=b.c>=b.o,x=i*w+w/2;return `<path d="M${x.toFixed(1)} ${y(b.h).toFixed(1)}V${y(b.l).toFixed(1)}" stroke="${up?'#21c46b':'#f0465a'}" stroke-width=".7"/><rect x="${(x-w*.32).toFixed(1)}" y="${y(Math.max(b.o,b.c)).toFixed(1)}" width="${(w*.64).toFixed(1)}" height="${Math.max(.6,Math.abs(y(b.o)-y(b.c))).toFixed(1)}" fill="${up?'#21c46b':'#f0465a'}"/>`}).join('')}</svg>`}
+function ptRenderList(){const box=$('ptlist');if(!box)return;const L=PATS.filter(p=>PT.cat==='all'||p.c===PT.cat);
+  box.innerHTML=L.map(p=>{const cc=PCATS.find(c=>c[0]===p.c);return `<button type="button" class="ptc" data-pt="${p.id}" aria-pressed="${p.id===PT.id}">${ptThumb(p)}<b>${esc(p.n)}</b><small style="color:${cc[2]}">${esc(cc[1])}</small></button>`}).join('');
+  document.querySelectorAll('[data-ptcat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ptcat===PT.cat))}
+function ptEvents(){return ptPat().ev}
+function ptCur(){const E=ptEvents().filter(e=>e[0]<=PT.pos);return E[E.length-1]}
+function ptDraw(){const svg=$('ptsvg'),box=$('ptbox');if(!svg||!box)return;const P=ptPat(),{bars,plan,lines}=ptBuild(P),N=bars.length,pos=PT.pos;
+  const W=Math.max(320,box.clientWidth),H=innerWidth<640?300:400,R=W<500?48:58,L=8,T=16,VH=H*.16,B=26,ph=H-T-B-VH-8;
+  const all=bars.flatMap(b=>[b.h,b.l]).concat([plan.sl,plan.tp]),mn=Math.min(...all)-.6,mx=Math.max(...all)+.6,X=i=>L+(i+.5)*(W-L-R)/N,Y=v=>T+(mx-v)/(mx-mn)*ph,bw=Math.max(2,(W-L-R)/N*.62);
+  let o=`<rect x="${X(pos)+ (W-L-R)/N/2}" y="${T}" width="${Math.max(0,W-R-X(pos)-(W-L-R)/N/2)}" height="${ph}" fill="url(#pthatch)" opacity=".5"/>`;
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;o+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#ffffff10"/><text x="${W-R+6}" y="${Y(v)+4}" font-size="11" fill="#a3bbd4">$${v.toFixed(1)}</text>`}
+  // lines
+  lines.filter(l=>pos>=l.f).forEach(l=>{const end=Math.min(l.b[0],pos),t=(end-l.a[0])/(l.b[0]-l.a[0]),yv=l.a[1]+(l.b[1]-l.a[1])*t;o+=`<path d="M${X(l.a[0])} ${Y(l.a[1])}L${X(end)} ${Y(yv)}" stroke="${l.c==='r'?'#ff8aa9':'#7fe0a8'}" stroke-width="2" class="pln"/>`});
+  // plan
+  if(pos>=plan.i&&!(PT.asking&&pos===plan.i)){const x0=X(plan.i),x1=W-R;o+=`<rect x="${x0}" y="${Math.min(Y(plan.e),Y(plan.tp))}" width="${x1-x0}" height="${Math.abs(Y(plan.tp)-Y(plan.e))}" fill="#21c46b" opacity=".08"/><rect x="${x0}" y="${Math.min(Y(plan.e),Y(plan.sl))}" width="${x1-x0}" height="${Math.abs(Y(plan.sl)-Y(plan.e))}" fill="#f0465a" opacity=".08"/>`;
+    [['Entrada',plan.e,'#8fd3ff'],['Stop',plan.sl,'#f0465a'],['Objetivo',plan.tp,'#21c46b']].forEach(([n,v,c])=>{o+=`<path d="M${x0} ${Y(v)}H${x1}" stroke="${c}" stroke-dasharray="5 4" stroke-width="1.4"/><rect x="${x1+2}" y="${Y(v)-9}" width="${R-4}" height="18" rx="4" fill="${c}"/><text x="${x1+R/2}" y="${Y(v)+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a2540">${n==='Entrada'?'Entrada':n==='Stop'?'Stop':'Obj.'}</text>`})}
+  // MA10
+  if(PT.ma){const m=[];for(let i=9;i<=pos;i++){let s=0;for(let k=i-9;k<=i;k++)s+=bars[k].c;m.push([i,s/10])}if(m.length>1)o+=`<path d="M${m.map(([i,v])=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="#f5b83d" stroke-width="1.6" opacity=".9"/>`}
+  // candles + volume
+  const vmax=Math.max(...bars.map(b=>b.v)),vy=H-B;
+  for(let i=0;i<=pos;i++){const b=bars[i],up=b.c>=b.o,col=up?'#21c46b':'#f0465a',x=X(i);o+=`<g class="${i===pos&&PT.play?'nw':''}"><path d="M${x} ${Y(b.h)}V${Y(b.l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-bw/2}" y="${Y(Math.max(b.o,b.c))}" width="${bw}" height="${Math.max(1.2,Math.abs(Y(b.o)-Y(b.c)))}" rx="1" fill="${col}"/><rect x="${x-bw/2}" y="${vy-b.v/vmax*VH}" width="${bw}" height="${b.v/vmax*VH}" fill="${col}" opacity=".35"/></g>`}
+  // event markers
+  const cur=ptCur();ptEvents().filter(e=>e[0]<=pos&&e[1]!=='i'&&!(PT.asking&&e[0]===pos)).forEach(e=>{const [i,k]=e,b=bars[i],[lab,col]=PEV[k],dn=(k==='s')||(k==='x'&&plan.d===1),y=dn?Y(b.h)-14:Y(b.l)+14,isC=cur&&cur[0]===i;
+    o+=`<g class="pmk${isC?' on':''}"><circle cx="${X(i)}" cy="${y}" r="${isC?11:8}" fill="${col}" opacity="${isC?1:.8}"/><text x="${X(i)}" y="${y+4}" text-anchor="middle" font-size="${isC?11:9}" font-weight="800" fill="#0a2540">${{w:'E',b:'C',s:'V',h:'M',x:'$'}[k]}</text>${isC?`<circle cx="${X(i)}" cy="${y}" r="11" fill="none" stroke="${col}" class="ping"/>`:''}</g>`});
+  ptEvents().filter(e=>e[0]<=pos&&e[1]==='i').forEach(e=>{o+=`<circle cx="${X(e[0])}" cy="${T+4}" r="3.5" fill="#8fd3ff" opacity=".7"/>`});
+  const lc=bars[pos];o+=`<path d="M${L} ${Y(lc.c)}H${W-R}" stroke="#ffffff40" stroke-dasharray="2 3"/><rect x="${W-R+2}" y="${Y(lc.c)-9}" width="${R-4}" height="18" rx="4" fill="#f4f8fc"/><text x="${W-R/2}" y="${Y(lc.c)+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a2540">${lc.c.toFixed(2)}</text>`;
+  o+=`<line id="ptx" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#ffffff55" stroke-dasharray="3 3" visibility="hidden"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  svg.innerHTML=`<defs><pattern id="pthatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#ffffff0d" stroke-width="4"/></pattern></defs>${o}<text x="${W-R-6}" y="${T+ph-6}" text-anchor="end" font-size="11" fill="#a3bbd480">Datos simulados</text>`;
+  PT.geo={X,N,W,L,R};ptUI()}
+function ptUI(){const P=ptPat(),N=60,pos=PT.pos,cur=ptCur(),{plan}=ptBuild(P);
+  $('ptrange').max=N-1;$('ptrange').value=pos;$('ptrange').style.setProperty('--p',pos/(N-1)*100+'%');
+  $('ptplay').innerHTML=PT.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/></svg>PAUSA':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>'+(pos>=N-1?'REPETIR':'PLAY');
+  $('ptplay').setAttribute('aria-pressed',PT.play);
+  $('ptnote').textContent=`Vela ${pos+1} de ${N} · ${Math.round((pos+1)/N*100)}% · faltan ${N-1-pos} velas`;
+  const last=ptBuild(P).bars[pos],chg=(last.c-ptBuild(P).bars[0].c)/ptBuild(P).bars[0].c*100;
+  $('ptstat').innerHTML=`<span>Precio <b>$${last.c.toFixed(2)}</b></span><span class="${chg>=0?'up':'dn'}">${chg>=0?'+':''}${chg.toFixed(1)}% desde el inicio</span>`;
+  if(PT.asking){$('ptevent').style.setProperty('--ec','#b69cff');$('ptevent').innerHTML='<div class="peh"><span class="pbadge" style="background:#b69cff">Tu turno</span><small>Vela '+(pos+1)+'</small></div><p>Decide antes de ver la explicación: ¿comprar, vender, mantener o esperar?</p>'}else{const ev=cur?PEV[cur[1]]:PEV.i;$('ptevent').style.setProperty('--ec',ev[1]);
+  $('ptevent').innerHTML=cur?`<div class="peh"><span class="pbadge" style="background:${ev[1]}">${esc(ev[0])}</span><small>Vela ${cur[0]+1}</small></div><p>${esc(cur[2])}</p>${pos>=plan.i?`<div class="ppl"><span>Entrada <b>$${plan.e.toFixed(2)}</b></span><span class="dn">Stop <b>$${plan.sl.toFixed(2)}</b></span><span class="up">Objetivo <b>$${plan.tp.toFixed(2)}</b></span></div>`:''}`:'<p class="note">Pulsa PLAY y observa cómo se forma el patrón.</p>'}
+  $('ptmarks').innerHTML=ptEvents().map(e=>`<button type="button" class="ptm${e[0]<=pos?' done':''}" style="left:${e[0]/(N-1)*100}%;--ec:${PEV[e[1]][1]}" data-ptgo="${e[0]}" title="${esc(PEV[e[1]][0])}: ${esc(e[2])}"><span class="sr">Ir a la vela ${e[0]+1}</span></button>`).join('');
+  $('ptscore').innerHTML=PT.reto?`${ico('target')}<span>Reto: <b>${PT.score.ok}</b> de <b>${PT.score.n}</b> decisiones correctas</span>`:`${ico('target')}<span>Activa el <b>modo reto</b> y el simulador se detendrá en cada decisión para preguntarte qué harías.</span>`}
+function ptExp(){const P=ptPat(),cc=PCATS.find(c=>c[0]===P.c);$('pttitle').innerHTML=`${esc(P.n)} <small>${esc(P.en)}</small>`;$('ptcat').textContent=cc[1];$('ptcat').style.color=cc[2];
+  const act=P.c==='bc'||P.c==='br'?['Compra al confirmar','#21c46b']:['Venta al confirmar','#f0465a'];
+  $('ptexp').innerHTML=`<div class="pq"><span class="pn">1</span><div><b>¿Qué está sucediendo?</b><p>${esc(P.que)}</p></div></div><div class="pq"><span class="pn">2</span><div><b>¿Qué señal debemos identificar?</b><p>${esc(P.senal)}</p></div></div><div class="pq"><span class="pn">3</span><div><b>¿Qué acción podríamos considerar? <span class="pbadge sm" style="background:${act[1]}">${act[0]}</span></b><p>${esc(P.accion)}</p></div></div>`}
+function ptLoad(id){PT.id=id;PT.asking=false;$('ptask').hidden=true;PT.pos=0;PT.play=false;PT.asked={};$('ptask').hidden=true;ptRenderList();ptExp();ptDraw()}
+function ptStep(d){PT.asking=false;$('ptask').hidden=true;PT.pos=Math.max(0,Math.min(59,PT.pos+d));ptDraw()}
+function ptAsk(e){const [i,k]=e,opts=[['b','Comprar'],['s','Vender'],['h','Mantener'],['w','Esperar']];if(k==='x')opts.splice(2,0,['x','Tomar ganancias']);
+  const a=$('ptask');a.hidden=false;a.innerHTML=`<b>¿Qué harías ahora?</b><p class="note">Mira la última vela, las líneas y el volumen.</p><div class="pqo">${opts.map(([c,t])=>`<button type="button" data-ptans="${c}">${t}</button>`).join('')}</div>`;a.dataset.k=k;PT.asked[i]=1;PT.asking=true;ptDraw()}
+function ptTick(t){if(!PT.play){PT.raf=0;return}const dt=t-(PT.last||t);PT.last=t;
+  if(PT.hold>0){PT.hold-=dt;PT.raf=requestAnimationFrame(ptTick);return}
+  PT.acc+=dt*PT.speed;const step=420;
+  if(PT.acc>=step){PT.acc=0;if(PT.pos>=59){PT.play=false;ptUI();PT.raf=0;return}PT.pos++;ptDraw();
+    const e=ptEvents().find(x=>x[0]===PT.pos);if(e){if(PT.reto&&'bsxh'.includes(e[1])&&!PT.asked[e[0]]){PT.play=false;ptUI();ptAsk(e);PT.raf=0;return}PT.hold=e[1]==='i'?900:1700;const pe=$('ptevent');pe.classList.remove('flash');void pe.offsetWidth;pe.classList.add('flash')}}
+  PT.raf=requestAnimationFrame(ptTick)}
+function ptToggle(){if(PT.play){PT.play=false;ptUI();return}if(PT.pos>=59)PT.pos=0;$('ptask').hidden=true;PT.play=true;PT.last=0;PT.acc=0;ptDraw();if(!PT.raf)PT.raf=requestAnimationFrame(ptTick)}
+function ptInit(){if(PT.inited||!$('ptbox'))return;PT.inited=true;
+  $('ptcats').innerHTML=`<button type="button" data-ptcat="all">Todos</button>`+PCATS.map(c=>`<button type="button" data-ptcat="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('');
+  ptLoad(PT.id);
+  const box=$('ptbox'),tip=$('pttip');
+  const mv=e=>{const g=PT.geo;if(!g)return;const r=box.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,x=cx*g.W/r.width,i=Math.floor((x-g.L)/((g.W-g.L-g.R)/g.N));if(i<0||i>PT.pos){tip.hidden=true;const l=$('ptx');l&&l.setAttribute('visibility','hidden');return}
+    const b=ptBuild(ptPat()).bars[i],ev=ptEvents().find(q=>q[0]===i),l=$('ptx');if(l){l.setAttribute('x1',g.X(i));l.setAttribute('x2',g.X(i));l.setAttribute('visibility','visible')}
+    tip.hidden=false;tip.innerHTML=`<b>Vela ${i+1}</b><span>Apertura $${b.o.toFixed(2)} · Cierre <b class="${b.c>=b.o?'up':'dn'}">$${b.c.toFixed(2)}</b></span><span>Máx. $${b.h.toFixed(2)} · Mín. $${b.l.toFixed(2)} · Vol. ${b.v}</span>${ev?`<span class="tev" style="color:${PEV[ev[1]][1]}">${esc(PEV[ev[1]][0])}: ${esc(ev[2])}</span>`:''}`;
+    const tx=Math.min(Math.max(cx+14,4),r.width-tip.offsetWidth-4);tip.style.left=(cx+14+tip.offsetWidth>r.width?cx-tip.offsetWidth-14:tx)+'px';tip.style.top='10px'};
+  box.addEventListener('mousemove',mv);box.addEventListener('touchmove',mv,{passive:true});box.addEventListener('mouseleave',()=>{tip.hidden=true;const l=$('ptx');l&&l.setAttribute('visibility','hidden')});
+  $('ptrange').addEventListener('input',e=>{PT.asking=false;$('ptask').hidden=true;PT.play=false;PT.pos=+e.target.value;$('ptask').hidden=true;ptDraw()});
+  new ResizeObserver(()=>{if(!$('v-practica').hidden)ptDraw()}).observe(box);
+  $('ptwrap').addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key===' '){e.preventDefault();ptToggle()}else if(e.key==='ArrowRight'){PT.play=false;ptStep(1)}else if(e.key==='ArrowLeft'){PT.play=false;ptStep(-1)}})}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-pt],[data-ptcat],[data-ptgo],[data-ptx],[data-ptsp],[data-ptans],#ptplay,#ptreto,#ptma');if(!t)return;
+  if(t.id==='ptplay')return ptToggle();
+  if(t.dataset.pt)return ptLoad(t.dataset.pt);
+  if(t.dataset.ptcat){PT.cat=t.dataset.ptcat;ptRenderList();return}
+  if(t.dataset.ptgo){PT.asking=false;$('ptask').hidden=true;PT.play=false;PT.pos=+t.dataset.ptgo;$('ptask').hidden=true;ptDraw();return}
+  if(t.dataset.ptsp){PT.speed=+t.dataset.ptsp;document.querySelectorAll('[data-ptsp]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+  if(t.dataset.ptx==='restart'){PT.asking=false;$('ptask').hidden=true;PT.play=false;PT.pos=0;PT.asked={};$('ptask').hidden=true;ptDraw();return}
+  if(t.dataset.ptx==='back'){PT.play=false;ptStep(-1);return}
+  if(t.dataset.ptx==='fwd'){PT.play=false;ptStep(1);return}
+  if(t.id==='ptreto'){PT.reto=!PT.reto;PT.score={ok:0,n:0};PT.asked={};t.setAttribute('aria-pressed',PT.reto);ptUI();return}
+  if(t.id==='ptma'){PT.ma=!PT.ma;t.setAttribute('aria-pressed',PT.ma);ptDraw();return}
+  if(t.dataset.ptans){PT.asking=false;const a=$('ptask'),k=a.dataset.k,ok=t.dataset.ptans===k||(k==='h'&&t.dataset.ptans==='w');PT.score.n++;if(ok)PT.score.ok++;const e=ptCur();
+    a.innerHTML=`<b class="${ok?'up':'dn'}">${ok?'¡Bien visto!':'No exactamente.'}</b><p>${ok?'':'La decisión era: <b>'+esc(PEV[k][0])+'</b>. '}${esc(e?e[2]:'')}</p><button type="button" class="btn sm solid" id="ptgoon">Continuar ▶</button>`;
+    $('ptgoon').onclick=()=>{a.hidden=true;ptToggle()};ptDraw()}});
 /* ---------- render ---------- */
 function render(f){
   const d=days.find(x=>x.fecha===f)||days[0];current=d;charts.length=0;clearInterval(timer);
@@ -1458,7 +1706,7 @@ const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^d-(\d{4}-\d{2}-\d
   document.getElementById('app').hidden=view!=='hoy';Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==view});
   if(m||!current){render(m&&m[1]);watchNav()}
   if(view==='repaso')renderRepaso();
-  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica'){renderComp();renderProg();tcInit();if(TC.mode==='sim')setTimeout(tcDraw,30)}if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}if(view==='laboratorio')renderLab();if(view==='analisis')renderAna()}
+  if(view!=='hoy'){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));window.scrollTo({top:0});if(view==='practica'){renderComp();renderProg();ptInit();setTimeout(ptDraw,40);tcInit();if(TC.mode==='sim')setTimeout(tcDraw,30)}if(view==='proyecciones'){renderExpect();renderSim();renderGoal()}if(view==='laboratorio')renderLab();if(view==='analisis')renderAna()}
   else if(m)window.scrollTo({top:0});else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
 initTools();initProj();window.addEventListener('hashchange',fromHash);fromHash();
 if(store.get('ddm.lang.v1','es')==='en'){langUI('en');gtCookie('/es/en');loadGT()}
